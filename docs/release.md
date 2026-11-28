@@ -28,16 +28,16 @@ scripts/testflight-upload.sh --no-upload
 scripts/testflight-upload.sh
 
 # Build and upload a release tag, or any commit that is on origin.
-scripts/testflight-upload.sh qbank-v0.1.0
+scripts/testflight-upload.sh qbank-v0.2.0
 ```
 
 Run it from any checkout of this repository on the Mac; it builds the ref's commit, never the checkout's files. Each run keeps its logs in `build/testflight/<build number>/` (`build.txt`, `archive.log`, `export.log`, `upload.log`), which Git ignores. A worker may start a run for the owner; the upload still waits for his Allow. The script closes inherited file descriptors 3, 4, and 5 before that Allow, because `av inject --mode=fd` refuses one that is already open. A worker runner often holds a pipe on 3.
 
 ### Versions and build numbers
 
-- **Version** (`CFBundleShortVersionString`): from the tag when the ref is a `qbank-vX.Y.Z` tag, otherwise from the project's `MARKETING_VERSION`. Either way a zero patch is trimmed: `qbank-v0.1.0` and the project's `0.1.0` build as `0.1`, `qbank-v0.1.2` as `0.1.2`. The project's version changes in an ordinary pull request.
+- **Version** (`CFBundleShortVersionString`): from the tag when the ref is a `qbank-vX.Y.Z` tag, otherwise from the project's `MARKETING_VERSION`. Either way a zero patch is trimmed: `qbank-v0.2.0` and the project's `0.2.0` build as `0.2`, `qbank-v0.2.1` as `0.2.1`. The project's version changes in an ordinary pull request.
 - **Build number** (`CFBundleVersion`): the Unix time in seconds when the run started, for example `1792156600` (`date -r 1792156600` turns it back into a date). Every run gets a new, higher number, so a re-upload of the same ref never collides with an earlier upload. Two runs on the Mac never share a second: the later one waits for the next.
-- Settings shows both (for example "QBank 0.1 (1792156600)"), so anyone can tell which build the tester has; that run's `build.txt` names its commit.
+- Settings shows both (for example "QBank 0.2 (1792156600)"), so anyone can tell which build the tester has; that run's `build.txt` names its commit.
 
 A TestFlight build expires **90 days** after upload. If nothing has been uploaded for about 80 days, a worker asks the owner for an upload so the tester's build keeps opening.
 
