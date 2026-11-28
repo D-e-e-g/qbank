@@ -51,7 +51,7 @@ public enum QBankBaseColors {
     public static let earth700 = QBankRGBA(0xA2452F)
     public static let earth900 = QBankRGBA(0x3A1A12)
 
-    // MARK: Accent D: dusk (mauve), and its peach
+    // MARK: Accent D: dusk (mauve)
 
     public static let dusk50 = QBankRGBA(0xF6ECF1)
     public static let dusk100 = QBankRGBA(0xEDD7E2)
@@ -61,12 +61,6 @@ public enum QBankBaseColors {
     public static let dusk600 = QBankRGBA(0x7C3F60)
     public static let dusk700 = QBankRGBA(0x62324D)
     public static let dusk900 = QBankRGBA(0x502D55)
-
-    public static let peach50 = QBankRGBA(0xFBF3EA)
-    public static let peach300 = QBankRGBA(0xF6DBC0)
-    public static let peach400 = QBankRGBA(0xE9C39E)
-    public static let peach600 = QBankRGBA(0x9C6A3C)
-    public static let peach900 = QBankRGBA(0x33241A)
 
     // MARK: Accent E: slate (graphite), with periwinkle for "guessed"
 
@@ -166,11 +160,6 @@ public enum QBankBaseColors {
         "--dusk-600": dusk600,
         "--dusk-700": dusk700,
         "--dusk-900": dusk900,
-        "--peach-50": peach50,
-        "--peach-300": peach300,
-        "--peach-400": peach400,
-        "--peach-600": peach600,
-        "--peach-900": peach900,
         "--slate-50": slate50,
         "--slate-100": slate100,
         "--slate-300": slate300,
