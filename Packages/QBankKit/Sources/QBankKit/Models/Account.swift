@@ -28,7 +28,7 @@ public struct Account: Codable, Sendable, Equatable, Identifiable {
     /// The account's color scheme, which follows it to every device. Look (light or dark) stays
     /// per device.
     public enum Palette: String, Codable, Sendable, CaseIterable {
-        /// Mauve with peach, every account's until it picks another.
+        /// Mauve with lavender, every account's until it picks another.
         case dusk
         /// Graphite.
         case slate

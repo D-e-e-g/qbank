@@ -145,6 +145,19 @@ struct ColorTokenTests {
         }
     }
 
+    @Test("Dusk's guesses are Earth's lavender, apart from amber's partly right")
+    func duskGuessesAreLavender() {
+        let light: [(QBankColorToken, UInt32)] = [(.guess, 0x6F5FA3), (.guessSoft, 0xF1EEF8), (.guessBorder, 0xC3B8E2)]
+        let dark: [(QBankColorToken, UInt32)] = [(.guess, 0xA99BD1), (.guessSoft, 0x262137), (.guessBorder, 0x4A4070)]
+        for (token, hex) in light {
+            #expect(token.value(palette: .dusk, appearance: .light) == QBankRGBA(hex), "\(token.cssName) light")
+        }
+        for (token, hex) in dark {
+            #expect(token.value(palette: .dusk, appearance: .dark) == QBankRGBA(hex), "\(token.cssName) dark")
+        }
+        #expect(QBankPalette.dusk.guess == QBankPalette.earth.guess)
+    }
+
     @Test("Answer states are shared; only guessed follows the palette")
     func statesAreShared() {
         let shared: [QBankColorToken] = [
@@ -156,7 +169,7 @@ struct ColorTokenTests {
                 let values = Set(QBankPalette.allCases.map { token.value(palette: $0, appearance: appearance) })
                 #expect(values.count == 1, "\(token) differs between palettes")
             }
-            // Slate and Pink share periwinkle; each other palette has a guess ramp of its own.
+            // Slate and Pink share periwinkle, Dusk and Earth share lavender, and Ink has plum.
             let guesses = Set(QBankPalette.allCases.map { QBankColorToken.guess.value(palette: $0, appearance: appearance) })
             #expect(guesses.count == Set(QBankPalette.allCases.map(\.guess)).count)
             #expect(guesses.count > 1)

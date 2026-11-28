@@ -51,7 +51,7 @@ public enum QBankBaseColors {
     public static let earth700 = QBankRGBA(0xA2452F)
     public static let earth900 = QBankRGBA(0x3A1A12)
 
-    // MARK: Accent D: dusk (mauve), with peach for "guessed"
+    // MARK: Accent D: dusk (mauve), and its peach
 
     public static let dusk50 = QBankRGBA(0xF6ECF1)
     public static let dusk100 = QBankRGBA(0xEDD7E2)
