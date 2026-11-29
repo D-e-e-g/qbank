@@ -16,7 +16,9 @@ enum StudyViews {
             let own = definitions[row.string("set_id")] ?? [:]
             return .object([
                 "id": .string(row.string("id")), "publicId": .string(row.string("public_id")), "position": .int(row.integer("position")),
-                "type": .string(try questionType(row)), "topic": .string(row.string("topic")), "cj": .optional(row.text("cj")),
+                // A format this version does not know is sent as stored: the runner shows that one
+                // question with the update note, as it does for a set from the server.
+                "type": .string(row.string("type")), "topic": .string(row.string("topic")), "cj": .optional(row.text("cj")),
                 "stem": .string(row.string("stem")), "ask": .string(row.string("ask")), "rationale": .string(row.string("rationale")),
                 "takeaway": .string(row.string("takeaway")), "body": body.json, "table": ImportMedia.readTable(body.record?["table"]),
                 "images": .array(ImportMedia.readImages(body.record?["images"])),
@@ -31,12 +33,6 @@ enum StudyViews {
     private static func bodyNode(_ row: StoreRow) throws -> JSNode {
         guard let body = try? JSParser.parse(row.string("body")) else { throw BankRefusal.failed }
         return body
-    }
-
-    private static func questionType(_ row: StoreRow) throws -> String {
-        let type = row.string("type")
-        guard ImportChecker.typeLabels.contains(where: { $0.type == type }) else { throw BankRefusal.refused(404, "This set could not be read.") }
-        return type
     }
 }
 
