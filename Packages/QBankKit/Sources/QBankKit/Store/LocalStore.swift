@@ -226,8 +226,8 @@ public final class LocalStore: Sendable {
     }
 
     /// Runs `body` in one transaction: its changes all happen or, when it throws, none do. The
-    /// error `body` threw is rethrown after the rollback. When SQLite has already rolled the
-    /// transaction back on its own (a full disk, an I/O error), every later statement of the body
+    /// error `body` threw is rethrown after the rollback. When a statement's error has already
+    /// rolled the transaction back (a full disk, an I/O error), every later statement of the body
     /// and the commit throw `StoreError.rolledBack`, so nothing runs outside the transaction. While
     /// writes are held it throws `StoreError.writesHeld` before anything begins.
     public func transaction<Result: Sendable>(_ body: (StoreTransaction) throws -> Result) throws -> Result {

@@ -240,6 +240,49 @@ struct LocalStoreTests {
         #expect(throws: StoreError.invalidSteps) { try LocalStore.inMemory(steps: [Self.laterStep(2)]) }
     }
 
+    // MARK: Values
+
+    /// Text holding a NUL character, as a question imported from a file can.
+    static let textWithANUL = "Before\u{0}After"
+
+    /// The bytes of `text` as SQLite's `hex` spells them.
+    static func hex(_ text: String) -> String { text.utf8.map { String(format: "%02X", $0) }.joined() }
+
+    @Test func boundTextIsStoredWholeWithANULInside() throws {
+        let store = try LocalStore.inMemory()
+        try store.transaction { transaction in
+            for (number, name) in [(1, Self.textWithANUL), (2, "")] {
+                try transaction.execute(
+                    "INSERT INTO semester (id, number, name, created_at) VALUES (?, ?, ?, ?)",
+                    [Fixtures.id(number), .integer(Int64(number)), .text(name), .text(Fixtures.time)])
+            }
+        }
+        // Looked at in SQL, apart from how the store reads text back. Empty text stays text.
+        let rows = try store.run("SELECT typeof(name) AS kind, hex(name) AS bytes FROM semester ORDER BY number")
+        #expect(rows.map { $0.text("kind") } == ["text", "text"])
+        #expect(rows.map { $0.text("bytes") } == [Self.hex(Self.textWithANUL), ""])
+    }
+
+    @Test func readTextComesBackWholeWithANULInside() throws {
+        let store = try LocalStore.inMemory()
+        // Made in SQL, apart from how the store binds text.
+        let row = try #require(store.run("SELECT 'Before' || char(0) || 'After' AS ascii, 'é' || char(0) || '🙂' AS wide, '' AS empty").first)
+        #expect(row.text("ascii") == Self.textWithANUL)
+        #expect(row.text("wide") == "é\u{0}🙂")
+        #expect(row.text("empty") == "")
+    }
+
+    @Test(arguments: ["Before\u{0}After", "\u{0}", "Ends in a NUL\u{0}", "\u{0}\u{0}", "é\u{0}🙂", "", "Plain text"])
+    func textRoundTripsThroughTheStore(_ text: String) throws {
+        let store = try LocalStore.inMemory()
+        try store.transaction { transaction in
+            try transaction.execute(
+                "INSERT INTO semester (id, number, name, created_at) VALUES (?, 1, ?, ?)", [Fixtures.id(1), .text(text), .text(Fixtures.time)])
+        }
+        #expect(try store.run("SELECT name FROM semester").first?.text("name") == text)
+        #expect(try store.run("SELECT count(*) AS n FROM semester WHERE name = ?", [.text(text)]).first?.int("n") == 1)
+    }
+
     // MARK: Transactions
 
     struct Boom: Error {}
@@ -329,6 +372,51 @@ struct LocalStoreTests {
         }
         #expect(!connection.inTransaction)
         #expect(try connection.run("SELECT id FROM semester").isEmpty)
+    }
+
+    @Test func anIOErrorOnAStampedInsertRollsBackTheConnection() throws {
+        let directory = Fixtures.temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let disk = FailingDisk()
+        let connection = try SQLiteConnection(path: disk.uri(for: directory.appending(path: "bank.sqlite").path))
+        try SchemaSteps.upgrade(connection, steps: SchemaSteps.all)
+        try BankWriteTime.install(on: connection)
+        let insertSemester = "INSERT INTO semester (id, number, name, created_at) VALUES (?, ?, ?, ?)"
+
+        try connection.run("BEGIN IMMEDIATE")
+        try connection.run("INSERT INTO bank_write_time VALUES (?)", [.text(Fixtures.time)])
+        try connection.run(insertSemester, [Fixtures.id(1), .integer(1), .text("First"), .text(Fixtures.time)])
+        #expect(try connection.run("SELECT updated_at FROM semester").first?.text("updated_at") == Fixtures.time)
+        do {
+            // The course table's pages are not in the journal yet, so the insert has to write there.
+            try disk.failingNextWrite { () throws(StoreError) in
+                try connection.run(
+                    "INSERT INTO course (id, semester_id, kind, code, title, sort_order, created_at) VALUES (?, ?, 'course', 'N100', 'Course', 1, ?)",
+                    [Fixtures.id(10), Fixtures.id(1), .text(Fixtures.time)])
+            }
+            Issue.record("The insert succeeded despite the failing disk")
+        } catch {
+            guard case .sqlite(_, let code, _) = error else { throw error }
+            #expect(code == FailingDisk.writeError)
+        }
+        #expect(!connection.inTransaction)
+        #expect(try connection.run("SELECT id FROM semester").isEmpty)
+        // The connection goes on working once the disk does.
+        try connection.run(insertSemester, [Fixtures.id(1), .integer(1), .text("First"), .text(Fixtures.time)])
+        #expect(try connection.run("SELECT count(*) AS n FROM semester").first?.int("n") == 1)
+    }
+
+    /// SQLite ends the transaction itself on the I/O error above, so that test would pass without the
+    /// connection's own rollback; this one holds every kind of I/O error to it.
+    @Test func aFullDiskOrAnyIOErrorEndsTheTransactionButOtherErrorsDoNot() {
+        let ioErrors = [SQLITE_IOERR, SQLITE_IOERR | (1 << 8), FailingDisk.writeError, SQLITE_IOERR | (4 << 8), SQLITE_IOERR | (10 << 8)]
+        for code in [SQLITE_FULL] + ioErrors {
+            #expect(SQLiteConnection.endsTransaction(after: code), "\(code)")
+        }
+        for code in [SQLITE_ERROR, SQLITE_CONSTRAINT, SQLITE_CONSTRAINT | (3 << 8), SQLITE_BUSY, SQLITE_INTERRUPT] {
+            #expect(!SQLiteConnection.endsTransaction(after: code), "\(code)")
+        }
     }
 
     @Test func aFullDiskInsideASavepointKeepsNothingOfTheTransaction() throws {

@@ -30,8 +30,8 @@ final class SQLiteConnection {
         handle = nil
     }
 
-    /// Whether a transaction is open. SQLite ends one on its own when a statement fails with an
-    /// error such as a full disk or an I/O error, rolling all of it back.
+    /// Whether a transaction is open. A statement that fails on a full disk or an I/O error ends
+    /// one, rolling all of it back: SQLite does on its own, or `run` does where SQLite did not.
     var inTransaction: Bool { handle.map { sqlite3_get_autocommit($0) == 0 } ?? false }
 
     var changes: Int { handle.map { Int(sqlite3_changes($0)) } ?? 0 }
@@ -54,7 +54,12 @@ final class SQLiteConnection {
                 case .null: sqlite3_bind_null(statement, index)
                 case .integer(let number): sqlite3_bind_int64(statement, index, number)
                 case .real(let number): sqlite3_bind_double(statement, index, number)
-                case .text(let text): sqlite3_bind_text(statement, index, text, -1, transient)
+                // By length, so a NUL inside the text is stored too. The copy ends in a NUL of its own,
+                // so even empty text has an address and binds as text rather than null.
+                case .text(let text):
+                    text.utf8CString.withUnsafeBufferPointer {
+                        sqlite3_bind_text64(statement, index, $0.baseAddress, sqlite3_uint64($0.count - 1), transient, UInt8(SQLITE_UTF8))
+                    }
                 }
             guard bound == SQLITE_OK else { throw failure("bind", handle) }
         }
@@ -66,9 +71,8 @@ final class SQLiteConnection {
             if step == SQLITE_DONE { return rows }
             guard step == SQLITE_ROW else {
                 let error = failure("run", handle)
-                // With a trigger, SQLite can undo only the statement on a full disk. Preserve the
-                // store's all-or-nothing transaction even if its caller catches the write error.
-                if step == SQLITE_FULL && inTransaction { sqlite3_exec(handle, "ROLLBACK", nil, nil, nil) }
+                // Preserve the store's all-or-nothing transaction even if its caller catches the error.
+                if Self.endsTransaction(after: step) && inTransaction { sqlite3_exec(handle, "ROLLBACK", nil, nil, nil) }
                 throw error
             }
             var values: [StoreValue] = []
@@ -77,13 +81,26 @@ final class SQLiteConnection {
                 switch sqlite3_column_type(statement, position) {
                 case SQLITE_INTEGER: values.append(.integer(sqlite3_column_int64(statement, position)))
                 case SQLITE_FLOAT: values.append(.real(sqlite3_column_double(statement, position)))
-                case SQLITE_TEXT: values.append(.text(String(cString: sqlite3_column_text(statement, position))))
+                case SQLITE_TEXT:
+                    // By length, so a NUL inside the text is read too. SQLite gives no text only when
+                    // it is out of memory.
+                    guard let text = sqlite3_column_text(statement, position) else { throw failure("read", handle) }
+                    let length = Int(sqlite3_column_bytes(statement, position))
+                    values.append(.text(String(decoding: UnsafeBufferPointer(start: text, count: length), as: UTF8.self)))
                 case SQLITE_NULL: values.append(.null)
                 default: throw .unsupportedValue(column: column)
                 }
             }
             rows.append(StoreRow(columns: columns, values: values))
         }
+    }
+
+    /// Whether a statement that failed with `code`, a full disk or an I/O error of any kind, must end
+    /// the transaction it ran in. SQLite may undo only that statement and keep the transaction open:
+    /// it does so on a full disk when a trigger ran, and its documentation allows it on an I/O error.
+    static func endsTransaction(after code: Int32) -> Bool {
+        let primary = code & 0xFF
+        return primary == SQLITE_FULL || primary == SQLITE_IOERR
     }
 
     private func failure(_ operation: String, _ handle: OpaquePointer) -> StoreError {
