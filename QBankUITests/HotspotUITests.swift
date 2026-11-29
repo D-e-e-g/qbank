@@ -10,7 +10,7 @@ final class HotspotUITests: XCTestCase {
     private static let forehead = CGVector(dx: 0.5, dy: 0.35)
     private static let cheek = CGVector(dx: 0.64, dy: 0.62)
     private static let leftTemple = CGVector(dx: 0.32, dy: 0.44)
-    private static let rightTemple = CGVector(dx: 0.675, dy: 0.43)
+    private static let rightTemple = CGVector(dx: 0.68, dy: 0.43)
 
     @MainActor
     override func setUp() async throws {
