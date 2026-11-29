@@ -248,8 +248,10 @@ private struct HotspotLayer: View {
             .allowsHitTesting(false)
     }
 
-    /// A VoiceOver move: 2% of the picture. Every area the checker accepts is at least 3% across and
-    /// down, so it holds a point of any 2% grid a mark can move along.
+    /// A VoiceOver move: 2% of the picture, used by all four move actions. The checker keeps every area
+    /// at least 3% across and down, so a rect or an ellipse holds a point of any 2% grid a mark can move
+    /// along. A polygon is measured only by its box: a thin diagonal outline may hold no grid point at all,
+    /// so a learner who cannot see the picture may not reach it.
     static let step = 0.02
 
     private func move(_ slot: Int, _ dx: Double, _ dy: Double) {
