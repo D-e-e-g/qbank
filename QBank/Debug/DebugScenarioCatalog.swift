@@ -30,6 +30,7 @@ nonisolated enum DebugScenarioCatalog {
         .cloudLapsed,
         .freeDeleteHeld,
         .signedInDeleteHeld,
+        .freeUnknownFormat,
     ]
 
     /// The scenario named `name`, or nil when none is.
