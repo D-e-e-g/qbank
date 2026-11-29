@@ -118,6 +118,11 @@ private final class SVGRenderer: NSObject, WKNavigationDelegate {
         finish(false)
     }
 
+    // A web content process that ends mid-load sends none of the calls above.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        finish(false)
+    }
+
     // Nothing inside the picture may open another page.
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
         navigationAction.navigationType == .other && navigationAction.request.url?.scheme == "about" ? .allow : .cancel
