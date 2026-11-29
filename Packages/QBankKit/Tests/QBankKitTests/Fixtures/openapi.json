@@ -309,6 +309,25 @@
               "about": "{ \"text\": the passage with {0}, {1}... where the blanks go, \"blanks\": one per placeholder, each { \"opts\": its choices, at least 2, \"ans\": the index of the right one from 0, \"why\" } }."
             }
           ]
+        },
+        {
+          "type": "hotspot",
+          "label": "Hot spot",
+          "list": {
+            "field": "spots",
+            "min": 1
+          },
+          "correct": null,
+          "fields": [
+            {
+              "name": "picture",
+              "about": "The picture to mark, under the ask (see Hot spot pictures and places)."
+            },
+            {
+              "name": "spots",
+              "about": "The places to find, each { \"label\": its name, \"areas\": where it is on the picture, \"why\": why it is the place } (see Hot spot pictures and places)."
+            }
+          ]
         }
       ],
       "table": [
@@ -377,11 +396,149 @@
         "stem",
         "rationale"
       ],
+      "picture": [
+        {
+          "name": "alt",
+          "required": true,
+          "about": "A short description of what it shows."
+        },
+        {
+          "name": "src",
+          "required": false,
+          "about": "The picture itself, as a base64 data URL such as data:image/png;base64,...: PNG, JPEG, WebP, or SVG."
+        },
+        {
+          "name": "svg",
+          "required": false,
+          "about": "SVG markup, as text: a drawing made for the question. Its <svg> element needs a \"viewBox\"."
+        },
+        {
+          "name": "credit",
+          "required": false,
+          "about": "Who made the picture or where it is from, as text. Shown under it."
+        }
+      ],
+      "spot": [
+        {
+          "name": "label",
+          "required": true,
+          "about": "The place's name, as text. Shown once the question is answered."
+        },
+        {
+          "name": "areas",
+          "required": true,
+          "about": "Where it is on the picture: a list of at least one area. A mark in any of them finds the place, as when either side is right."
+        },
+        {
+          "name": "why",
+          "required": false,
+          "about": "Why it is the place, shown once the question is answered."
+        }
+      ],
+      "areaShapes": [
+        {
+          "shape": "ellipse",
+          "about": "An oval, or a circle.",
+          "fields": [
+            {
+              "name": "x",
+              "about": "Its center, across."
+            },
+            {
+              "name": "y",
+              "about": "Its center, down."
+            },
+            {
+              "name": "rx",
+              "about": "Half its width, above 0."
+            },
+            {
+              "name": "ry",
+              "about": "Half its height, above 0."
+            }
+          ]
+        },
+        {
+          "shape": "rect",
+          "about": "A box.",
+          "fields": [
+            {
+              "name": "x",
+              "about": "Its left edge."
+            },
+            {
+              "name": "y",
+              "about": "Its top edge."
+            },
+            {
+              "name": "w",
+              "about": "Its width, above 0."
+            },
+            {
+              "name": "h",
+              "about": "Its height, above 0."
+            }
+          ]
+        },
+        {
+          "shape": "polygon",
+          "about": "A free outline that does not cross itself.",
+          "fields": [
+            {
+              "name": "points",
+              "about": "Its corners in order around the outline, 3 to 40, each [x, y]. The last joins the first."
+            }
+          ]
+        }
+      ],
+      "hotspotCountWords": [
+        {
+          "count": 2,
+          "words": [
+            "2",
+            "two",
+            "both"
+          ]
+        },
+        {
+          "count": 3,
+          "words": [
+            "3",
+            "three"
+          ]
+        },
+        {
+          "count": 4,
+          "words": [
+            "4",
+            "four"
+          ]
+        },
+        {
+          "count": 5,
+          "words": [
+            "5",
+            "five"
+          ]
+        },
+        {
+          "count": 6,
+          "words": [
+            "6",
+            "six"
+          ]
+        }
+      ],
       "limits": {
         "matrixColumnsMin": 2,
         "clozeOptionsMin": 2,
         "imageMaxBytes": 307200,
-        "imagesPerQuestion": 4
+        "imagesPerQuestion": 4,
+        "hotspotSpotsMax": 6,
+        "hotspotPolygonPointsMin": 3,
+        "hotspotPolygonPointsMax": 40,
+        "hotspotAreaMin": 0.03,
+        "hotspotAreaWarn": 0.1
       },
       "catchAllColumns": [
         "both",
@@ -709,6 +866,102 @@
           "code": "svg_unsafe",
           "severity": "error",
           "message": "{image} SVG has a script, an event handler, or a link to another file; remove it"
+        },
+        {
+          "name": "hotspotPicture",
+          "code": "hotspot_picture",
+          "severity": "error",
+          "message": "needs \"picture\": the picture to mark, with \"alt\" and either \"src\" or \"svg\""
+        },
+        {
+          "name": "pictureCredit",
+          "code": "picture_credit",
+          "severity": "error",
+          "message": "picture \"credit\" must be text"
+        },
+        {
+          "name": "pictureViewBox",
+          "code": "picture_view_box",
+          "severity": "error",
+          "message": "picture SVG needs a \"viewBox\" on its <svg> element, so every screen draws the places in the same spot"
+        },
+        {
+          "name": "hotspotSpots",
+          "code": "hotspot_spots",
+          "severity": "error",
+          "message": "needs 1 to 6 \"spots\", each with a \"label\" and its \"areas\""
+        },
+        {
+          "name": "hotspotSpot",
+          "code": "hotspot_spot",
+          "severity": "error",
+          "message": "{spot} needs a \"label\" as text and its \"areas\" as a list"
+        },
+        {
+          "name": "hotspotSpotUnmarked",
+          "code": "hotspot_spot_unmarked",
+          "severity": "error",
+          "message": "{spot} has no area yet: mark where it is on the picture"
+        },
+        {
+          "name": "hotspotAreaShape",
+          "code": "hotspot_area_shape",
+          "severity": "error",
+          "message": "{area} needs \"shape\": \"ellipse\" or \"rect\" or \"polygon\""
+        },
+        {
+          "name": "hotspotEllipse",
+          "code": "hotspot_ellipse",
+          "severity": "error",
+          "message": "{area} ellipse needs \"x\", \"y\", \"rx\" and \"ry\" as numbers, with \"rx\" and \"ry\" above 0"
+        },
+        {
+          "name": "hotspotRect",
+          "code": "hotspot_rect",
+          "severity": "error",
+          "message": "{area} rect needs \"x\", \"y\", \"w\" and \"h\" as numbers, with \"w\" and \"h\" above 0"
+        },
+        {
+          "name": "hotspotPolygon",
+          "code": "hotspot_polygon",
+          "severity": "error",
+          "message": "{area} polygon needs \"points\": 3 to 40 corners, each [x, y] as numbers"
+        },
+        {
+          "name": "hotspotPolygonCrosses",
+          "code": "hotspot_polygon_crosses",
+          "severity": "error",
+          "message": "{area} polygon outline crosses or touches itself"
+        },
+        {
+          "name": "hotspotAreaOutside",
+          "code": "hotspot_area_outside",
+          "severity": "error",
+          "message": "{area} must lie inside the picture, from 0 to 1 across and down"
+        },
+        {
+          "name": "hotspotAreaTooSmall",
+          "code": "hotspot_area_too_small",
+          "severity": "error",
+          "message": "{area} is narrower or shorter than 3% of the picture, too small to tap"
+        },
+        {
+          "name": "hotspotAreaSmall",
+          "code": "hotspot_area_small",
+          "severity": "warning",
+          "message": "{area} is narrower or shorter than 10% of the picture, hard to tap on a phone"
+        },
+        {
+          "name": "hotspotSpotsOverlap",
+          "code": "hotspot_spots_overlap",
+          "severity": "error",
+          "message": "{spot} and {other} share ground, so one mark could find both"
+        },
+        {
+          "name": "hotspotAskCount",
+          "code": "hotspot_ask_count",
+          "severity": "warning",
+          "message": "the ask does not say how many places to mark ({count})"
         }
       ],
       "example": {
@@ -768,11 +1021,36 @@
               }
             ],
             "rationale": "Lakes are larger than ponds, and oceans dwarf both."
+          },
+          {
+            "id": "g4",
+            "type": "hotspot",
+            "ask": "Tap the lake on this map.",
+            "picture": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\"><rect width=\"200\" height=\"120\" fill=\"#e3ecd2\"/><ellipse cx=\"60\" cy=\"60\" rx=\"30\" ry=\"20\" fill=\"#8fbfe6\"/><path d=\"M150 0 C135 40 165 80 150 120\" stroke=\"#8fbfe6\" stroke-width=\"8\" fill=\"none\"/></svg>",
+              "alt": "A map with an oval lake on the left and a river running down the right",
+              "credit": "Drawn for this example"
+            },
+            "spots": [
+              {
+                "label": "The lake",
+                "areas": [
+                  {
+                    "shape": "ellipse",
+                    "x": 0.3,
+                    "y": 0.5,
+                    "rx": 0.16,
+                    "ry": 0.18
+                  }
+                ],
+                "why": "A lake is still water with land all around it. The line on the right is a river."
+              }
+            ]
           }
         ]
       }
     },
-    "markdown": "# Question file format\n\nA question file is one set of questions for the app, written as JSON.\n\nThe app checks a file before importing it, and lists every error and warning it finds. An error blocks the import; a warning does not.\n\nThe file may wrap its JSON in a Markdown code fence; the check reads the JSON inside it. A file that is only a list of questions is a practice set titled \"Imported questions\".\n\n## An example\n\nA complete file, which the check takes with no error and no warning:\n\n```json\n{\n  \"title\": \"Basic geography\",\n  \"desc\": \"A capital, a river, and bodies of water.\",\n  \"questions\": [\n    {\n      \"id\": \"g1\",\n      \"type\": \"single\",\n      \"ask\": \"What is the capital of France?\",\n      \"options\": [\n        {\n          \"t\": \"Paris\",\n          \"ok\": true,\n          \"why\": \"Paris is the capital of France and its largest city.\"\n        },\n        {\n          \"t\": \"Lyon\",\n          \"why\": \"A large city, but not the capital.\"\n        },\n        {\n          \"t\": \"Marseille\",\n          \"why\": \"A major port, but not the capital.\"\n        }\n      ],\n      \"rationale\": \"The French government sits in Paris.\"\n    },\n    {\n      \"id\": \"g2\",\n      \"type\": \"single\",\n      \"ask\": \"True or false: the Nile flows north.\",\n      \"options\": [\n        {\n          \"t\": \"True\",\n          \"ok\": true,\n          \"why\": \"The Nile runs north into the Mediterranean Sea.\"\n        },\n        {\n          \"t\": \"False\",\n          \"why\": \"Rivers run downhill, whichever way that is.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"g3\",\n      \"type\": \"order\",\n      \"ask\": \"Put these in order from smallest to largest.\",\n      \"items\": [\n        {\n          \"t\": \"Pond\"\n        },\n        {\n          \"t\": \"Lake\"\n        },\n        {\n          \"t\": \"Ocean\"\n        }\n      ],\n      \"rationale\": \"Lakes are larger than ponds, and oceans dwarf both.\"\n    }\n  ]\n}\n```\n\n## The set\n\n| Field | Required | What it holds |\n|---|---|---|\n| `title` | no | The set's name, as text. \"Imported questions\" when the file gives none. |\n| `desc` | no | A line about what the set covers, as text. |\n| `kind` | no | \"practice\" or \"exam\". A practice set is the default; an exam set's questions are asked only on exams. |\n| `terms` | no | The terms its questions use: an object from each term's key to [\"Term\", \"What it means\"]. A question lists the keys it uses in its own \"terms\". |\n| `questions` | yes | The questions, a list of at least one. |\n\n## A question\n\n| Field | Required | What it holds |\n|---|---|---|\n| `id` | no | Its id, as text or a number. A question without one is Q1, Q2... by its place in the file. |\n| `type` | yes | Its format: one of the question types below. |\n| `topic` | no | What it is about, as text. Results are counted by topic. |\n| `cj` | no | The thinking step it tests, as text, such as a nursing question's clinical judgment step. Missing it is a warning when another question in the file has it. |\n| `need` | no | The area it belongs to, as text, such as a nursing question's client need. Missing it is a warning when another question in the file has it. |\n| `diff` | no | How hard it is, as a whole number. Missing it is a warning when another question in the file has it. |\n| `wk` | no | The folder it belongs in, as text, when that is not the set's own. |\n| `stem` | no | What comes before the question: the scenario, the passage, the readings. Empty when left out. |\n| `ask` | yes | The question itself. |\n| `rationale` | no | Why the answer is right, shown once the question is answered. Empty when left out. |\n| `takeaway` | no | The one thing to remember, shown with the rationale. Empty when left out. |\n| `terms` | no | The keys of the set's \"terms\" it uses, as a list. |\n| `src` | no | Where it comes from, as text: a slide, a page, a line. Missing it is a warning when another question in the file has it. |\n| `twinOf` | no | In an exam set, the id of the practice question it is the exam twin of. A practice set does not read it. |\n| `table` | no | A table under the stem, for readings such as vital signs or lab values (see Tables and images). |\n| `images` | no | Up to 4 images (see Tables and images). |\n\nA question may carry other fields as well: they are kept with it as written.\n\n## Question types\n\n| Type | Name | List | How many |\n|---|---|---|---|\n| `single` | Single answer | `options` | At least 2 |\n| `priority` | Priority / first action | `options` | At least 2 |\n| `sata` | Select all that apply | `options` | At least 2 |\n| `highlight` | Highlight | `segments` | At least 3 |\n| `order` | Ordered response | `items` | At least 3 |\n| `match` | Matching | `pairs` | At least 2 |\n| `matrix` | Matrix | `rows` | At least 1 |\n| `matrixmulti` | Matrix, check all that fit | `rows` | At least 1 |\n| `cloze` | Drop-down cloze | `blanks` | One per {0}, {1}... in the text, each with at least 2 options |\n\nThe fields of each type's answers:\n\n### `single`: Single answer\n\n- `options`: At least 2; exactly one has \"ok\": true. Each { \"t\": its text, \"ok\": true on the right one, \"why\": why it is right or wrong }.\n\n### `priority`: Priority / first action\n\n- `options`: At least 2; exactly one has \"ok\": true. Each { \"t\": its text, \"ok\": true on the one to do first, \"why\": why it comes first or does not }.\n\n### `sata`: Select all that apply\n\n- `options`: At least 2; at least one has \"ok\": true, and every one may. Each { \"t\": its text, \"ok\": true on every right one, \"why\": why it is right or wrong }.\n\n### `highlight`: Highlight\n\n- `segments`: At least 3. The passage in phrases, in reading order, each { \"t\": the phrase, \"ok\": true on one to highlight, \"why\" }; at least one has \"ok\": true and at least one does not. The phrases are joined with spaces.\n\n### `order`: Ordered response\n\n- `items`: At least 3. Each { \"t\": a step, \"why\" }, listed in the right order. The app shuffles them.\n\n### `match`: Matching\n\n- `pairs`: At least 2. Each { \"l\": a left item, \"r\": its match, \"why\" }.\n- `extra`: Optional: right-hand choices that match no left item, each { \"r\", \"why\" }.\n\n### `matrix`: Matrix\n\n- `columns`: The column names, at least 2, each different.\n- `rows`: At least 1. Each { \"t\": its text, \"ans\": the name of its one right column, \"why\" }.\n- A column named \"both\", \"either\", \"either class\", \"all\", \"all of these\", or \"all of the above\" (any case) is a warning: a row that fits more than one column belongs in a `matrixmulti`.\n\n### `matrixmulti`: Matrix, check all that fit\n\n- `columns`: The column names, at least 2, each different.\n- `rows`: At least 1. Each { \"t\": its text, \"ans\": a list of the names of its right columns, each once, \"why\" }; every row has at least one right column, and not every box in the table is right.\n- Its `ask` should say that a row can fit more than one column, in the words \"more than one\"; one that does not is a warning.\n\n### `cloze`: Drop-down cloze\n\n- `cloze`: { \"text\": the passage with {0}, {1}... where the blanks go, \"blanks\": one per placeholder, each { \"opts\": its choices, at least 2, \"ans\": the index of the right one from 0, \"why\" } }.\n\n## Tables and images\n\nA question may show a `table` under its stem, and images. Every screen draws them, so the check refuses one that a screen cannot draw. Use a table for readings, never a picture of one.\n\n`table`:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `caption` | no | A caption, as text. |\n| `head` | no | The header row, a list of cells. |\n| `rows` | yes | The rows, a list of at least one, each a list of cells. A cell is text, a number, true or false, or null for an empty cell. |\n\n`images`: a list of at most 4, each:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `alt` | yes | A short description of what it shows. |\n| `src` | no | The image itself, as a base64 data URL such as data:image/png;base64,...: PNG, JPEG, WebP, or SVG. |\n| `svg` | no | SVG markup, as text: a diagram drawn for the question. |\n| `caption` | no | A caption, as text. |\n| `at` | no | \"stem\" or \"rationale\": under the stem (the default), or with the rationale once the question is answered. |\n\nExactly one of `src` and `svg` carries the image: PNG, JPEG, WebP, or SVG, at most 300 KB. An image travels inside the file; a link to an image elsewhere is not one. SVG markup may not have a script, an event handler, or a link to another file. `at` is \"stem\" or \"rationale\".\n\n## Errors and warnings\n\nEach error and warning has a code that names its rule for as long as the rule exists; a new rule gets a new code. A name in braces is filled in from the file: the field, what was found, which image. Each message about a question starts with the question's place and id, such as `Question 2 (Q2): `.\n\n| Code | Severity | Message |\n|---|---|---|\n| `not_json` | error | `This is not valid JSON: {reason}. Ask your AI chat to resend only the JSON block.` |\n| `no_questions` | error | `No \"questions\" list was found.` |\n| `bad_kind` | error | `The set's \"kind\" must be \"practice\" or \"exam\" (found {found})` |\n| `not_an_object` | error | `not an object` |\n| `unknown_type` | error | `unknown type \"{type}\"` |\n| `missing_field` | error | `missing {field}` |\n| `missing_field_used_elsewhere` | warning | `missing {field}` |\n| `not_text` | error | `{field} must be text` |\n| `twin_of_not_an_id` | error | `\"twinOf\" must be the id of its practice question` |\n| `twin_of_ignored` | warning | `\"twinOf\" is only read in an exam set (\"kind\": \"exam\")` |\n| `term_undefined` | warning | `term \"{term}\" has no definition and will be skipped` |\n| `options_min` | error | `needs at least {min} {list}` |\n| `option_needs_text` | error | `every option needs text \"t\"` |\n| `exactly_one_correct` | error | `needs exactly one option with \"ok\": true (found {found})` |\n| `sata_needs_correct` | error | `select-all needs at least one correct option` |\n| `items_shape` | error | `needs 3+ items with text \"t\", listed in the correct order` |\n| `pairs_shape` | error | `needs 2+ pairs with \"l\" and \"r\"` |\n| `matrix_shape` | error | `needs columns and rows` |\n| `matrix_row` | error | `every row needs text \"t\" and an \"ans\" that matches a column name` |\n| `matrix_catch_all` | warning | `If a row can fit more than one column, use matrixmulti` |\n| `segments_shape` | error | `needs 3+ segments, some with \"ok\": true and some without` |\n| `cloze_holes` | error | `cloze text needs one {0}, {1}... placeholder per blank` |\n| `cloze_blank` | error | `every blank needs \"opts\" and an \"ans\" index` |\n| `duplicate_column` | error | `every column name must be different` |\n| `matrixmulti_shape` | error | `needs 2 or more columns and at least 1 row` |\n| `matrixmulti_row` | error | `every row needs text \"t\" and an \"ans\" list of column names` |\n| `matrixmulti_no_right` | error | `every row needs at least one right column` |\n| `matrixmulti_ans_name` | error | `every \"ans\" entry must name a column` |\n| `matrixmulti_ans_twice` | error | `an \"ans\" entry must appear once in that row` |\n| `matrixmulti_all_right` | error | `not every box can be right` |\n| `matrixmulti_ask` | warning | `the ask does not say a row can fit more than one column` |\n| `table_shape` | error | `table needs \"rows\": a list of rows, each a list of cell texts` |\n| `table_caption` | error | `table \"caption\" must be text` |\n| `table_head` | error | `table \"head\" must be a list of cell texts` |\n| `images_not_list` | error | `\"images\" must be a list` |\n| `images_over` | error | `has {found} images; the limit is 4` |\n| `image_not_object` | error | `{image} is not an object` |\n| `image_needs_alt` | error | `{image} needs \"alt\": a short description of what it shows` |\n| `image_caption` | error | `{image} \"caption\" must be text` |\n| `image_at` | error | `{image} \"at\" must be \"stem\" or \"rationale\"` |\n| `image_source` | error | `{image} needs either \"src\" (a base64 data URL) or \"svg\" (SVG markup), not both` |\n| `image_svg_text` | error | `{image} \"svg\" must be text` |\n| `image_src_text` | error | `{image} \"src\" must be text` |\n| `src_not_data_url` | error | `{image} \"src\" must be a data URL such as data:image/png;base64,...` |\n| `image_type_not_accepted` | error | `{image} must be PNG, JPEG, WebP, or SVG (found {found})` |\n| `src_not_base64` | error | `{image} \"src\" must be base64 (data:{type};base64,...). Put SVG markup in \"svg\" instead` |\n| `src_bad_base64` | error | `{image} \"src\" is not valid base64` |\n| `image_too_big` | error | `{image} is {kb} KB; the limit is 300 KB` |\n| `image_not_real` | error | `{image} is not a real {kind} file` |\n| `svg_no_element` | error | `{image} SVG markup must contain an <svg> element` |\n| `svg_unsafe` | error | `{image} SVG has a script, an event handler, or a link to another file; remove it` |\n"
+    "markdown": "# Question file format\n\nA question file is one set of questions for the app, written as JSON.\n\nThe app checks a file before importing it, and lists every error and warning it finds. An error blocks the import; a warning does not.\n\nThe file may wrap its JSON in a Markdown code fence; the check reads the JSON inside it. A file that is only a list of questions is a practice set titled \"Imported questions\".\n\n## An example\n\nA complete file, which the check takes with no error and no warning:\n\n```json\n{\n  \"title\": \"Basic geography\",\n  \"desc\": \"A capital, a river, and bodies of water.\",\n  \"questions\": [\n    {\n      \"id\": \"g1\",\n      \"type\": \"single\",\n      \"ask\": \"What is the capital of France?\",\n      \"options\": [\n        {\n          \"t\": \"Paris\",\n          \"ok\": true,\n          \"why\": \"Paris is the capital of France and its largest city.\"\n        },\n        {\n          \"t\": \"Lyon\",\n          \"why\": \"A large city, but not the capital.\"\n        },\n        {\n          \"t\": \"Marseille\",\n          \"why\": \"A major port, but not the capital.\"\n        }\n      ],\n      \"rationale\": \"The French government sits in Paris.\"\n    },\n    {\n      \"id\": \"g2\",\n      \"type\": \"single\",\n      \"ask\": \"True or false: the Nile flows north.\",\n      \"options\": [\n        {\n          \"t\": \"True\",\n          \"ok\": true,\n          \"why\": \"The Nile runs north into the Mediterranean Sea.\"\n        },\n        {\n          \"t\": \"False\",\n          \"why\": \"Rivers run downhill, whichever way that is.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"g3\",\n      \"type\": \"order\",\n      \"ask\": \"Put these in order from smallest to largest.\",\n      \"items\": [\n        {\n          \"t\": \"Pond\"\n        },\n        {\n          \"t\": \"Lake\"\n        },\n        {\n          \"t\": \"Ocean\"\n        }\n      ],\n      \"rationale\": \"Lakes are larger than ponds, and oceans dwarf both.\"\n    },\n    {\n      \"id\": \"g4\",\n      \"type\": \"hotspot\",\n      \"ask\": \"Tap the lake on this map.\",\n      \"picture\": {\n        \"svg\": \"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"0 0 200 120\\\"><rect width=\\\"200\\\" height=\\\"120\\\" fill=\\\"#e3ecd2\\\"/><ellipse cx=\\\"60\\\" cy=\\\"60\\\" rx=\\\"30\\\" ry=\\\"20\\\" fill=\\\"#8fbfe6\\\"/><path d=\\\"M150 0 C135 40 165 80 150 120\\\" stroke=\\\"#8fbfe6\\\" stroke-width=\\\"8\\\" fill=\\\"none\\\"/></svg>\",\n        \"alt\": \"A map with an oval lake on the left and a river running down the right\",\n        \"credit\": \"Drawn for this example\"\n      },\n      \"spots\": [\n        {\n          \"label\": \"The lake\",\n          \"areas\": [\n            {\n              \"shape\": \"ellipse\",\n              \"x\": 0.3,\n              \"y\": 0.5,\n              \"rx\": 0.16,\n              \"ry\": 0.18\n            }\n          ],\n          \"why\": \"A lake is still water with land all around it. The line on the right is a river.\"\n        }\n      ]\n    }\n  ]\n}\n```\n\n## The set\n\n| Field | Required | What it holds |\n|---|---|---|\n| `title` | no | The set's name, as text. \"Imported questions\" when the file gives none. |\n| `desc` | no | A line about what the set covers, as text. |\n| `kind` | no | \"practice\" or \"exam\". A practice set is the default; an exam set's questions are asked only on exams. |\n| `terms` | no | The terms its questions use: an object from each term's key to [\"Term\", \"What it means\"]. A question lists the keys it uses in its own \"terms\". |\n| `questions` | yes | The questions, a list of at least one. |\n\n## A question\n\n| Field | Required | What it holds |\n|---|---|---|\n| `id` | no | Its id, as text or a number. A question without one is Q1, Q2... by its place in the file. |\n| `type` | yes | Its format: one of the question types below. |\n| `topic` | no | What it is about, as text. Results are counted by topic. |\n| `cj` | no | The thinking step it tests, as text, such as a nursing question's clinical judgment step. Missing it is a warning when another question in the file has it. |\n| `need` | no | The area it belongs to, as text, such as a nursing question's client need. Missing it is a warning when another question in the file has it. |\n| `diff` | no | How hard it is, as a whole number. Missing it is a warning when another question in the file has it. |\n| `wk` | no | The folder it belongs in, as text, when that is not the set's own. |\n| `stem` | no | What comes before the question: the scenario, the passage, the readings. Empty when left out. |\n| `ask` | yes | The question itself. |\n| `rationale` | no | Why the answer is right, shown once the question is answered. Empty when left out. |\n| `takeaway` | no | The one thing to remember, shown with the rationale. Empty when left out. |\n| `terms` | no | The keys of the set's \"terms\" it uses, as a list. |\n| `src` | no | Where it comes from, as text: a slide, a page, a line. Missing it is a warning when another question in the file has it. |\n| `twinOf` | no | In an exam set, the id of the practice question it is the exam twin of. A practice set does not read it. |\n| `table` | no | A table under the stem, for readings such as vital signs or lab values (see Tables and images). |\n| `images` | no | Up to 4 images (see Tables and images). |\n\nA question may carry other fields as well: they are kept with it as written.\n\n## Question types\n\n| Type | Name | List | How many |\n|---|---|---|---|\n| `single` | Single answer | `options` | At least 2 |\n| `priority` | Priority / first action | `options` | At least 2 |\n| `sata` | Select all that apply | `options` | At least 2 |\n| `highlight` | Highlight | `segments` | At least 3 |\n| `order` | Ordered response | `items` | At least 3 |\n| `match` | Matching | `pairs` | At least 2 |\n| `matrix` | Matrix | `rows` | At least 1 |\n| `matrixmulti` | Matrix, check all that fit | `rows` | At least 1 |\n| `cloze` | Drop-down cloze | `blanks` | One per {0}, {1}... in the text, each with at least 2 options |\n| `hotspot` | Hot spot | `spots` | 1 to 6 |\n\nThe fields of each type's answers:\n\n### `single`: Single answer\n\n- `options`: At least 2; exactly one has \"ok\": true. Each { \"t\": its text, \"ok\": true on the right one, \"why\": why it is right or wrong }.\n\n### `priority`: Priority / first action\n\n- `options`: At least 2; exactly one has \"ok\": true. Each { \"t\": its text, \"ok\": true on the one to do first, \"why\": why it comes first or does not }.\n\n### `sata`: Select all that apply\n\n- `options`: At least 2; at least one has \"ok\": true, and every one may. Each { \"t\": its text, \"ok\": true on every right one, \"why\": why it is right or wrong }.\n\n### `highlight`: Highlight\n\n- `segments`: At least 3. The passage in phrases, in reading order, each { \"t\": the phrase, \"ok\": true on one to highlight, \"why\" }; at least one has \"ok\": true and at least one does not. The phrases are joined with spaces.\n\n### `order`: Ordered response\n\n- `items`: At least 3. Each { \"t\": a step, \"why\" }, listed in the right order. The app shuffles them.\n\n### `match`: Matching\n\n- `pairs`: At least 2. Each { \"l\": a left item, \"r\": its match, \"why\" }.\n- `extra`: Optional: right-hand choices that match no left item, each { \"r\", \"why\" }.\n\n### `matrix`: Matrix\n\n- `columns`: The column names, at least 2, each different.\n- `rows`: At least 1. Each { \"t\": its text, \"ans\": the name of its one right column, \"why\" }.\n- A column named \"both\", \"either\", \"either class\", \"all\", \"all of these\", or \"all of the above\" (any case) is a warning: a row that fits more than one column belongs in a `matrixmulti`.\n\n### `matrixmulti`: Matrix, check all that fit\n\n- `columns`: The column names, at least 2, each different.\n- `rows`: At least 1. Each { \"t\": its text, \"ans\": a list of the names of its right columns, each once, \"why\" }; every row has at least one right column, and not every box in the table is right.\n- Its `ask` should say that a row can fit more than one column, in the words \"more than one\"; one that does not is a warning.\n\n### `cloze`: Drop-down cloze\n\n- `cloze`: { \"text\": the passage with {0}, {1}... where the blanks go, \"blanks\": one per placeholder, each { \"opts\": its choices, at least 2, \"ans\": the index of the right one from 0, \"why\" } }.\n\n### `hotspot`: Hot spot\n\n- `picture`: The picture to mark, under the ask (see Hot spot pictures and places).\n- `spots`: 1 to 6. The places to find, each { \"label\": its name, \"areas\": where it is on the picture, \"why\": why it is the place } (see Hot spot pictures and places).\n\n## Tables and images\n\nA question may show a `table` under its stem, and images. Every screen draws them, so the check refuses one that a screen cannot draw. Use a table for readings, never a picture of one.\n\n`table`:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `caption` | no | A caption, as text. |\n| `head` | no | The header row, a list of cells. |\n| `rows` | yes | The rows, a list of at least one, each a list of cells. A cell is text, a number, true or false, or null for an empty cell. |\n\n`images`: a list of at most 4, each:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `alt` | yes | A short description of what it shows. |\n| `src` | no | The image itself, as a base64 data URL such as data:image/png;base64,...: PNG, JPEG, WebP, or SVG. |\n| `svg` | no | SVG markup, as text: a diagram drawn for the question. |\n| `caption` | no | A caption, as text. |\n| `at` | no | \"stem\" or \"rationale\": under the stem (the default), or with the rationale once the question is answered. |\n\nExactly one of `src` and `svg` carries the image: PNG, JPEG, WebP, or SVG, at most 300 KB. An image travels inside the file; a link to an image elsewhere is not one. SVG markup may not have a script, an event handler, or a link to another file. `at` is \"stem\" or \"rationale\".\n\n## Hot spot pictures and places\n\nA `hotspot` question is answered on its picture: the person marks each place the ask names, and each place found earns a point. A mark counts when its exact point is inside one of the place's areas or on its line. Nothing is added around an area: the area shown once the question is answered is exactly the area that counts, so draw each one as large as the place deserves.\n\n`picture`:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `alt` | yes | A short description of what it shows. |\n| `src` | no | The picture itself, as a base64 data URL such as data:image/png;base64,...: PNG, JPEG, WebP, or SVG. |\n| `svg` | no | SVG markup, as text: a drawing made for the question. Its <svg> element needs a \"viewBox\". |\n| `credit` | no | Who made the picture or where it is from, as text. Shown under it. |\n\nExactly one of `src` and `svg` carries the picture, under the same rules as an image: PNG, JPEG, WebP, or SVG, at most 300 KB. It is not one of the question's `images`.\n\n`spots`: a list of 1 to 6, each:\n\n| Field | Required | What it holds |\n|---|---|---|\n| `label` | yes | The place's name, as text. Shown once the question is answered. |\n| `areas` | yes | Where it is on the picture: a list of at least one area. A mark in any of them finds the place, as when either side is right. |\n| `why` | no | Why it is the place, shown once the question is answered. |\n\nEach area has a `shape` and the numbers it is drawn from. Every number is a part of the picture: of its width for `x`, `rx` and `w`, from 0 at the left edge to 1 at the right, and of its height for `y`, `ry` and `h`, from 0 at the top to 1 at the bottom.\n\n| Shape | Numbers | What it is |\n|---|---|---|\n| `ellipse` | `x`, `y`, `rx`, `ry` | An oval, or a circle. `x`: Its center, across. `y`: Its center, down. `rx`: Half its width, above 0. `ry`: Half its height, above 0. |\n| `rect` | `x`, `y`, `w`, `h` | A box. `x`: Its left edge. `y`: Its top edge. `w`: Its width, above 0. `h`: Its height, above 0. |\n| `polygon` | `points` | A free outline that does not cross itself. `points`: Its corners in order around the outline, 3 to 40, each [x, y]. The last joins the first. |\n\nThe check refuses an area that reaches past the picture's edges, an outline that crosses itself, and an area narrower or shorter than 3% of the picture; under 10% is a warning. Two places may not share ground, not even a line, so one mark finds at most one place; two areas of one place may. A question that asks for more than one place should say how many in its `ask`, as a whole word in any case (2: \"2\", \"two\", \"both\"; 3: \"3\", \"three\"; 4: \"4\", \"four\"; 5: \"5\", \"five\"; 6: \"6\", \"six\"); one that does not is a warning.\n\nAn answer is one mark for each place, `[x, y]` in the same parts of the picture. A question with one place is right or wrong. With several, each place found earns 1 point and a mark on no place costs nothing.\n\n## Errors and warnings\n\nEach error and warning has a code that names its rule for as long as the rule exists; a new rule gets a new code. A name in braces is filled in from the file: the field, what was found, which image. Each message about a question starts with the question's place and id, such as `Question 2 (Q2): `.\n\n| Code | Severity | Message |\n|---|---|---|\n| `not_json` | error | `This is not valid JSON: {reason}. Ask your AI chat to resend only the JSON block.` |\n| `no_questions` | error | `No \"questions\" list was found.` |\n| `bad_kind` | error | `The set's \"kind\" must be \"practice\" or \"exam\" (found {found})` |\n| `not_an_object` | error | `not an object` |\n| `unknown_type` | error | `unknown type \"{type}\"` |\n| `missing_field` | error | `missing {field}` |\n| `missing_field_used_elsewhere` | warning | `missing {field}` |\n| `not_text` | error | `{field} must be text` |\n| `twin_of_not_an_id` | error | `\"twinOf\" must be the id of its practice question` |\n| `twin_of_ignored` | warning | `\"twinOf\" is only read in an exam set (\"kind\": \"exam\")` |\n| `term_undefined` | warning | `term \"{term}\" has no definition and will be skipped` |\n| `options_min` | error | `needs at least {min} {list}` |\n| `option_needs_text` | error | `every option needs text \"t\"` |\n| `exactly_one_correct` | error | `needs exactly one option with \"ok\": true (found {found})` |\n| `sata_needs_correct` | error | `select-all needs at least one correct option` |\n| `items_shape` | error | `needs 3+ items with text \"t\", listed in the correct order` |\n| `pairs_shape` | error | `needs 2+ pairs with \"l\" and \"r\"` |\n| `matrix_shape` | error | `needs columns and rows` |\n| `matrix_row` | error | `every row needs text \"t\" and an \"ans\" that matches a column name` |\n| `matrix_catch_all` | warning | `If a row can fit more than one column, use matrixmulti` |\n| `segments_shape` | error | `needs 3+ segments, some with \"ok\": true and some without` |\n| `cloze_holes` | error | `cloze text needs one {0}, {1}... placeholder per blank` |\n| `cloze_blank` | error | `every blank needs \"opts\" and an \"ans\" index` |\n| `duplicate_column` | error | `every column name must be different` |\n| `matrixmulti_shape` | error | `needs 2 or more columns and at least 1 row` |\n| `matrixmulti_row` | error | `every row needs text \"t\" and an \"ans\" list of column names` |\n| `matrixmulti_no_right` | error | `every row needs at least one right column` |\n| `matrixmulti_ans_name` | error | `every \"ans\" entry must name a column` |\n| `matrixmulti_ans_twice` | error | `an \"ans\" entry must appear once in that row` |\n| `matrixmulti_all_right` | error | `not every box can be right` |\n| `matrixmulti_ask` | warning | `the ask does not say a row can fit more than one column` |\n| `table_shape` | error | `table needs \"rows\": a list of rows, each a list of cell texts` |\n| `table_caption` | error | `table \"caption\" must be text` |\n| `table_head` | error | `table \"head\" must be a list of cell texts` |\n| `images_not_list` | error | `\"images\" must be a list` |\n| `images_over` | error | `has {found} images; the limit is 4` |\n| `image_not_object` | error | `{image} is not an object` |\n| `image_needs_alt` | error | `{image} needs \"alt\": a short description of what it shows` |\n| `image_caption` | error | `{image} \"caption\" must be text` |\n| `image_at` | error | `{image} \"at\" must be \"stem\" or \"rationale\"` |\n| `image_source` | error | `{image} needs either \"src\" (a base64 data URL) or \"svg\" (SVG markup), not both` |\n| `image_svg_text` | error | `{image} \"svg\" must be text` |\n| `image_src_text` | error | `{image} \"src\" must be text` |\n| `src_not_data_url` | error | `{image} \"src\" must be a data URL such as data:image/png;base64,...` |\n| `image_type_not_accepted` | error | `{image} must be PNG, JPEG, WebP, or SVG (found {found})` |\n| `src_not_base64` | error | `{image} \"src\" must be base64 (data:{type};base64,...). Put SVG markup in \"svg\" instead` |\n| `src_bad_base64` | error | `{image} \"src\" is not valid base64` |\n| `image_too_big` | error | `{image} is {kb} KB; the limit is 300 KB` |\n| `image_not_real` | error | `{image} is not a real {kind} file` |\n| `svg_no_element` | error | `{image} SVG markup must contain an <svg> element` |\n| `svg_unsafe` | error | `{image} SVG has a script, an event handler, or a link to another file; remove it` |\n| `hotspot_picture` | error | `needs \"picture\": the picture to mark, with \"alt\" and either \"src\" or \"svg\"` |\n| `picture_credit` | error | `picture \"credit\" must be text` |\n| `picture_view_box` | error | `picture SVG needs a \"viewBox\" on its <svg> element, so every screen draws the places in the same spot` |\n| `hotspot_spots` | error | `needs 1 to 6 \"spots\", each with a \"label\" and its \"areas\"` |\n| `hotspot_spot` | error | `{spot} needs a \"label\" as text and its \"areas\" as a list` |\n| `hotspot_spot_unmarked` | error | `{spot} has no area yet: mark where it is on the picture` |\n| `hotspot_area_shape` | error | `{area} needs \"shape\": \"ellipse\" or \"rect\" or \"polygon\"` |\n| `hotspot_ellipse` | error | `{area} ellipse needs \"x\", \"y\", \"rx\" and \"ry\" as numbers, with \"rx\" and \"ry\" above 0` |\n| `hotspot_rect` | error | `{area} rect needs \"x\", \"y\", \"w\" and \"h\" as numbers, with \"w\" and \"h\" above 0` |\n| `hotspot_polygon` | error | `{area} polygon needs \"points\": 3 to 40 corners, each [x, y] as numbers` |\n| `hotspot_polygon_crosses` | error | `{area} polygon outline crosses or touches itself` |\n| `hotspot_area_outside` | error | `{area} must lie inside the picture, from 0 to 1 across and down` |\n| `hotspot_area_too_small` | error | `{area} is narrower or shorter than 3% of the picture, too small to tap` |\n| `hotspot_area_small` | warning | `{area} is narrower or shorter than 10% of the picture, hard to tap on a phone` |\n| `hotspot_spots_overlap` | error | `{spot} and {other} share ground, so one mark could find both` |\n| `hotspot_ask_count` | warning | `the ask does not say how many places to mark ({count})` |\n"
   },
   "components": {
     "securitySchemes": {
@@ -1642,7 +1920,8 @@
               "match",
               "matrix",
               "matrixmulti",
-              "cloze"
+              "cloze",
+              "hotspot"
             ]
           },
           "topic": {
@@ -1749,9 +2028,12 @@
           },
           {
             "$ref": "#/components/schemas/ClozeBody"
+          },
+          {
+            "$ref": "#/components/schemas/HotspotBody"
           }
         ],
-        "description": "The fields of the format the question's `type` names, as the import file wrote them. The importer checks what scoring needs: the text of every option, item, pair and row, which options or segments are right (only `ok: true` counts), and each row's or blank's answer; `why` and the rest are kept as written, so read a field of another type as absent. The file's other fields stay here as well; read its table and images from the question's own `table` and `images`, which are checked and ready to draw."
+        "description": "The fields of the format the question's `type` names, as the import file wrote them. The importer checks what scoring needs: the text of every option, item, pair and row, which options or segments are right (only `ok: true` counts), each row's or blank's answer, and a hot spot question's picture, places and areas; `why` and the rest are kept as written, so read a field of another type as absent. The file's other fields stay here as well; read its table and images from the question's own `table` and `images`, which are checked and ready to draw. A hot spot question's picture is only here, in `picture`."
       },
       "ChoiceBody": {
         "type": "object",
@@ -2049,6 +2331,191 @@
           "ans"
         ]
       },
+      "HotspotBody": {
+        "type": "object",
+        "properties": {
+          "picture": {
+            "$ref": "#/components/schemas/HotspotPicture"
+          },
+          "spots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HotspotSpot"
+            },
+            "description": "The places the ask names, 1 to 6. No two share ground, so a mark finds at most one."
+          }
+        },
+        "required": [
+          "picture",
+          "spots"
+        ],
+        "description": "hotspot. Each place found earns 1 point: one place is right or wrong, and several score a point each, with no points off for a mark on no place."
+      },
+      "HotspotPicture": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The picture as a base64 data URL (PNG, JPEG, WebP or SVG), safe to put in an img src as it is."
+          },
+          "svg": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "SVG markup with a viewBox. Draw it in an img from \"data:image/svg+xml;charset=utf-8,\" followed by the markup, trimmed and URI-encoded, the data URL an image's url is."
+          },
+          "alt": {
+            "type": "string",
+            "description": "A short description of what it shows."
+          },
+          "credit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who made the picture or where it is from. Shown under it."
+          }
+        },
+        "required": [
+          "alt"
+        ],
+        "description": "The picture a hot spot question is answered on. Exactly one of src and svg carries it, checked on import as an image is, at most 300 KB. It is sent only here, not in the question's images. Draw it at its own shape, never stretched or cropped: every place and mark is a part of its width and height."
+      },
+      "HotspotSpot": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The place's name, shown once the question is answered."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HotspotArea"
+            },
+            "description": "At least one. A mark in any of them finds the place."
+          },
+          "why": {
+            "type": "string",
+            "description": "Why it is the place, shown once the question is answered."
+          }
+        },
+        "required": [
+          "label",
+          "areas"
+        ]
+      },
+      "HotspotArea": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "ellipse"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "description": "Its center, across."
+              },
+              "y": {
+                "type": "number",
+                "description": "Its center, down."
+              },
+              "rx": {
+                "type": "number",
+                "description": "Half its width, above 0."
+              },
+              "ry": {
+                "type": "number",
+                "description": "Half its height, above 0."
+              }
+            },
+            "required": [
+              "shape",
+              "x",
+              "y",
+              "rx",
+              "ry"
+            ],
+            "description": "An oval, or a circle."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "rect"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "description": "Its left edge."
+              },
+              "y": {
+                "type": "number",
+                "description": "Its top edge."
+              },
+              "w": {
+                "type": "number",
+                "description": "Its width, above 0."
+              },
+              "h": {
+                "type": "number",
+                "description": "Its height, above 0."
+              }
+            },
+            "required": [
+              "shape",
+              "x",
+              "y",
+              "w",
+              "h"
+            ],
+            "description": "A box."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "polygon"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PicturePoint"
+                },
+                "description": "Its corners in order around the outline, 3 to 40. The last joins the first."
+              }
+            },
+            "required": [
+              "shape",
+              "points"
+            ],
+            "description": "A free outline that does not cross itself."
+          }
+        ],
+        "description": "Where a place is on its picture. Every number is a part of the picture: of its width for x, rx and w, and of its height for y, ry and h, from 0 to 1. The import checked that it lies inside the picture and is at least 3% of it wide and tall. A point on its line is in it, and nothing is added around it: draw exactly this area, its line inside the edge."
+      },
+      "PicturePoint": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[x, y]: x a part of the picture's width, from 0 at the left edge to 1 at the right; y a part of its height, from 0 at the top to 1 at the bottom."
+      },
       "QuestionTable": {
         "type": "object",
         "properties": {
@@ -2200,14 +2667,14 @@
               "string",
               "null"
             ],
-            "description": "\"N of M points\" for a multi-part format. Null for single answer and priority."
+            "description": "\"N of M points\" for a multi-part format. Null for single answer, priority, and a hot spot question with one place."
           },
           "ruleText": {
             "type": [
               "string",
               "null"
             ],
-            "description": "How the format is scored, for select all that apply, highlight, a matrix where a row can fit more than one column, and ordering. Null for the others."
+            "description": "How the format is scored, for select all that apply, highlight, a matrix where a row can fit more than one column, ordering, and a hot spot question with more than one place. Null for the others."
           },
           "response": {
             "oneOf": [
@@ -2444,6 +2911,28 @@
               "type",
               "choices"
             ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "hotspot"
+                ]
+              },
+              "marks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PicturePoint"
+                },
+                "description": "The points marked on the picture, in the order they were placed: one for each place. Only as many as the question has places count, the first placed."
+              }
+            },
+            "required": [
+              "type",
+              "marks"
+            ]
           }
         ],
         "description": "An answer, in the format of its question. Every index refers to the stored body, never to the order she saw."
@@ -2556,7 +3045,7 @@
           },
           "code": {
             "type": "string",
-            "description": "The rule it breaks. Stable: a code names its rule for as long as the rule exists, whatever the message's words become, and a new rule gets a new code. More may be added, so show the message of a code you do not know. The codes now, from the format table in packages/questions/src/format.ts: error: `not_json`, `no_questions`, `bad_kind`, `not_an_object`, `unknown_type`, `missing_field`, `not_text`, `twin_of_not_an_id`, `options_min`, `option_needs_text`, `exactly_one_correct`, `sata_needs_correct`, `items_shape`, `pairs_shape`, `matrix_shape`, `matrix_row`, `segments_shape`, `cloze_holes`, `cloze_blank`, `duplicate_column`, `matrixmulti_shape`, `matrixmulti_row`, `matrixmulti_no_right`, `matrixmulti_ans_name`, `matrixmulti_ans_twice`, `matrixmulti_all_right`, `table_shape`, `table_caption`, `table_head`, `images_not_list`, `images_over`, `image_not_object`, `image_needs_alt`, `image_caption`, `image_at`, `image_source`, `image_svg_text`, `image_src_text`, `src_not_data_url`, `image_type_not_accepted`, `src_not_base64`, `src_bad_base64`, `image_too_big`, `image_not_real`, `svg_no_element`, `svg_unsafe`; warning: `missing_field_used_elsewhere`, `twin_of_ignored`, `term_undefined`, `matrix_catch_all`, `matrixmulti_ask`."
+            "description": "The rule it breaks. Stable: a code names its rule for as long as the rule exists, whatever the message's words become, and a new rule gets a new code. More may be added, so show the message of a code you do not know. The codes now, from the format table in packages/questions/src/format.ts: error: `not_json`, `no_questions`, `bad_kind`, `not_an_object`, `unknown_type`, `missing_field`, `not_text`, `twin_of_not_an_id`, `options_min`, `option_needs_text`, `exactly_one_correct`, `sata_needs_correct`, `items_shape`, `pairs_shape`, `matrix_shape`, `matrix_row`, `segments_shape`, `cloze_holes`, `cloze_blank`, `duplicate_column`, `matrixmulti_shape`, `matrixmulti_row`, `matrixmulti_no_right`, `matrixmulti_ans_name`, `matrixmulti_ans_twice`, `matrixmulti_all_right`, `table_shape`, `table_caption`, `table_head`, `images_not_list`, `images_over`, `image_not_object`, `image_needs_alt`, `image_caption`, `image_at`, `image_source`, `image_svg_text`, `image_src_text`, `src_not_data_url`, `image_type_not_accepted`, `src_not_base64`, `src_bad_base64`, `image_too_big`, `image_not_real`, `svg_no_element`, `svg_unsafe`, `hotspot_picture`, `picture_credit`, `picture_view_box`, `hotspot_spots`, `hotspot_spot`, `hotspot_spot_unmarked`, `hotspot_area_shape`, `hotspot_ellipse`, `hotspot_rect`, `hotspot_polygon`, `hotspot_polygon_crosses`, `hotspot_area_outside`, `hotspot_area_too_small`, `hotspot_spots_overlap`; warning: `missing_field_used_elsewhere`, `twin_of_ignored`, `term_undefined`, `matrix_catch_all`, `matrixmulti_ask`, `hotspot_area_small`, `hotspot_ask_count`."
           },
           "question": {
             "oneOf": [
@@ -3441,14 +3930,14 @@
               "string",
               "null"
             ],
-            "description": "\"N of M points\", the banner's point line for a multi-part format. Null for single answer and priority."
+            "description": "\"N of M points\", the banner's point line for a multi-part format. Null for single answer, priority, and a hot spot question with one place."
           },
           "ruleText": {
             "type": [
               "string",
               "null"
             ],
-            "description": "How the format is scored, the banner's rule line: for select all that apply, highlight, and a matrix where a row can fit more than one column, and for ordering. Null for the other formats."
+            "description": "How the format is scored, the banner's rule line: for select all that apply, highlight, and a matrix where a row can fit more than one column, for ordering, and for a hot spot question with more than one place. Null for the other formats."
           },
           "replayed": {
             "type": "boolean"
@@ -6275,7 +6764,8 @@
               "match",
               "matrix",
               "matrixmulti",
-              "cloze"
+              "cloze",
+              "hotspot"
             ]
           },
           "topic": {
@@ -8300,7 +8790,8 @@
               "match",
               "matrix",
               "matrixmulti",
-              "cloze"
+              "cloze",
+              "hotspot"
             ]
           },
           "topic": {

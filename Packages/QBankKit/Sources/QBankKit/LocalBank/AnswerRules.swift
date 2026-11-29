@@ -118,7 +118,7 @@ enum AnswerRules {
             "clientAttemptId": .string(row.string("client_attempt_id")), "questionId": .string(row.string("question_id")), "courseId": .string(question.courseId),
             "status": .string(status.rawValue), "points": .int(score.points), "maxPoints": .int(score.maxPoints), "guessed": .bool(row.flag("guessed")),
             "answeredAt": .string(row.string("answered_at")), "inReview": .bool(inReview), "label": .string(score.label),
-            "pointsText": .optional(score.pointsText(for: type)), "ruleText": .optional(type.scoringRule), "replayed": .bool(replayed),
+            "pointsText": .optional(score.pointsText(for: type)), "ruleText": .optional(score.ruleText(for: type)), "replayed": .bool(replayed),
         ])
     }
 

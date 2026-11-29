@@ -31,6 +31,7 @@ nonisolated enum DebugScenarioCatalog {
         .freeDeleteHeld,
         .signedInDeleteHeld,
         .freeUnknownFormat,
+        .hotspot,
     ]
 
     /// The scenario named `name`, or nil when none is.

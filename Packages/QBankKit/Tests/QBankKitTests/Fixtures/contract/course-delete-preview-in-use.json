@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000801/delete-preview",
@@ -34,7 +34,7 @@
         "body": "You can bring it back for 30 days."
       },
       "refusal": "An exam in NURS 220 is still going. Finish or leave that exam first.",
-      "confirm": "44a5833312c15852",
+      "confirm": "93f33462af30dc36",
       "undoDays": 30
     }
   }

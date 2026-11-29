@@ -267,6 +267,7 @@ nonisolated enum Wording {
         case .matrix: "Matrix"
         case .matrixmulti: "Matrix, check all that fit"
         case .cloze: "Drop-down"
+        case .hotspot: "Hot spot"
         case nil: "Question"
         }
     }

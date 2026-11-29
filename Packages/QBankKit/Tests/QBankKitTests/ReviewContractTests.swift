@@ -14,8 +14,8 @@ struct ReviewContractTests {
         let list = try await client.review(courseID: courseID(of: fixture))
         try expectRequest(transport.requests.first, matches: fixture)
         #expect(list.filter == .all)
-        #expect(list.counts == ReviewList.Counts(all: 7, missed: 2, partial: 4, guessed: 1))
-        #expect(list.questions.count == 7)
+        #expect(list.counts == ReviewList.Counts(all: 8, missed: 2, partial: 5, guessed: 1))
+        #expect(list.questions.count == 8)
         #expect(list.questions.allSatisfy { $0.folderName == "Week 1" && $0.folderID != nil })
     }
 
@@ -66,6 +66,6 @@ struct ReviewContractTests {
         let (client, _) = TestClient.make(transport)
         let cleared = try await client.clearReview(courseID: courseID(of: fixture))
         try expectRequest(transport.requests.first, matches: fixture)
-        #expect(cleared == 7)
+        #expect(cleared == 8)
     }
 }

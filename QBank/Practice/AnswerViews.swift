@@ -73,6 +73,8 @@ struct AnswerArea: View {
                     isLocked: isLocked
                 ) { blank, option in onChange(draft.choosing(option: option, forBlank: blank)) }
             }
+        case .hotspot(let hotspot):
+            HotspotAnswer(hotspot: hotspot, draft: draft, revealed: revealed, isLocked: isLocked, onChange: onChange)
         case .unsupported:
             Text("This question is in a format this version of the app cannot show yet. Update QBank to answer it, or answer it on the web.")
                 .qbankFont(.subheadline)
@@ -210,9 +212,9 @@ private nonisolated struct Line: Shape {
     }
 }
 
-/// A note under a checked passage or drop-down: a colored bar at the leading edge (dashed for a
-/// missed answer), then the text, its tag and its reason.
-private struct RevealNote<Content: View>: View {
+/// A note under a checked passage, drop-down or picture: a colored bar at the leading edge (dashed
+/// for a missed answer), then the text, its tag and its reason.
+struct RevealNote<Content: View>: View {
     let state: RevealState
     @ViewBuilder let content: Content
 

@@ -72,7 +72,7 @@ public enum ImportChecker {
     static let typeLabels: [(type: String, label: String)] = [
         ("single", "Single answer"), ("priority", "Priority / first action"), ("sata", "Select all that apply"), ("highlight", "Highlight"),
         ("order", "Ordered response"), ("match", "Matching"), ("matrix", "Matrix"), ("matrixmulti", "Matrix, check all that fit"),
-        ("cloze", "Drop-down cloze"),
+        ("cloze", "Drop-down cloze"), ("hotspot", "Hot spot"),
     ]
 
     /// Fields the question keeps in a column of its own. The rest of what a question carries stays in its body.
@@ -252,6 +252,10 @@ public enum ImportChecker {
                     found.append(ImportFinding(.matrixMultiAsk, "the ask does not say a row can fit more than one column", at: ["ask"]))
                 }
                 return problem != nil
+            case "hotspot":
+                let checked = ImportHotspot.check(record)
+                found += checked.findings
+                return checked.refused
             case "highlight":
                 let segments = record["segments"]?.list ?? []
                 let marked = segments.map { $0.record?["ok"] == .bool(true) }

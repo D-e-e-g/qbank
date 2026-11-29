@@ -76,6 +76,28 @@ enum JS {
         }
     }
 
+    /// `encodeURIComponent`: every byte except letters, digits and - _ . ! ~ * ' ( ) as %XX.
+    static func encodeURIComponent(_ text: String) -> String {
+        let safe = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()".utf8)
+        var out = ""
+        for byte in text.utf8 {
+            if safe.contains(byte) {
+                out.unicodeScalars.append(Unicode.Scalar(byte))
+            } else {
+                out += String(format: "%%%02X", byte)
+            }
+        }
+        return out
+    }
+
+    /// A regular expression's `\w` without the `u` flag: an ASCII letter, a digit or `_`. `\b` falls between one of these and anything else.
+    static func isWordCharacter(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x5F: true
+        default: false
+        }
+    }
+
     /// Whether `haystack` holds `needle`, as `includes` finds it: by characters as written, where Swift's `contains` also equates canonical forms.
     static func includes(_ haystack: [Unicode.Scalar], _ needle: String) -> Bool {
         let wanted = Array(needle.unicodeScalars)

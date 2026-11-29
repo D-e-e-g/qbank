@@ -15,6 +15,9 @@ nonisolated enum AnswerDraft: Equatable, Sendable {
     /// Column names checked on each row. An empty list is a row with nothing checked yet.
     case matrixmulti([[String]])
     case cloze([Int?])
+    /// One slot per place the picture asks for, in mark order: a point, or nil before that mark is
+    /// placed. A mark she picks up leaves its slot empty, so the next tap gets its number back.
+    case hotspot([HotspotPoint?])
     /// A format this version of the app cannot show.
     case unsupported
 
@@ -35,6 +38,7 @@ nonisolated enum AnswerDraft: Equatable, Sendable {
         case .matrix(_, let rows): self = .matrix(rows.map { _ in nil })
         case .matrixmulti(_, let rows): self = .matrixmulti(rows.map { _ in [] })
         case .cloze(let cloze): self = .cloze(cloze.blanks.map { _ in nil })
+        case .hotspot(let hotspot): self = .hotspot(hotspot.spots.map { _ in nil })
         case .unsupported: self = .unsupported
         }
     }
@@ -52,6 +56,10 @@ nonisolated enum AnswerDraft: Equatable, Sendable {
         case (.matrix(let choices), .matrix(_, let rows)) where choices.count == rows.count: self = .matrix(choices)
         case (.matrixmulti(let choices), .matrixmulti(_, let rows)) where choices.count == rows.count: self = .matrixmulti(choices)
         case (.cloze(let choices), .cloze(let cloze)) where choices.count == cloze.blanks.count: self = .cloze(choices)
+        case (.hotspot(let marks), .hotspot(let hotspot)):
+            // Only as many marks as places count, and fewer leave empty slots.
+            let slots = hotspot.spots.indices.map { marks.indices.contains($0) ? marks[$0] : nil }
+            self = .hotspot(slots)
         default: return nil
         }
     }
@@ -68,6 +76,7 @@ nonisolated enum AnswerDraft: Equatable, Sendable {
         case .matrix(let choices): choices.contains(nil) ? nil : .matrix(choices: choices)
         case .matrixmulti(let choices): choices.contains(where: \.isEmpty) ? nil : .matrixmulti(choices: choices)
         case .cloze(let choices): choices.contains(nil) ? nil : .cloze(choices: choices)
+        case .hotspot(let slots): slots.contains(nil) ? nil : .hotspot(marks: slots.compactMap(\.self))
         case .unsupported: nil
         }
     }
@@ -171,6 +180,42 @@ nonisolated enum AnswerDraft: Equatable, Sendable {
         return .cloze(choices)
     }
 
+    /// A tap on the picture at `point`. With one place, it puts the mark there, wherever the mark
+    /// was. With several, a tap on a mark (`onMark`, its slot) picks it up, and a tap elsewhere places
+    /// the next mark until every place has one; after that it does nothing.
+    func tapping(_ point: HotspotPoint, onMark: Int?) -> AnswerDraft {
+        guard case .hotspot(var slots) = self, !slots.isEmpty else { return self }
+        if slots.count == 1 {
+            slots[0] = point.onPicture
+        } else if let onMark, slots.indices.contains(onMark), slots[onMark] != nil {
+            slots[onMark] = nil
+        } else if let empty = slots.firstIndex(of: nil) {
+            slots[empty] = point.onPicture
+        }
+        return .hotspot(slots)
+    }
+
+    /// Places the next mark in the middle of the picture, as VoiceOver's double tap does. Nothing
+    /// when every place has a mark.
+    func placingMarkInTheMiddle() -> AnswerDraft {
+        guard case .hotspot(var slots) = self, let empty = slots.firstIndex(of: nil) else { return self }
+        slots[empty] = HotspotPoint(x: 0.5, y: 0.5)
+        return .hotspot(slots)
+    }
+
+    /// Moves mark `slot` by a fraction of the picture across (`dx`) and down (`dy`), never off it.
+    func movingMark(_ slot: Int, dx: Double, dy: Double) -> AnswerDraft {
+        guard case .hotspot(var slots) = self, slots.indices.contains(slot), let mark = slots[slot] else { return self }
+        slots[slot] = HotspotPoint(x: mark.x + dx, y: mark.y + dy).onPicture
+        return .hotspot(slots)
+    }
+
+    /// Clear marks: every slot empty again.
+    func clearingMarks() -> AnswerDraft {
+        guard case .hotspot(let slots) = self else { return self }
+        return .hotspot(slots.map { _ in nil })
+    }
+
     private static func toggle(_ picks: [Int], _ index: Int) -> [Int] {
         picks.contains(index) ? picks.filter { $0 != index } : picks + [index]
     }
@@ -263,5 +308,19 @@ nonisolated enum RevealState: Equatable, Sendable {
         case .missed: "Missed"
         case .dim: nil
         }
+    }
+}
+
+nonisolated extension HotspotPoint {
+    /// The point kept on the picture and rounded to a hundredth of a percent, so the answer sent and
+    /// the mark drawn are the same numbers the server grades.
+    var onPicture: HotspotPoint {
+        func fit(_ value: Double) -> Double { (min(1, max(0, value)) * 10_000).rounded() / 10_000 }
+        return HotspotPoint(x: fit(x), y: fit(y))
+    }
+
+    /// "64% across, 59% down", as VoiceOver reads a mark.
+    var spoken: String {
+        "\(Int((x * 100).rounded()))% across, \(Int((y * 100).rounded()))% down"
     }
 }

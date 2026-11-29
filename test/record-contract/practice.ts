@@ -72,6 +72,8 @@ async function studying(): Promise<World> {
     201,
     answer("66666666-6666-4666-8666-000000000004", "Q8", { type: "cloze", choices: [1, null] }, { shuffle: { kind: "cloze", blanks: [[2, 0, 1], [1, 0]] } }),
   );
+  // One mark in the light box and one between the boxes: 1 of 2 places.
+  await world.record("attempt-hotspot", "/api/attempts", 201, answer("66666666-6666-4666-8666-000000000005", "Q9", { type: "hotspot", marks: [[0.25, 0.5], [0.5, 0.5]] }, { shuffle: { kind: "plain" } }));
   const replayed = await world.record("attempt-replayed", "/api/attempts", 200, saved);
   expect(replayed.get("replayed").value === true, "a repeated attempt id was not replayed", replayed.value);
   await world.record("attempt-conflict", "/api/attempts", 409, answer("11111111-1111-4111-8111-111111111111", "Q1", { type: "single", choice: 0 }));

@@ -1,6 +1,6 @@
 {
   "repository": "D-e-e-g/qbank-server",
-  "commit": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "commit": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "path": "packages/questions/conformance/import-cases.json",
-  "sha256": "81c70898c0f501f50c0742ca83e6132b941d50daa849fb2c8c369f9b05c6e7a7"
+  "sha256": "24cadaa750df24cb4e02735ec76bf76654ba577e79ec5435b7a089da4016f11d"
 }

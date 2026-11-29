@@ -46,6 +46,7 @@ enum AnswerScoring {
         case "order": return list(answer["positions"], isWhole)
         case "match", "matrix": return list(answer["choices"]) { $0 == .null || $0?.stringValue != nil }
         case "matrixmulti": return list(answer["choices"]) { list($0) { $0?.stringValue != nil } }
+        case "hotspot": return list(answer["marks"]) { isPoint($0) }
         default: return list(answer["choices"]) { $0 == .null || isWhole($0) }
         }
     }
@@ -53,6 +54,12 @@ enum AnswerScoring {
     private static func list(_ value: JSONValue?, _ isItem: (JSONValue?) -> Bool) -> Bool {
         guard case .array(let items)? = value else { return false }
         return items.allSatisfy { isItem($0) }
+    }
+
+    /// A mark: `[x, y]`, two finite numbers.
+    private static func isPoint(_ value: JSONValue?) -> Bool {
+        guard case .array(let pair)? = value, pair.count == 2 else { return false }
+        return pair.allSatisfy { if case .number(let number) = $0 { number.isFinite } else { false } }
     }
 
     /// JavaScript's `Number.isInteger`, within what a stored index can hold.

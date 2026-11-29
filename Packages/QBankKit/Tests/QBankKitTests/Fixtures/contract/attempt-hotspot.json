@@ -1,0 +1,49 @@
+{
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "request": {
+    "method": "POST",
+    "path": "/api/attempts",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "clientAttemptId": "66666666-6666-4666-8666-000000000005",
+      "questionId": "00000000-0000-4000-8010-000000000010",
+      "response": {
+        "type": "hotspot",
+        "marks": [
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "guessed": false,
+      "shuffle": {
+        "kind": "plain"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "clientAttemptId": "66666666-6666-4666-8666-000000000005",
+      "questionId": "00000000-0000-4000-8010-000000000010",
+      "courseId": "c0000000-0000-4000-8000-000000000201",
+      "status": "partial",
+      "points": 1,
+      "maxPoints": 2,
+      "guessed": false,
+      "answeredAt": "2026-11-29T08:03:17.622Z",
+      "inReview": true,
+      "label": "Partly correct",
+      "pointsText": "1 of 2 points",
+      "ruleText": "+1 for each place found",
+      "replayed": false
+    }
+  }
+}

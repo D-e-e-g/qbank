@@ -24,7 +24,7 @@ struct AnswerDraftTests {
         #expect(AnswerDraft(body: multi, layout: .plain) == .matrixmulti([[], []]))
         let cloze = Cloze(text: "{0} {1}", blanks: [ClozeBlank(options: ["a"], answer: 0), ClozeBlank(options: ["b"], answer: 0)])
         #expect(AnswerDraft(body: .cloze(cloze), layout: .plain) == .cloze([nil, nil]))
-        #expect(AnswerDraft(body: .unsupported(typeName: "hotspot"), layout: .plain) == .unsupported)
+        #expect(AnswerDraft(body: .unsupported(typeName: "bowtie"), layout: .plain) == .unsupported)
     }
 
     @Test func checkWaitsUntilEveryPartIsFilledButOrderingAlwaysCounts() {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The nine question formats the runner supports.
+/// The ten question formats the runner supports.
 public enum QuestionType: String, Codable, Sendable, CaseIterable {
     case single
     case priority
@@ -12,6 +12,8 @@ public enum QuestionType: String, Codable, Sendable, CaseIterable {
     /// A matrix where one row can fit more than one column.
     case matrixmulti
     case cloze
+    /// A picture where she marks the right places.
+    case hotspot
 }
 
 /// `GET /api/practice-sets/{id}`, and the Review runner's questions, which share the shape.
@@ -188,7 +190,9 @@ public enum QuestionBody: Sendable, Equatable {
     case matrix(columns: [String], rows: [MatrixRow])
     case matrixmulti(columns: [String], rows: [MatrixMultiRow])
     case cloze(Cloze)
-    /// A format added to the server after this version of the app.
+    case hotspot(Hotspot)
+    /// A format added to the server after this version of the app, or a hot spot question whose
+    /// picture or areas this version cannot draw.
     case unsupported(typeName: String)
 
     public var type: QuestionType? {
@@ -202,6 +206,7 @@ public enum QuestionBody: Sendable, Equatable {
         case .matrix: .matrix
         case .matrixmulti: .matrixmulti
         case .cloze: .cloze
+        case .hotspot: .hotspot
         case .unsupported: nil
         }
     }
@@ -228,6 +233,9 @@ public enum QuestionBody: Sendable, Equatable {
         case .matrixmulti:
             self = .matrixmulti(columns: try required(raw.columns, "columns"), rows: try Self.rows(MatrixMultiRow.self, in: json))
         case .cloze: self = .cloze(try required(raw.cloze, "cloze"))
+        case .hotspot:
+            // A picture or an area this version cannot draw shows the update note, as a new format does.
+            self = try Hotspot(json: json).map(Self.hotspot) ?? .unsupported(typeName: typeName)
         }
     }
 

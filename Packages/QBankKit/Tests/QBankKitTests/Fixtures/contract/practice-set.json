@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000201",
@@ -352,6 +352,72 @@
                   ]
                 }
               ]
+            }
+          },
+          "table": null,
+          "images": [],
+          "terms": []
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000010",
+          "publicId": "Q9",
+          "position": 9,
+          "type": "hotspot",
+          "topic": "Invented hot spot topic",
+          "cj": "Analyze cues",
+          "stem": "An invented drawing of two boxes.",
+          "ask": "Tap the two boxes.",
+          "rationale": "Each box is a place.",
+          "takeaway": "Find both.",
+          "body": {
+            "spots": [
+              {
+                "why": "Invented reason.",
+                "areas": [
+                  {
+                    "h": 0.6,
+                    "w": 0.3,
+                    "x": 0.1,
+                    "y": 0.2,
+                    "shape": "rect"
+                  }
+                ],
+                "label": "The light box"
+              },
+              {
+                "areas": [
+                  {
+                    "x": 0.75,
+                    "y": 0.5,
+                    "rx": 0.15,
+                    "ry": 0.3,
+                    "shape": "ellipse"
+                  },
+                  {
+                    "shape": "polygon",
+                    "points": [
+                      [
+                        0.6,
+                        0.85
+                      ],
+                      [
+                        0.9,
+                        0.85
+                      ],
+                      [
+                        0.75,
+                        0.98
+                      ]
+                    ]
+                  }
+                ],
+                "label": "The dark box"
+              }
+            ],
+            "picture": {
+              "alt": "An invented drawing of a light box and a dark box",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#fff\"/><rect x=\"20\" y=\"20\" width=\"60\" height=\"60\" fill=\"#ccc\"/><rect x=\"120\" y=\"20\" width=\"60\" height=\"60\" fill=\"#999\"/></svg>",
+              "credit": "Invented for the contract"
             }
           },
           "table": null,

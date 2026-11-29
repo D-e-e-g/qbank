@@ -9,6 +9,7 @@ import Foundation
 /// - `matrix`: `choices[i]` is the column name she picked for row i, or nil.
 /// - `matrixmulti`: `choices[i]` is the column names she checked for row i. An empty list is a blank row.
 /// - `cloze`: `choices[i]` is the option index she picked for blank i, or nil.
+/// - `hotspot`: `marks` are the points she marked, in fractions of the picture's width and height.
 public enum AnswerResponse: Codable, Sendable, Equatable, Hashable {
     case single(choice: Int)
     case priority(choice: Int)
@@ -19,6 +20,7 @@ public enum AnswerResponse: Codable, Sendable, Equatable, Hashable {
     case matrix(choices: [String?])
     case matrixmulti(choices: [[String]])
     case cloze(choices: [Int?])
+    case hotspot(marks: [HotspotPoint])
 
     public var type: QuestionType {
         switch self {
@@ -31,11 +33,12 @@ public enum AnswerResponse: Codable, Sendable, Equatable, Hashable {
         case .matrix: .matrix
         case .matrixmulti: .matrixmulti
         case .cloze: .cloze
+        case .hotspot: .hotspot
         }
     }
 
     private enum CodingKeys: String, CodingKey {
-        case type, choice, picks, positions, choices
+        case type, choice, picks, positions, choices, marks
     }
 
     public init(from decoder: any Decoder) throws {
@@ -51,6 +54,7 @@ public enum AnswerResponse: Codable, Sendable, Equatable, Hashable {
         case .matrix: self = .matrix(choices: try container.decode([String?].self, forKey: .choices))
         case .matrixmulti: self = .matrixmulti(choices: try container.decode([[String]].self, forKey: .choices))
         case .cloze: self = .cloze(choices: try container.decode([Int?].self, forKey: .choices))
+        case .hotspot: self = .hotspot(marks: try container.decode([HotspotPoint].self, forKey: .marks))
         }
     }
 
@@ -64,6 +68,7 @@ public enum AnswerResponse: Codable, Sendable, Equatable, Hashable {
         case .match(let choices), .matrix(let choices): try container.encode(choices, forKey: .choices)
         case .matrixmulti(let choices): try container.encode(choices, forKey: .choices)
         case .cloze(let choices): try container.encode(choices, forKey: .choices)
+        case .hotspot(let marks): try container.encode(marks, forKey: .marks)
         }
     }
 }
@@ -79,7 +84,7 @@ public enum Layout: Codable, Sendable, Equatable, Hashable {
     case match(choices: [String])
     /// Drop-down: for each blank, original option indexes in the order the menu shows them.
     case cloze(blanks: [[Int]])
-    /// Highlight and matrix keep their stored order.
+    /// Highlight, matrix and hot spot keep their stored order.
     case plain
 
     private enum CodingKeys: String, CodingKey {
@@ -133,7 +138,7 @@ public enum Layout: Codable, Sendable, Equatable, Hashable {
             return .match(choices: (pairs.map(\.right) + extra.map(\.right)).shuffled(using: &generator))
         case .cloze(let cloze):
             return .cloze(blanks: cloze.blanks.map { Array($0.options.indices).shuffled(using: &generator) })
-        case .highlight, .matrix, .matrixmulti, .unsupported:
+        case .highlight, .matrix, .matrixmulti, .hotspot, .unsupported:
             return .plain
         }
     }

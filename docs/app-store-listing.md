@@ -32,7 +32,7 @@ The copy describes only what the build does. Apple rejects a listing that promis
 
 Up to 170 characters; can change at any time without a new review.
 
-> Practice your own questions on any course or topic, even offline: nine question formats, a Review list of what you missed, and timed exams. Free on iPhone and iPad.
+> Practice your own questions on any course or topic, even offline: ten question formats, a Review list of what you missed, and timed exams. Free on iPhone and iPad.
 
 ## Description
 
@@ -51,7 +51,7 @@ Bring your own questions
 - Keep them in study topics or courses, with pages and folders.
 
 Practice the way the exam asks
-- Nine question formats: single answer, priority and first action, select all that apply, highlight, ordered response, matching, matrix, matrix with several answers per row, and drop-down.
+- Ten question formats: single answer, priority and first action, select all that apply, highlight, ordered response, matching, matrix, matrix with several answers per row, drop-down, and hot spot, where you mark places on a picture.
 - Tables and images inside the question.
 - Mark an answer as a guess, so a lucky guess still comes back for review.
 - After each answer: what was right, and the rationale and key takeaway when your set has them.
@@ -90,7 +90,7 @@ About 3,000 characters. What each claim rests on:
 | The bank on the device, offline, exams included | the on-phone bank (`Packages/QBankKit/Sources/QBankKit/LocalBank/`), whose exams use `ExamPlanner.swift` |
 | Import a file; the published format | Add > Import a question file; https://qbank-app.dimitrygallego.com/format |
 | Write questions: three formats | Add > Write questions (`QBank/Add/WriteDraft.swift`: single answer, select all, true or false) |
-| Nine formats | `Packages/QBankKit/Sources/QBankKit/Models/Question.swift`, named as `/format` names them |
+| Ten formats | `Packages/QBankKit/Sources/QBankKit/Models/Question.swift`, named as `/format` names them |
 | Guess, rationale, takeaway | `QBank/Practice/` ("I'm guessing", "Check answer"); a rationale or takeaway shows only when the question has one |
 | Review leaves on a fully right answer without a guess | `QBank/Review/ReviewView.swift` |
 | Terms | the topic's Terms list (`QBank/Terms/TermsView.swift`) |
