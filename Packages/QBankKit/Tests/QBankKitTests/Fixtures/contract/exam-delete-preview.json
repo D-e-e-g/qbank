@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/exams/e0000000-0000-4000-8000-000000000701/delete-preview",
@@ -13,8 +13,8 @@
     "body": {
       "examId": "e0000000-0000-4000-8000-000000000701",
       "courseId": "c0000000-0000-4000-8000-000000000701",
-      "startedAt": "2026-11-27T02:26:35.463Z",
-      "finishedAt": "2026-11-27T02:26:35.490Z",
+      "startedAt": "2026-11-29T08:03:27.486Z",
+      "finishedAt": "2026-11-29T08:03:27.525Z",
       "questionCount": 3,
       "answeredCount": 2,
       "changedCount": 1,
@@ -51,7 +51,7 @@
         "body": "Your 2 answers on it go with it and stop counting toward your progress. 1 question goes back to your answer before it, and 1 question goes back to not answered. You can undo this for 30 days."
       },
       "refusal": null,
-      "confirm": "17def0508675700e",
+      "confirm": "d4ad394b327373d2",
       "undoDays": 30
     }
   }

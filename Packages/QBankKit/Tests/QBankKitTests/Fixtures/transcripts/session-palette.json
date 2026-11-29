@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "world": "session-palette",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:22.497Z",
+      "at": "2026-11-29T08:03:04.656Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-01T02:26:22.497Z"
+          "expiresAt": "2028-01-03T08:03:04.656Z"
         }
       }
     },
     {
       "step": "request",
       "name": "palette",
-      "at": "2026-11-27T02:26:22.555Z",
+      "at": "2026-11-29T08:03:04.715Z",
       "request": {
         "method": "PUT",
         "path": "/api/me/palette",
@@ -78,7 +78,7 @@
     {
       "step": "request",
       "name": "session-slate",
-      "at": "2026-11-27T02:26:22.560Z",
+      "at": "2026-11-29T08:03:04.721Z",
       "request": {
         "method": "GET",
         "path": "/api/session",
@@ -106,7 +106,7 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-01T02:26:22.497Z"
+          "expiresAt": "2028-01-03T08:03:04.656Z"
         }
       }
     }

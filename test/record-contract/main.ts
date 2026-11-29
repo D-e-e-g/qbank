@@ -6,8 +6,8 @@
 // database, signs in with invented accounts, drives the real routes (Make questions and exam
 // twins with the server's fake model), and keeps the exchanges it names. Every fixture is written
 // stamped with the commit, openapi.json is copied, and pin.json names the commit. The server's
-// import conformance corpus is copied byte for byte, and import-cases.pin.json names the same
-// commit and the copy's hash. Each world is also written as a transcript in transcripts/: all its
+// conformance corpora, its import cases and its hot spot grading cases, are copied byte for byte,
+// and each one's .pin.json names the same commit and the copy's hash. Each world is also written as a transcript in transcripts/: all its
 // calls in order, named or not, so a replay of the requests meets the same state the recording did.
 // It does not fetch or modify the checkout, and it fails when a fixture or a transcript in the
 // directory has no scenario.
@@ -43,6 +43,7 @@ const IMAGES: Record<string, string> = {
   cfb52a360d6b8be5b602eb3431e2fab893bb672e: "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:4d54c9bbc2337d3ba4312933e360707724dd5b1bd89cc83ce1b794fc3f00b53e",
   "3501671a3e21bd48bf69f6b6f0b831b5d90506c6": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:faa743d8dc0c5300c15743e231c608369fab64fc5f2162b5663e6e6127a3dd02",
   d86a61f20f1cc4436c3ad09f655881297bfda187: "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:2c1d5fdcae64001a1c43868c1ee685ceda40cd4807dd8471d1da38ecd89c6bd7",
+  "0c1df0051099818db12920f7b1d22a035a495dc5": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:bc8a254986352974a0ed686175d9cc5ef04656724a74165c16e8106726e3a097",
 };
 
 const SCENARIOS: (() => Promise<World[]>)[] = [recordAdmin, recordSessions, recordAccountDeletion, recordAgents, recordPractice, recordOrganizing, recordDeletion, recordTopics, recordMakeQuestions, recordTwins];
@@ -91,11 +92,13 @@ copyFileSync(openapiPath, join(fixturesDir, "openapi.json"));
 writeFileSync(join(fixturesDir, "pin.json"), `${JSON.stringify({ repository, commit, path: "apps/api/openapi.json", image }, null, 2)}\n`);
 
 // openapi.json is at apps/api/ of the checkout, so the checkout is two directories up.
-const corpusPath = "packages/questions/conformance/import-cases.json";
-const corpus = readFileSync(join(dirname(openapiPath), "../..", corpusPath));
-writeFileSync(join(fixturesDir, "import-cases.json"), corpus);
-const sha256 = createHash("sha256").update(corpus).digest("hex");
-writeFileSync(join(fixturesDir, "import-cases.pin.json"), `${JSON.stringify({ repository, commit, path: corpusPath, sha256 }, null, 2)}\n`);
+for (const name of ["import-cases", "hotspot-score-cases"]) {
+  const corpusPath = `packages/questions/conformance/${name}.json`;
+  const corpus = readFileSync(join(dirname(openapiPath), "../..", corpusPath));
+  writeFileSync(join(fixturesDir, `${name}.json`), corpus);
+  const sha256 = createHash("sha256").update(corpus).digest("hex");
+  writeFileSync(join(fixturesDir, `${name}.pin.json`), `${JSON.stringify({ repository, commit, path: corpusPath, sha256 }, null, 2)}\n`);
+}
 console.log(`recorded ${String(recorded.size)} fixtures and ${String(transcripts.size)} transcripts live at ${commit}`);
 if (unrecorded.length > 0) {
   throw new Error(`No scenario records these fixtures: ${unrecorded.join(", ")}`);

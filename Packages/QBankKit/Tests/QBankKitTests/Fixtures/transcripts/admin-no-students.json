@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "world": "admin-no-students",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:16.383Z",
+      "at": "2026-11-29T08:02:58.796Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-01T02:26:16.383Z"
+          "expiresAt": "2028-01-03T08:02:58.796Z"
         }
       }
     },
     {
       "step": "request",
       "name": "admin-students-none",
-      "at": "2026-11-27T02:26:16.512Z",
+      "at": "2026-11-29T08:02:58.881Z",
       "request": {
         "method": "GET",
         "path": "/api/admin/students",

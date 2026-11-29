@@ -62,7 +62,7 @@ struct SittingTests {
         let older = #"{"id":"s1","courseId":"c1","title":"T","weekLabel":"W","kind":"practice","questions":[\#(question)]}"#
         #expect(try QBankJSON.decoder.decode(PracticeSet.self, from: Data(older.utf8)).sitting == nil)
 
-        let answer = #"{"clientAttemptId":"a1","questionId":"q1","status":"correct","points":1,"maxPoints":1,"guessed":false,"answeredAt":"2026-11-01T00:00:00.000Z","inReview":false,"label":"Correct","pointsText":null,"ruleText":null,"response":{"type":"hotspot","x":3},"shuffle":{"kind":"later"},"addedLater":1}"#
+        let answer = #"{"clientAttemptId":"a1","questionId":"q1","status":"correct","points":1,"maxPoints":1,"guessed":false,"answeredAt":"2026-11-01T00:00:00.000Z","inReview":false,"label":"Correct","pointsText":null,"ruleText":null,"response":{"type":"bowtie","x":3},"shuffle":{"kind":"later"},"addedLater":1}"#
         let newer = #"{"id":"s1","courseId":"c1","title":"T","weekLabel":"W","kind":"practice","questions":[\#(question)],"sitting":{"id":null,"startedAt":null,"answeredQuestionIds":["q1"],"answers":[\#(answer)],"addedLater":true}}"#
         let sitting = try #require(try QBankJSON.decoder.decode(PracticeSet.self, from: Data(newer.utf8)).sitting)
         #expect(sitting.answers.first?.questionID == "q1", "a response or shuffle in a shape this version does not know is not read")

@@ -447,7 +447,8 @@ struct DebugLaunchScenarioTests {
         let app = try #require(Self.launch("signed-in"))
         let set = try await app.client.practiceSet(id: "mixed-v1")
         #expect(set.courseID == FakeQBankServer.mentalHealthID)
-        #expect(set.questions.compactMap(\.type) == QuestionType.allCases.filter { $0 != .matrixmulti })
+        // The check-all matrix and the hot spot have scenarios of their own.
+        #expect(set.questions.compactMap(\.type) == QuestionType.allCases.filter { $0 != .matrixmulti && $0 != .hotspot })
         #expect(set.questions.allSatisfy { !$0.rationale.isEmpty && !$0.takeaway.isEmpty })
         #expect(set.questions[1].table != nil)
         #expect(set.questions[0].images.first?.placement == .rationale)
@@ -512,6 +513,39 @@ struct DebugLaunchScenarioTests {
         let folder = try #require(course.folders.first { $0.id == FakeStudy.weeks1to3 })
         #expect(folder.sets.map(\.id) == [FakePracticeQuestions.findingsSetID])
         #expect(folder.sets[0].questionCount == 1)
+    }
+
+    @Test func hotspotScenarioServesOnePlaceThenTwoOnOneDrawing() async throws {
+        let app = try #require(Self.launch("hotspot"))
+        let set = try await app.client.practiceSet(id: FakeHotspotQuestions.setID)
+        #expect(set.questions.compactMap(\.type) == [.hotspot, .hotspot])
+        guard case .hotspot(let one) = set.questions[0].body, case .hotspot(let two) = set.questions[1].body else {
+            Issue.record("expected two hot spot questions")
+            return
+        }
+        #expect(one.spots.map(\.label) == ["Center of the forehead"])
+        #expect(two.spots.map(\.label) == ["Temple, left of the picture", "Temple, right of the picture"])
+        #expect(one.picture.credit == "Drawn for this set" && two.picture.credit == nil)
+        #expect(HotspotImages.size(of: one.picture) == CGSize(width: 300, height: 300))
+
+        let forehead = HotspotPoint(x: 0.5, y: 0.35)
+        let cheek = HotspotPoint(x: 0.64, y: 0.62)
+        let leftTemple = HotspotPoint(x: 0.32, y: 0.44)
+        let saved = try await app.client.recordAttempt(
+            AttemptSubmission(clientAttemptID: "fake-hot-1", questionID: set.questions[0].id, response: .hotspot(marks: [forehead]))
+        )
+        #expect(saved.status == .correct && saved.points == 1 && saved.maxPoints == 1)
+        #expect(saved.pointsText == nil && saved.ruleText == nil, "one place is right or wrong, with no points or rule line")
+        let partly = try await app.client.recordAttempt(
+            AttemptSubmission(clientAttemptID: "fake-hot-2", questionID: set.questions[1].id, response: .hotspot(marks: [leftTemple, cheek]))
+        )
+        #expect(partly.status == .partial && partly.points == 1 && partly.maxPoints == 2)
+        #expect(partly.pointsText == "1 of 2 points" && partly.ruleText == "+1 for each place found")
+
+        let course = try await app.client.course(id: FakeQBankServer.mentalHealthID)
+        let folder = try #require(course.folders.first { $0.id == FakeStudy.weeks1to3 })
+        #expect(folder.sets.map(\.id) == [FakeHotspotQuestions.setID])
+        #expect(folder.sets[0].questionCount == 2)
     }
 
     @Test func unknownScenarioIsRejected() {

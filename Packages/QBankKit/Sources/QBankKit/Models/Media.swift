@@ -81,6 +81,43 @@ public struct QuestionImage: Sendable, Equatable {
         case dataURL(String)
         /// SVG markup.
         case svg(String)
+
+        /// Reads exactly one of a `src` data URL and `svg` markup, with the server's picture
+        /// checks. Nil when there is neither, both, or one the checks refuse.
+        init?(src: JSONValue, svg: JSONValue) {
+            guard src.isNull != svg.isNull else { return nil }
+            if let markup = svg.stringValue {
+                guard QuestionImage.svgIsSafe(markup, bytes: markup.utf8.count) else { return nil }
+                // Trimmed as the server trims it, so the markup drawn is the markup it checked.
+                self = .svg(JS.trim(markup))
+            } else if let url = src.stringValue {
+                let trimmed = JS.trim(url)
+                guard QuestionImage.dataURLIsSafe(trimmed) else { return nil }
+                self = .dataURL(trimmed)
+            } else {
+                return nil
+            }
+        }
+
+        /// The data URL a screen draws, as the server builds an image's: SVG markup trimmed and
+        /// percent-encoded as UTF-8 text, or the base64 data URL as it is.
+        public var url: String {
+            switch self {
+            case .svg(let markup): "data:image/svg+xml;charset=utf-8," + JS.encodeURIComponent(JS.trim(markup))
+            case .dataURL(let url): url
+            }
+        }
+
+        /// The file's bytes and media type. SVG markup returns its UTF-8 bytes.
+        public var file: (mediaType: String, data: Data)? {
+            switch self {
+            case .svg(let markup):
+                return ("image/svg+xml", Data(markup.utf8))
+            case .dataURL(let url):
+                guard let parsed = DataURL(url), let data = parsed.decoded else { return nil }
+                return (parsed.mediaType, data)
+            }
+        }
     }
 
     /// The most images a question may carry.
@@ -94,15 +131,7 @@ public struct QuestionImage: Sendable, Equatable {
     public let placement: Placement
 
     /// The image file's bytes and media type, for a data URL source. SVG markup returns its UTF-8 bytes.
-    public var file: (mediaType: String, data: Data)? {
-        switch source {
-        case .svg(let markup):
-            return ("image/svg+xml", Data(markup.utf8))
-        case .dataURL(let url):
-            guard let parsed = DataURL(url), let data = parsed.decoded else { return nil }
-            return (parsed.mediaType, data)
-        }
-    }
+    public var file: (mediaType: String, data: Data)? { source.file }
 
     /// The images in a question body that are safe to draw, in order, at most four.
     public static func read(_ json: JSONValue?) -> [QuestionImage] {
@@ -129,19 +158,8 @@ public struct QuestionImage: Sendable, Equatable {
         } else {
             return nil
         }
-        let src = object["src"] ?? .null
-        let svg = object["svg"] ?? .null
-        guard src.isNull != svg.isNull else { return nil }
-        if let markup = svg.stringValue {
-            guard Self.svgIsSafe(markup, bytes: markup.utf8.count) else { return nil }
-            source = .svg(markup.trimmingCharacters(in: .whitespacesAndNewlines))
-        } else if let url = src.stringValue {
-            let trimmed = url.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard Self.dataURLIsSafe(trimmed) else { return nil }
-            source = .dataURL(trimmed)
-        } else {
-            return nil
-        }
+        guard let source = Source(src: object["src"] ?? .null, svg: object["svg"] ?? .null) else { return nil }
+        self.source = source
         self.alt = alt
         let trimmedCaption = caption.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.caption = trimmedCaption?.isEmpty == false ? trimmedCaption : nil
@@ -150,7 +168,7 @@ public struct QuestionImage: Sendable, Equatable {
 
     private static let imageTypes: Set<String> = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"]
 
-    private static func dataURLIsSafe(_ url: String) -> Bool {
+    fileprivate static func dataURLIsSafe(_ url: String) -> Bool {
         guard let parsed = DataURL(url), imageTypes.contains(parsed.mediaType), parsed.isBase64 else { return false }
         let payload = parsed.payload
         guard !payload.isEmpty, payload.count % 4 != 1, payload.wholeMatch(of: /[A-Za-z0-9+\/]+={0,2}/) != nil else { return false }
@@ -162,7 +180,7 @@ public struct QuestionImage: Sendable, Equatable {
     }
 
     // The checks the server runs on stored markup: no scripts, event handlers, or outside links.
-    private static func svgIsSafe(_ svg: String, bytes: Int) -> Bool {
+    fileprivate static func svgIsSafe(_ svg: String, bytes: Int) -> Bool {
         guard bytes <= maxBytes else { return false }
         let text = svg.lowercased()
         guard text.contains("<svg") else { return false }

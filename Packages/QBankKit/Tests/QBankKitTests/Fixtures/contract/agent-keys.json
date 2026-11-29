@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/agent-keys",
@@ -18,9 +18,9 @@
           "scopes": [
             "import"
           ],
-          "createdAt": "2026-11-27T02:26:29.097Z",
+          "createdAt": "2026-11-29T08:03:13.803Z",
           "lastUsedAt": null,
-          "revokedAt": "2026-11-27T02:26:29.153Z"
+          "revokedAt": "2026-11-29T08:03:13.931Z"
         },
         {
           "id": "00000000-0000-4000-8009-000000000002",
@@ -29,7 +29,7 @@
             "import",
             "manage"
           ],
-          "createdAt": "2026-11-27T02:26:29.091Z",
+          "createdAt": "2026-11-29T08:03:13.655Z",
           "lastUsedAt": null,
           "revokedAt": null
         },
@@ -40,8 +40,8 @@
             "import",
             "read"
           ],
-          "createdAt": "2026-11-27T02:26:29.074Z",
-          "lastUsedAt": "2026-11-27T02:26:29.126Z",
+          "createdAt": "2026-11-29T08:03:13.602Z",
+          "lastUsedAt": "2026-11-29T08:03:13.879Z",
           "revokedAt": null
         }
       ]

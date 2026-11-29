@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000201",
@@ -21,7 +21,7 @@
         "number": 1,
         "name": "Semester 1"
       },
-      "questionCount": 10,
+      "questionCount": 11,
       "examQuestionCount": 4,
       "examTimeLimitSeconds": 360,
       "weekCount": 2,
@@ -40,9 +40,9 @@
               "id": "5e700000-0000-4000-8000-000000000201",
               "title": "Week 1 - Set 1: Invented basics",
               "description": "Invented practice questions, one per format.",
-              "questionCount": 8,
-              "importedAt": "2026-11-27T02:26:30.124Z",
-              "activeSince": "2026-11-27T02:26:30.124Z",
+              "questionCount": 9,
+              "importedAt": "2026-11-29T08:03:17.259Z",
+              "activeSince": "2026-11-29T08:03:17.259Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -58,7 +58,8 @@
                 "00000000-0000-4000-8010-000000000006",
                 "00000000-0000-4000-8010-000000000007",
                 "00000000-0000-4000-8010-000000000008",
-                "00000000-0000-4000-8010-000000000009"
+                "00000000-0000-4000-8010-000000000009",
+                "00000000-0000-4000-8010-000000000010"
               ],
               "importedByAgent": null
             }
@@ -73,8 +74,8 @@
               "title": "Week 2 - Set 1: Invented follow-up",
               "description": "Two more invented questions.",
               "questionCount": 2,
-              "importedAt": "2026-11-27T02:26:30.159Z",
-              "activeSince": "2026-11-27T02:26:30.159Z",
+              "importedAt": "2026-11-29T08:03:17.308Z",
+              "activeSince": "2026-11-29T08:03:17.308Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -83,8 +84,8 @@
               "run": "new",
               "sitting": null,
               "questionIds": [
-                "00000000-0000-4000-8010-000000000010",
-                "00000000-0000-4000-8010-000000000011"
+                "00000000-0000-4000-8010-000000000011",
+                "00000000-0000-4000-8010-000000000012"
               ],
               "importedByAgent": null
             }
@@ -103,9 +104,9 @@
               "id": "5e700000-0000-4000-8000-000000000201",
               "title": "Week 1 - Set 1: Invented basics",
               "description": "Invented practice questions, one per format.",
-              "questionCount": 8,
-              "importedAt": "2026-11-27T02:26:30.124Z",
-              "activeSince": "2026-11-27T02:26:30.124Z",
+              "questionCount": 9,
+              "importedAt": "2026-11-29T08:03:17.259Z",
+              "activeSince": "2026-11-29T08:03:17.259Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -121,7 +122,8 @@
                 "00000000-0000-4000-8010-000000000006",
                 "00000000-0000-4000-8010-000000000007",
                 "00000000-0000-4000-8010-000000000008",
-                "00000000-0000-4000-8010-000000000009"
+                "00000000-0000-4000-8010-000000000009",
+                "00000000-0000-4000-8010-000000000010"
               ],
               "importedByAgent": null
             }
@@ -147,8 +149,8 @@
               "title": "Week 2 - Set 1: Invented follow-up",
               "description": "Two more invented questions.",
               "questionCount": 2,
-              "importedAt": "2026-11-27T02:26:30.159Z",
-              "activeSince": "2026-11-27T02:26:30.159Z",
+              "importedAt": "2026-11-29T08:03:17.308Z",
+              "activeSince": "2026-11-29T08:03:17.308Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -157,8 +159,8 @@
               "run": "new",
               "sitting": null,
               "questionIds": [
-                "00000000-0000-4000-8010-000000000010",
-                "00000000-0000-4000-8010-000000000011"
+                "00000000-0000-4000-8010-000000000011",
+                "00000000-0000-4000-8010-000000000012"
               ],
               "importedByAgent": null
             }

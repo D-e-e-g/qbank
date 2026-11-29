@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "POST",
     "path": "/api/question-jobs",
@@ -97,8 +97,8 @@
       "title": null,
       "photoCount": 0,
       "sets": [],
-      "createdAt": "2026-11-26 21:26:43.758-05",
-      "updatedAt": "2026-11-26 21:26:43.758-05",
+      "createdAt": "2026-11-29 03:03:34.369-05",
+      "updatedAt": "2026-11-29 03:03:34.369-05",
       "finishedAt": null,
       "failure": null,
       "warnings": [],

@@ -81,6 +81,31 @@
         }
       ],
       &quot;rationale&quot;: &quot;Lakes are larger than ponds, and oceans dwarf both.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g4&quot;,
+      &quot;type&quot;: &quot;hotspot&quot;,
+      &quot;ask&quot;: &quot;Tap the lake on this map.&quot;,
+      &quot;picture&quot;: {
+        &quot;svg&quot;: &quot;&lt;svg xmlns=\&quot;http://www.w3.org/2000/svg\&quot; viewBox=\&quot;0 0 200 120\&quot;&gt;&lt;rect width=\&quot;200\&quot; height=\&quot;120\&quot; fill=\&quot;#e3ecd2\&quot;/&gt;&lt;ellipse cx=\&quot;60\&quot; cy=\&quot;60\&quot; rx=\&quot;30\&quot; ry=\&quot;20\&quot; fill=\&quot;#8fbfe6\&quot;/&gt;&lt;path d=\&quot;M150 0 C135 40 165 80 150 120\&quot; stroke=\&quot;#8fbfe6\&quot; stroke-width=\&quot;8\&quot; fill=\&quot;none\&quot;/&gt;&lt;/svg&gt;&quot;,
+        &quot;alt&quot;: &quot;A map with an oval lake on the left and a river running down the right&quot;,
+        &quot;credit&quot;: &quot;Drawn for this example&quot;
+      },
+      &quot;spots&quot;: [
+        {
+          &quot;label&quot;: &quot;The lake&quot;,
+          &quot;areas&quot;: [
+            {
+              &quot;shape&quot;: &quot;ellipse&quot;,
+              &quot;x&quot;: 0.3,
+              &quot;y&quot;: 0.5,
+              &quot;rx&quot;: 0.16,
+              &quot;ry&quot;: 0.18
+            }
+          ],
+          &quot;why&quot;: &quot;A lake is still water with land all around it. The line on the right is a river.&quot;
+        }
+      ]
     }
   ]
 }</code></pre>
@@ -136,6 +161,7 @@
 <tr><td><code>matrix</code></td><td>Matrix</td><td><code>rows</code></td><td>At least 1</td></tr>
 <tr><td><code>matrixmulti</code></td><td>Matrix, check all that fit</td><td><code>rows</code></td><td>At least 1</td></tr>
 <tr><td><code>cloze</code></td><td>Drop-down cloze</td><td><code>blanks</code></td><td>One per {0}, {1}... in the text, each with at least 2 options</td></tr>
+<tr><td><code>hotspot</code></td><td>Hot spot</td><td><code>spots</code></td><td>1 to 6</td></tr>
 </tbody>
 </table>
 </div>
@@ -181,6 +207,11 @@
 <ul>
 <li><code>cloze</code>: { &quot;text&quot;: the passage with {0}, {1}... where the blanks go, &quot;blanks&quot;: one per placeholder, each { &quot;opts&quot;: its choices, at least 2, &quot;ans&quot;: the index of the right one from 0, &quot;why&quot; } }.</li>
 </ul>
+<h3><code>hotspot</code>: Hot spot</h3>
+<ul>
+<li><code>picture</code>: The picture to mark, under the ask (see Hot spot pictures and places).</li>
+<li><code>spots</code>: 1 to 6. The places to find, each { &quot;label&quot;: its name, &quot;areas&quot;: where it is on the picture, &quot;why&quot;: why it is the place } (see Hot spot pictures and places).</li>
+</ul>
 <h2>Tables and images</h2>
 <p>A question may show a <code>table</code> under its stem, and images. Every screen draws them, so the check refuses one that a screen cannot draw. Use a table for readings, never a picture of one.</p>
 <p><code>table</code>:</p>
@@ -208,6 +239,45 @@
 </table>
 </div>
 <p>Exactly one of <code>src</code> and <code>svg</code> carries the image: PNG, JPEG, WebP, or SVG, at most 300 KB. An image travels inside the file; a link to an image elsewhere is not one. SVG markup may not have a script, an event handler, or a link to another file. <code>at</code> is &quot;stem&quot; or &quot;rationale&quot;.</p>
+<h2>Hot spot pictures and places</h2>
+<p>A <code>hotspot</code> question is answered on its picture: the person marks each place the ask names, and each place found earns a point. A mark counts when its exact point is inside one of the place&#39;s areas or on its line. Nothing is added around an area: the area shown once the question is answered is exactly the area that counts, so draw each one as large as the place deserves.</p>
+<p><code>picture</code>:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Required</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>alt</code></td><td>yes</td><td>A short description of what it shows.</td></tr>
+<tr><td><code>src</code></td><td>no</td><td>The picture itself, as a base64 data URL such as data:image/png;base64,...: PNG, JPEG, WebP, or SVG.</td></tr>
+<tr><td><code>svg</code></td><td>no</td><td>SVG markup, as text: a drawing made for the question. Its &lt;svg&gt; element needs a &quot;viewBox&quot;.</td></tr>
+<tr><td><code>credit</code></td><td>no</td><td>Who made the picture or where it is from, as text. Shown under it.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Exactly one of <code>src</code> and <code>svg</code> carries the picture, under the same rules as an image: PNG, JPEG, WebP, or SVG, at most 300 KB. It is not one of the question&#39;s <code>images</code>.</p>
+<p><code>spots</code>: a list of 1 to 6, each:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Required</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>label</code></td><td>yes</td><td>The place&#39;s name, as text. Shown once the question is answered.</td></tr>
+<tr><td><code>areas</code></td><td>yes</td><td>Where it is on the picture: a list of at least one area. A mark in any of them finds the place, as when either side is right.</td></tr>
+<tr><td><code>why</code></td><td>no</td><td>Why it is the place, shown once the question is answered.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each area has a <code>shape</code> and the numbers it is drawn from. Every number is a part of the picture: of its width for <code>x</code>, <code>rx</code> and <code>w</code>, from 0 at the left edge to 1 at the right, and of its height for <code>y</code>, <code>ry</code> and <code>h</code>, from 0 at the top to 1 at the bottom.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Shape</th><th>Numbers</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>ellipse</code></td><td><code>x</code>, <code>y</code>, <code>rx</code>, <code>ry</code></td><td>An oval, or a circle. <code>x</code>: Its center, across. <code>y</code>: Its center, down. <code>rx</code>: Half its width, above 0. <code>ry</code>: Half its height, above 0.</td></tr>
+<tr><td><code>rect</code></td><td><code>x</code>, <code>y</code>, <code>w</code>, <code>h</code></td><td>A box. <code>x</code>: Its left edge. <code>y</code>: Its top edge. <code>w</code>: Its width, above 0. <code>h</code>: Its height, above 0.</td></tr>
+<tr><td><code>polygon</code></td><td><code>points</code></td><td>A free outline that does not cross itself. <code>points</code>: Its corners in order around the outline, 3 to 40, each [x, y]. The last joins the first.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The check refuses an area that reaches past the picture&#39;s edges, an outline that crosses itself, and an area narrower or shorter than 3% of the picture; under 10% is a warning. Two places may not share ground, not even a line, so one mark finds at most one place; two areas of one place may. A question that asks for more than one place should say how many in its <code>ask</code>, as a whole word in any case (2: &quot;2&quot;, &quot;two&quot;, &quot;both&quot;; 3: &quot;3&quot;, &quot;three&quot;; 4: &quot;4&quot;, &quot;four&quot;; 5: &quot;5&quot;, &quot;five&quot;; 6: &quot;6&quot;, &quot;six&quot;); one that does not is a warning.</p>
+<p>An answer is one mark for each place, <code>[x, y]</code> in the same parts of the picture. A question with one place is right or wrong. With several, each place found earns 1 point and a mark on no place costs nothing.</p>
 <h2>Errors and warnings</h2>
 <p>Each error and warning has a code that names its rule for as long as the rule exists; a new rule gets a new code. A name in braces is filled in from the file: the field, what was found, which image. Each message about a question starts with the question&#39;s place and id, such as <code>Question 2 (Q2): </code>.</p>
 <div class="table-wrap">
@@ -265,6 +335,22 @@
 <tr><td><code>image_<wbr>not_<wbr>real</code></td><td>error</td><td><code>{image} is not a real {kind} file</code></td></tr>
 <tr><td><code>svg_<wbr>no_<wbr>element</code></td><td>error</td><td><code>{image} SVG markup must contain an &lt;svg&gt; element</code></td></tr>
 <tr><td><code>svg_<wbr>unsafe</code></td><td>error</td><td><code>{image} SVG has a script, an event handler, or a link to another file; remove it</code></td></tr>
+<tr><td><code>hotspot_<wbr>picture</code></td><td>error</td><td><code>needs &quot;picture&quot;: the picture to mark, with &quot;alt&quot; and either &quot;src&quot; or &quot;svg&quot;</code></td></tr>
+<tr><td><code>picture_<wbr>credit</code></td><td>error</td><td><code>picture &quot;credit&quot; must be text</code></td></tr>
+<tr><td><code>picture_<wbr>view_<wbr>box</code></td><td>error</td><td><code>picture SVG needs a &quot;viewBox&quot; on its &lt;svg&gt; element, so every screen draws the places in the same spot</code></td></tr>
+<tr><td><code>hotspot_<wbr>spots</code></td><td>error</td><td><code>needs 1 to 6 &quot;spots&quot;, each with a &quot;label&quot; and its &quot;areas&quot;</code></td></tr>
+<tr><td><code>hotspot_<wbr>spot</code></td><td>error</td><td><code>{spot} needs a &quot;label&quot; as text and its &quot;areas&quot; as a list</code></td></tr>
+<tr><td><code>hotspot_<wbr>spot_<wbr>unmarked</code></td><td>error</td><td><code>{spot} has no area yet: mark where it is on the picture</code></td></tr>
+<tr><td><code>hotspot_<wbr>area_<wbr>shape</code></td><td>error</td><td><code>{area} needs &quot;shape&quot;: &quot;ellipse&quot; or &quot;rect&quot; or &quot;polygon&quot;</code></td></tr>
+<tr><td><code>hotspot_<wbr>ellipse</code></td><td>error</td><td><code>{area} ellipse needs &quot;x&quot;, &quot;y&quot;, &quot;rx&quot; and &quot;ry&quot; as numbers, with &quot;rx&quot; and &quot;ry&quot; above 0</code></td></tr>
+<tr><td><code>hotspot_<wbr>rect</code></td><td>error</td><td><code>{area} rect needs &quot;x&quot;, &quot;y&quot;, &quot;w&quot; and &quot;h&quot; as numbers, with &quot;w&quot; and &quot;h&quot; above 0</code></td></tr>
+<tr><td><code>hotspot_<wbr>polygon</code></td><td>error</td><td><code>{area} polygon needs &quot;points&quot;: 3 to 40 corners, each [x, y] as numbers</code></td></tr>
+<tr><td><code>hotspot_<wbr>polygon_<wbr>crosses</code></td><td>error</td><td><code>{area} polygon outline crosses or touches itself</code></td></tr>
+<tr><td><code>hotspot_<wbr>area_<wbr>outside</code></td><td>error</td><td><code>{area} must lie inside the picture, from 0 to 1 across and down</code></td></tr>
+<tr><td><code>hotspot_<wbr>area_<wbr>too_<wbr>small</code></td><td>error</td><td><code>{area} is narrower or shorter than 3% of the picture, too small to tap</code></td></tr>
+<tr><td><code>hotspot_<wbr>area_<wbr>small</code></td><td>warning</td><td><code>{area} is narrower or shorter than 10% of the picture, hard to tap on a phone</code></td></tr>
+<tr><td><code>hotspot_<wbr>spots_<wbr>overlap</code></td><td>error</td><td><code>{spot} and {other} share ground, so one mark could find both</code></td></tr>
+<tr><td><code>hotspot_<wbr>ask_<wbr>count</code></td><td>warning</td><td><code>the ask does not say how many places to mark ({count})</code></td></tr>
 </tbody>
 </table>
 </div>

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "POST",
     "path": "/api/sign-up",
@@ -31,7 +31,7 @@
           "password"
         ]
       },
-      "expiresAt": "2028-01-01T02:26:23.705Z"
+      "expiresAt": "2028-01-03T08:03:05.825Z"
     }
   }
 }

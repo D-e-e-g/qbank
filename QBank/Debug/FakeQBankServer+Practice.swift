@@ -184,7 +184,7 @@ nonisolated extension FakeQBankServer {
             "guessed": submission.guessed, "answeredAt": QBankJSON.formatDate(answeredAt),
             "inReview": score.staysInReview(guessed: submission.guessed), "label": score.label,
             "pointsText": question.type.flatMap(score.pointsText(for:)) ?? NSNull(),
-            "ruleText": question.type?.scoringRule ?? NSNull(), "replayed": false,
+            "ruleText": question.type.flatMap(score.ruleText(for:)) ?? NSNull(), "replayed": false,
         ]
         let record = (try? JSONSerialization.data(withJSONObject: saved)) ?? Data()
         let status = score.status.rawValue

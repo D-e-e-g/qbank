@@ -204,18 +204,18 @@ nonisolated final class FakeQBankServer: HTTPTransport {
     ///     on a slow connection: the server has it at once, and the app hears back this much later.
     ///   - matrixMultiSet: Weeks 1-3 holds one matrixmulti question instead of the mixed set.
     ///   - sataAllCorrectSet: Weeks 1-3 holds one select-all question whose every option is correct.
+    ///   - hotspotSet: Weeks 1-3 holds two hot spot questions on one picture instead of the mixed set.
     init(
         signedIn: Bool, as account: Credentials = FakeQBankServer.student, makerIsSetUp: Bool = true,
         place: String? = FakeQBankServer.mentalHealthID, examInProgress: Bool = false, examLastQuestionOpen: Bool = false,
         examEndsIn: TimeInterval? = nil, droppedFinishes: Int = 0, droppedAccountDeletes: Int = 0, saveReplyDelay: Duration = .zero,
-        matrixMultiSet: Bool = false,
-        sataAllCorrectSet: Bool = false, now: Date = .now, answersFile: URL? = nil
+        matrixMultiSet: Bool = false, sataAllCorrectSet: Bool = false, hotspotSet: Bool = false, now: Date = .now, answersFile: URL? = nil
     ) {
         self.now = now
         self.answersFile = answersFile
         study = FakeStudy(
             now: now, examInProgress: examInProgress, examLastQuestionOpen: examLastQuestionOpen, examEndsIn: examEndsIn,
-            matrixMultiSet: matrixMultiSet, sataAllCorrectSet: sataAllCorrectSet
+            matrixMultiSet: matrixMultiSet, sataAllCorrectSet: sataAllCorrectSet, hotspotSet: hotspotSet
         )
         finishesToDrop = Mutex(droppedFinishes)
         accountDeletesToDrop = Mutex(droppedAccountDeletes)

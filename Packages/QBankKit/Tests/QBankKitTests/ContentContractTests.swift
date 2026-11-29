@@ -16,7 +16,7 @@ struct ContentContractTests {
         #expect(semesters.first?.number == 1)
         #expect(semesters.first?.startsOn == nil)
         #expect(course.code == "NURS 101")
-        #expect(course.questionCount == 10)
+        #expect(course.questionCount == 11)
         #expect(course.weekCount == 2)
         #expect(course.folderCount == 2)
         #expect(course.archivedAt == nil)
@@ -35,7 +35,7 @@ struct ContentContractTests {
         #expect(course.examQuestionCount == 4)
         #expect(course.examTimeLimitSeconds == 360, "the server's time for an exam over every folder")
         let set = try #require(course.weeks.first?.sets.first)
-        #expect(set.questionIDs.count == 8)
+        #expect(set.questionIDs.count == 9)
         #expect(set.status == .imported)
         #expect(set.lastAnsweredAt == nil)
         let importedAt = try #require(fixture.response.body["weeks"]?.arrayValue?.first?["sets"]?.arrayValue?.first?["importedAt"]?.stringValue)
@@ -88,7 +88,7 @@ struct ContentContractTests {
         #expect(set.weekLabel == "Week 1")
         #expect(set.folderID != nil)
         #expect(set.questions.compactMap(\.type) == QuestionType.allCases.filter { $0 != .matrixmulti })
-        #expect(set.questions.map(\.publicID) == ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"])
+        #expect(set.questions.map(\.publicID) == ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9"])
 
         let single = set.questions[0]
         #expect(single.clinicalJudgmentStep == "Analyze cues")
@@ -143,6 +143,31 @@ struct ContentContractTests {
                         text: "The client is most at risk for {0} because of {1}.",
                         blanks: [ClozeBlank(options: ["bleeding", "infection", "falls"], answer: 1, why: "Invented reason."), ClozeBlank(options: ["the wound", "the diet"], answer: 0)]
                     )))
+
+        // The hot spot's picture is only in its body, never in the question's images.
+        let hotspot = try #require(set.questions.last)
+        #expect(hotspot.images.isEmpty)
+        guard case .hotspot(let marked) = hotspot.body else {
+            Issue.record("Expected a hot spot question")
+            return
+        }
+        #expect(marked.picture.alt == "An invented drawing of a light box and a dark box")
+        #expect(marked.picture.credit == "Invented for the contract")
+        if case .svg(let markup) = marked.picture.source {
+            #expect(markup.hasPrefix("<svg") && markup.contains("viewBox"))
+        } else {
+            Issue.record("Expected SVG markup")
+        }
+        #expect(
+            marked.spots == [
+                HotspotSpot(label: "The light box", areas: [.rect(x: 0.1, y: 0.2, w: 0.3, h: 0.6)], why: "Invented reason."),
+                HotspotSpot(
+                    label: "The dark box",
+                    areas: [
+                        .ellipse(x: 0.75, y: 0.5, rx: 0.15, ry: 0.3),
+                        .polygon([HotspotPoint(x: 0.6, y: 0.85), HotspotPoint(x: 0.9, y: 0.85), HotspotPoint(x: 0.75, y: 0.98)]),
+                    ]),
+            ])
     }
 
     @Test func restoreBringsBackThePreviousVersion() async throws {

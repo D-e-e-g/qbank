@@ -34,10 +34,23 @@ public struct Score: Sendable, Equatable {
     }
 
     /// "N of M points" for a submitted multi-part answer. Single-answer and priority questions
-    /// show no point line, and neither does a question she did not answer.
+    /// show no point line, nor does a hot spot question that asks for one place, and neither does a
+    /// question she did not answer.
     public func pointsText(for type: QuestionType) -> String? {
-        guard answered, type != .single, type != .priority else { return nil }
+        guard answered, type != .single, type != .priority, !isOnePlace(type) else { return nil }
         return "\(points) of \(maxPoints) points"
+    }
+
+    /// The scoring rule the banner explains under the points, or nil for a format that adds none. A
+    /// hot spot question explains its rule only when it asks for more than one place.
+    public func ruleText(for type: QuestionType) -> String? {
+        if type == .hotspot, !(maxPoints > 1) { return nil }
+        return type.scoringRule
+    }
+
+    /// A hot spot question that asks for one place is right or wrong, like single answer.
+    private func isOnePlace(_ type: QuestionType) -> Bool {
+        type == .hotspot && maxPoints == 1
     }
 
     /// Whether this answer keeps the question in Review. A guess stays even when fully right;
@@ -81,7 +94,7 @@ public struct Feedback: Sendable, Equatable {
         self.score = score
         label = score.label
         pointsText = type.flatMap(score.pointsText(for:))
-        ruleText = type?.scoringRule
+        ruleText = type.flatMap(score.ruleText(for:))
     }
 }
 
@@ -95,8 +108,8 @@ public enum Scoring {
     ///
     /// The maximum is 1 for single and priority, the number of correct options for select-all and
     /// highlight, the number of correct boxes for a matrix where a row can fit more than one
-    /// column, and one point per item, pair, row, or blank for the rest. A wrong, empty, or
-    /// out-of-range answer is scored; only an answer in another format throws.
+    /// column, and one point per item, pair, row, blank, or hot spot place for the rest. A wrong,
+    /// empty, or out-of-range answer is scored; only an answer in another format throws.
     public static func score(_ body: QuestionBody, response: AnswerResponse?) throws(ScoringError) -> Score {
         let maxPoints = try maximum(for: body)
         guard let response else {
@@ -122,6 +135,7 @@ public enum Scoring {
         case .matrix(_, let rows): rows.count
         case .matrixmulti(let columns, let rows): matrixBoxes(columns: columns, rows: rows).count(where: \.isCorrect)
         case .cloze(let cloze): cloze.blanks.count
+        case .hotspot(let hotspot): hotspot.spots.count
         case .unsupported(let typeName): throw ScoringError(message: "Cannot score a \(typeName) question.")
         }
     }
@@ -142,6 +156,8 @@ public enum Scoring {
             return plusMinus(matrixBoxes(columns: columns, rows: rows), matrixPicks(columns: columns, rowCount: rows.count, choices: choices))
         case (.cloze(let cloze), .cloze(let choices)):
             return exact(cloze.blanks.map(\.answer), choices)
+        case (.hotspot(let hotspot), .hotspot(let marks)):
+            return found(hotspot, marks)
         default:
             let expected = body.type?.rawValue ?? "unknown"
             throw ScoringError(message: "Cannot score a \(expected) question with a \(response.type.rawValue) answer.")
@@ -162,6 +178,13 @@ public enum Scoring {
             }
         }
         return max(0, good - bad)
+    }
+
+    /// One point for each place with a mark in it, and no minus points. Only as many marks as there
+    /// are places count, so more marks cannot find more places; a place with two marks counts once.
+    private static func found(_ hotspot: Hotspot, _ marks: [HotspotPoint]) -> Int {
+        let counted = marks.prefix(hotspot.spots.count)
+        return hotspot.spots.count { spot in counted.contains { spot.contains($0) } }
     }
 
     private static func exact<T: Equatable>(_ expected: [T], _ choices: [T?]) -> Int {
@@ -213,6 +236,7 @@ extension QuestionType {
         case .sata, .highlight: "+1 for each correct choice, -1 for each wrong one"
         case .matrixmulti: "+1 for each correct box, -1 for each wrong one"
         case .order: "items in the right position; full credit needs all of them"
+        case .hotspot: "+1 for each place found"
         case .single, .priority, .match, .matrix, .cloze: nil
         }
     }

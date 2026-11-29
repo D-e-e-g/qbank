@@ -23,9 +23,9 @@ struct ModelTests {
     }
 
     @Test func unknownFormatIsKeptNotRejected() throws {
-        let question = try Self.question(type: "hotspot", body: #"{"spots": [1, 2]}"#)
+        let question = try Self.question(type: "bowtie", body: #"{"spots": [1, 2]}"#)
         #expect(question.type == nil)
-        #expect(question.body == .unsupported(typeName: "hotspot"))
+        #expect(question.body == .unsupported(typeName: "bowtie"))
         let again = try QBankJSON.decoder.decode(Question.self, from: QBankJSON.encoder.encode(question))
         #expect(again == question)
         #expect(again.rawBody["spots"] == .array([.number(1), .number(2)]))
@@ -112,7 +112,7 @@ struct ModelTests {
                 #expect(choices.sorted() == (pairs.map(\.right) + extra.map(\.right)).sorted())
             case (.cloze(let cloze), .cloze(let blanks)):
                 #expect(blanks.map { $0.sorted() } == cloze.blanks.map { Array($0.options.indices) })
-            case (.highlight, .plain), (.matrix, .plain):
+            case (.highlight, .plain), (.matrix, .plain), (.hotspot, .plain):
                 break
             default:
                 Issue.record("Layout \(layout) does not fit \(question.typeName)")

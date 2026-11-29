@@ -1,10 +1,10 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "DELETE",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000703",
     "query": {
-      "confirm": "85a405c191ea6b2b"
+      "confirm": "b25838ae7c800c4b"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null

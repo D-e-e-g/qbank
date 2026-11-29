@@ -63,9 +63,27 @@ enum FormatRule: String, CaseIterable {
     case svgNoElement = "svg_no_element"
     case svgUnsafe = "svg_unsafe"
 
+    // Hot spot.
+    case hotspotPicture = "hotspot_picture"
+    case pictureCredit = "picture_credit"
+    case pictureViewBox = "picture_view_box"
+    case hotspotSpots = "hotspot_spots"
+    case hotspotSpot = "hotspot_spot"
+    case hotspotSpotUnmarked = "hotspot_spot_unmarked"
+    case hotspotAreaShape = "hotspot_area_shape"
+    case hotspotEllipse = "hotspot_ellipse"
+    case hotspotRect = "hotspot_rect"
+    case hotspotPolygon = "hotspot_polygon"
+    case hotspotPolygonCrosses = "hotspot_polygon_crosses"
+    case hotspotAreaOutside = "hotspot_area_outside"
+    case hotspotAreaTooSmall = "hotspot_area_too_small"
+    case hotspotAreaSmall = "hotspot_area_small"
+    case hotspotSpotsOverlap = "hotspot_spots_overlap"
+    case hotspotAskCount = "hotspot_ask_count"
+
     var severity: ImportReport.Issue.Severity {
         switch self {
-        case .missingUsedField, .twinOfIgnored, .termUndefined, .matrixCatchAll, .matrixMultiAsk: .warning
+        case .missingUsedField, .twinOfIgnored, .termUndefined, .matrixCatchAll, .matrixMultiAsk, .hotspotAreaSmall, .hotspotAskCount: .warning
         default: .error
         }
     }

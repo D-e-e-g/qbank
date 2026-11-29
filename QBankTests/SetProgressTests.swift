@@ -106,7 +106,7 @@ struct SetProgressTests {
     }
 
     @Test func aQuestionThisVersionCannotShowStillLetsHerGoOn() async throws {
-        let body = Self.set(questions: 2).replacingOccurrences(of: #""id":"q0","publicId":"Q0","position":1,"type":"single""#, with: #""id":"q0","publicId":"Q0","position":1,"type":"hotspot""#)
+        let body = Self.set(questions: 2).replacingOccurrences(of: #""id":"q0","publicId":"Q0","position":1,"type":"single""#, with: #""id":"q0","publicId":"Q0","position":1,"type":"bowtie""#)
         let server = StubServer(["GET /api/practice-sets/set1": .ok(body)])
         let (model, _) = PracticeModelTests.model(server)
         await model.load()

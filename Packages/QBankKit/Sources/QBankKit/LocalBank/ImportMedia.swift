@@ -1,8 +1,9 @@
 import Foundation
 
-/// Tables and images a question shows beside its stem and rationale: what makes one unreadable (the
-/// import check refuses a file that holds one) and how a readable one is drawn (the set's questions
-/// carry it). A port of the server's media rules, with the same words.
+/// Tables and images a question shows beside its stem and rationale, and the picture a hot spot
+/// question is answered on: what makes one unreadable (the import check refuses a file that holds
+/// one) and how a readable one is drawn (the set's questions carry it). A port of the server's media
+/// rules (`media.ts`), with the same words.
 enum ImportMedia {
     static let imageMaxBytes = 300 * 1024
     static let imagesPerQuestion = 4
@@ -128,23 +129,87 @@ enum ImportMedia {
         let placed = object["at"] ?? .null
         let at = placed == .null ? "stem" : (placed.text ?? "")
         if at != "stem" && at != "rationale" { return refuse(.imageAt, "\"at\" must be \"stem\" or \"rationale\"", at: ["at"]) }
+        let source: Source
+        switch imageSource(object, name) {
+        case .success(let found): source = found
+        case .failure(let problem): return .failure(problem)
+        }
+        let trimmedCaption = caption.text.map(JS.trim) ?? ""
+        return .success(Image(url: source.url, alt: JS.trim(alt), caption: trimmedCaption.isEmpty ? nil : trimmedCaption, at: at))
+    }
+
+    /// An image's data URL, with its SVG markup when it is one and the field that markup is written in.
+    private struct Source {
+        let url: String
+        let svg: String?
+        let svgAt: String
+    }
+
+    /// The image an image or a picture carries in exactly one of "src" and "svg", or why it cannot be
+    /// drawn, at its place below that value. `name` is its name before a sentence: "image 2 ", "picture ".
+    private static func imageSource(_ object: JSObject, _ name: String) -> Result<Source, ImportFinding> {
+        func refuse(_ rule: FormatRule, _ words: String, at place: [String] = []) -> Result<Source, ImportFinding> {
+            .failure(ImportFinding(rule, name + words, at: place))
+        }
         let source = object["src"] ?? .null
         let markup = object["svg"] ?? .null
         if (source != .null) == (markup != .null) {
             return refuse(.imageSource, "needs either \"src\" (a base64 data URL) or \"svg\" (SVG markup), not both")
         }
-        let url: String
         if markup != .null {
             guard let svg = markup.text else { return refuse(.imageSvgText, "\"svg\" must be text", at: ["svg"]) }
             if let problem = svgProblem(svg, bytes: svg.utf8.count) { return .failure(problem.below(["svg"], prefix: name)) }
-            url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(JS.trim(svg))
-        } else {
-            guard let src = source.text else { return refuse(.imageSrcText, "\"src\" must be text", at: ["src"]) }
-            if let problem = dataURLProblem(JS.trim(src)) { return .failure(problem.below(["src"], prefix: name)) }
-            url = JS.trim(src)
+            return .success(Source(url: QuestionImage.Source.svg(svg).url, svg: svg, svgAt: "svg"))
         }
-        let trimmedCaption = caption.text.map(JS.trim) ?? ""
-        return .success(Image(url: url, alt: JS.trim(alt), caption: trimmedCaption.isEmpty ? nil : trimmedCaption, at: at))
+        guard let src = source.text else { return refuse(.imageSrcText, "\"src\" must be text", at: ["src"]) }
+        switch dataURLImage(JS.trim(src)) {
+        case .success(let svg): return .success(Source(url: JS.trim(src), svg: svg, svgAt: "src"))
+        case .failure(let problem): return .failure(problem.below(["src"], prefix: name))
+        }
+    }
+
+    // MARK: Hot spot pictures
+
+    /// Why a hot spot question's "picture" cannot be drawn and marked, at its place below the picture,
+    /// or nil when it can. It is held to every check an image is, and an SVG picture needs a viewBox:
+    /// the places are parts of the picture's width and height, so every screen must draw it in one shape.
+    static func pictureFinding(_ value: JSNode?) -> ImportFinding? {
+        guard let object = value?.record else {
+            return ImportFinding(.hotspotPicture, "needs \"picture\": the picture to mark, with \"alt\" and either \"src\" or \"svg\"")
+        }
+        let name = "picture "
+        if object["alt"]?.filledText == nil {
+            return ImportFinding(.imageNeedsAlt, name + "needs \"alt\": a short description of what it shows", at: ["alt"])
+        }
+        if let credit = object["credit"], credit != .null, !credit.isString {
+            return ImportFinding(.pictureCredit, "picture \"credit\" must be text", at: ["credit"])
+        }
+        switch imageSource(object, name) {
+        case .failure(let problem): return problem
+        case .success(let source):
+            guard let svg = source.svg, !hasViewBox(svg) else { return nil }
+            let words = "picture SVG needs a \"viewBox\" on its <svg> element, so every screen draws the places in the same spot"
+            return ImportFinding(.pictureViewBox, words, at: [source.svgAt])
+        }
+    }
+
+    /// Whether the first `<svg` start tag in the markup, the outermost, has a viewBox, written
+    /// `viewBox` as SVG is read as XML: `/<svg\b[^>]*>/`, then `/\sviewBox\s*=/` on that tag.
+    private static func hasViewBox(_ svg: String) -> Bool {
+        let text = Array(svg.unicodeScalars)
+        var root: ArraySlice<Unicode.Scalar> = []
+        for start in text.indices where matches(text, at: start, "<svg") && !(start + 4 < text.count && JS.isWordCharacter(text[start + 4])) {
+            guard let close = text[(start + 4)...].firstIndex(of: ">") else { continue }
+            root = text[start...close]
+            break
+        }
+        let tag = Array(root)
+        for at in tag.indices where isSpace(tag[at]) && matches(tag, at: at + 1, "viewBox") {
+            var after = at + 8
+            while after < tag.count, isSpace(tag[after]) { after += 1 }
+            if after < tag.count, tag[after] == "=" { return true }
+        }
+        return false
     }
 
     // MARK: Data URLs
@@ -166,25 +231,28 @@ enum ImportMedia {
         return (type, String(rest[paramsStart..<at]), String(rest[(at + 1)...]))
     }
 
-    /// Why `src` is not an image the screens can draw, in words that follow the image's name, or nil when it is.
-    private static func dataURLProblem(_ src: String) -> ImportFinding? {
-        guard let parts = splitDataURL(src) else { return ImportFinding(.srcNotDataURL, "\"src\" must be a data URL such as data:image/png;base64,...") }
+    /// Why `src` is not an image the screens can draw, in words that follow the image's name; or, when it is one, its SVG markup
+    /// when it is an SVG (nil for a PNG, JPEG or WebP).
+    private static func dataURLImage(_ src: String) -> Result<String?, ImportFinding> {
+        guard let parts = splitDataURL(src) else { return .failure(ImportFinding(.srcNotDataURL, "\"src\" must be a data URL such as data:image/png;base64,...")) }
         let type = parts.type.lowercased()
         let params = parts.params.lowercased().split(separator: ";", omittingEmptySubsequences: false).map(String.init)
         let payload = parts.payload
-        guard let kind = imageKinds[type] else { return ImportFinding(.imageTypeNotAccepted, "must be PNG, JPEG, WebP, or SVG (found \(type))") }
+        guard let kind = imageKinds[type] else { return .failure(ImportFinding(.imageTypeNotAccepted, "must be PNG, JPEG, WebP, or SVG (found \(type))")) }
         if !params.contains("base64") {
-            return ImportFinding(.srcNotBase64, "\"src\" must be base64 (data:\(type);base64,...). Put SVG markup in \"svg\" instead")
+            return .failure(ImportFinding(.srcNotBase64, "\"src\" must be base64 (data:\(type);base64,...). Put SVG markup in \"svg\" instead"))
         }
         let letters = Array(payload.utf8)
-        if letters.isEmpty || !isBase64(letters) || letters.count % 4 == 1 { return ImportFinding(.srcBadBase64, "\"src\" is not valid base64") }
+        if letters.isEmpty || !isBase64(letters) || letters.count % 4 == 1 { return .failure(ImportFinding(.srcBadBase64, "\"src\" is not valid base64")) }
         let padding = payload.hasSuffix("==") ? 2 : (payload.hasSuffix("=") ? 1 : 0)
         let bytes = letters.count * 3 / 4 - padding
-        if bytes > imageMaxBytes { return sizeProblem(bytes) }
+        if bytes > imageMaxBytes { return .failure(sizeProblem(bytes)) }
         if type == "image/svg+xml" {
-            return svgProblem(String(String.UnicodeScalarView(decodeBase64(letters).map { Unicode.Scalar($0) })), bytes: bytes)
+            let svg = String(String.UnicodeScalarView(decodeBase64(letters).map { Unicode.Scalar($0) }))
+            if let problem = svgProblem(svg, bytes: bytes) { return .failure(problem) }
+            return .success(svg)
         }
-        return startsLike(type, decodeBase64(Array(letters.prefix(16)))) ? nil : ImportFinding(.imageNotReal, "is not a real \(kind) file")
+        return startsLike(type, decodeBase64(Array(letters.prefix(16)))) ? .success(nil) : .failure(ImportFinding(.imageNotReal, "is not a real \(kind) file"))
     }
 
     /// `/^[A-Za-z0-9+/]+={0,2}$/`
@@ -322,21 +390,5 @@ enum ImportMedia {
         let scalar = text[at]
         if scalar == "#" || matches(text, at: at, "data:image/") { return false }
         return !isSpace(scalar) && scalar != "\"" && scalar != "'" && !closers.unicodeScalars.contains(scalar)
-    }
-
-    // MARK: Text
-
-    /// `encodeURIComponent`: every byte except letters, digits and - _ . ! ~ * ' ( ) as %XX.
-    private static func encodeURIComponent(_ text: String) -> String {
-        let safe = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()".utf8)
-        var out = ""
-        for byte in text.utf8 {
-            if safe.contains(byte) {
-                out.unicodeScalars.append(Unicode.Scalar(byte))
-            } else {
-                out += String(format: "%%%02X", byte)
-            }
-        }
-        return out
     }
 }

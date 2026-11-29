@@ -191,6 +191,7 @@ nonisolated extension FakeQBankServer {
         "mixed-v1": ("Mixed Clinical Judgment", 8, 4, "imported", false),
         FakePracticeQuestions.findingsSetID: ("Findings and Disorders", 1, 1, "imported", false),
         FakePracticeQuestions.allCorrectSetID: ("Safe Blood Draw", 1, 1, "imported", false),
+        FakeHotspotQuestions.setID: ("Head and Neck", 2, 1, "imported", false),
         "vitals-v1": ("Vital Signs Under Pressure", 43, 30, "imported", false),
         "safety-v1": ("Safety and Infection Control", 42, 22, "imported", false),
         "mobility-v1": ("Mobility and Skin Integrity", 61, 8, "imported", false),

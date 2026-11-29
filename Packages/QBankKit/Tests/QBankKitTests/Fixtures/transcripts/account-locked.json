@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "world": "account-locked",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.150Z",
+      "at": "2026-11-29T08:03:09.358Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-01T02:26:27.150Z"
+          "expiresAt": "2028-01-03T08:03:09.358Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.205Z",
+      "at": "2026-11-29T08:03:09.436Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -66,7 +66,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.269Z",
+      "at": "2026-11-29T08:03:09.494Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -88,7 +88,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.332Z",
+      "at": "2026-11-29T08:03:09.546Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -110,7 +110,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.385Z",
+      "at": "2026-11-29T08:03:09.601Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -132,7 +132,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-27T02:26:27.436Z",
+      "at": "2026-11-29T08:03:09.654Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -157,7 +157,7 @@
     {
       "step": "request",
       "name": "account-delete-locked",
-      "at": "2026-11-27T02:26:27.487Z",
+      "at": "2026-11-29T08:03:09.711Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "d86a61f20f1cc4436c3ad09f655881297bfda187",
+  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
   "request": {
     "method": "GET",
     "path": "/api/semesters",
@@ -44,7 +44,7 @@
           "name": "Semester 2",
           "startsOn": null,
           "endsOn": null,
-          "archivedAt": "2026-11-27T02:26:41.020Z",
+          "archivedAt": "2026-11-29T08:03:33.087Z",
           "courses": []
         }
       ],
@@ -71,7 +71,7 @@
           "code": "",
           "title": "Invented Spanish Verbs",
           "sortOrder": 2,
-          "archivedAt": "2026-11-27T02:26:41.278Z",
+          "archivedAt": "2026-11-29T08:03:33.161Z",
           "questionCount": 0,
           "weekCount": 0,
           "folderCount": 0,

@@ -15,7 +15,7 @@ struct AttemptContractTests {
 
     static let practiceAttempts = [
         "attempt-saved", "attempt-partial", "attempt-guessed", "attempt-highlight",
-        "attempt-order", "attempt-match", "attempt-matrix", "attempt-cloze",
+        "attempt-order", "attempt-match", "attempt-matrix", "attempt-cloze", "attempt-hotspot",
     ]
 
     @Test(arguments: practiceAttempts)

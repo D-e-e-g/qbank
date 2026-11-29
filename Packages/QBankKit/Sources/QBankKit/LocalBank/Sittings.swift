@@ -269,7 +269,7 @@ enum Sittings {
             "clientAttemptId": .string(row.string("client_attempt_id")), "questionId": .string(question.string("id")), "status": .string(status),
             "points": .int(score.points), "maxPoints": .int(score.maxPoints), "guessed": .bool(row.flag("guessed")),
             "answeredAt": .string(row.string("answered_at")), "inReview": .bool(inReview), "label": .string(score.label),
-            "pointsText": .optional(type.flatMap { score.pointsText(for: $0) }), "ruleText": .optional(type?.scoringRule),
+            "pointsText": .optional(type.flatMap { score.pointsText(for: $0) }), "ruleText": .optional(type.flatMap { score.ruleText(for: $0) }),
             "response": row.text("response").flatMap { try? JSONDecoder().decode(JSONValue.self, from: Data($0.utf8)) } ?? .null,
             "shuffle": row.text("shuffle").flatMap { try? JSONDecoder().decode(JSONValue.self, from: Data($0.utf8)) } ?? .null,
         ])

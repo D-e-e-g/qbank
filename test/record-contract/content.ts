@@ -103,6 +103,24 @@ export function everyFormat(): Record<string, Json>[] {
         blanks: [{ opts: ["bleeding", "infection", "falls"], ans: 1, why: "Invented reason." }, { opts: ["the wound", "the diet"], ans: 0 }],
       },
     },
+    {
+      ...base("Q9", "hotspot", "Invented hot spot topic", "An invented drawing of two boxes.", "Tap the two boxes.", "Each box is a place.", "Find both."),
+      picture: {
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect width="200" height="100" fill="#fff"/><rect x="20" y="20" width="60" height="60" fill="#ccc"/><rect x="120" y="20" width="60" height="60" fill="#999"/></svg>',
+        alt: "An invented drawing of a light box and a dark box",
+        credit: "Invented for the contract",
+      },
+      spots: [
+        { label: "The light box", areas: [{ shape: "rect", x: 0.1, y: 0.2, w: 0.3, h: 0.6 }], why: "Invented reason." },
+        {
+          label: "The dark box",
+          areas: [
+            { shape: "ellipse", x: 0.75, y: 0.5, rx: 0.15, ry: 0.3 },
+            { shape: "polygon", points: [[0.6, 0.85], [0.9, 0.85], [0.75, 0.98]] },
+          ],
+        },
+      ],
+    },
   ];
 }
 

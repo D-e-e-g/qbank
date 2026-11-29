@@ -212,7 +212,7 @@ struct ScoringTests {
             try Scoring.score(multi, response: .matrix(choices: ["A"]))
         }
         #expect(throws: ScoringError.self) {
-            try Scoring.score(.unsupported(typeName: "hotspot"), response: nil)
+            try Scoring.score(.unsupported(typeName: "bowtie"), response: nil)
         }
     }
 

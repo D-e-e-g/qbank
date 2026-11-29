@@ -318,7 +318,7 @@ nonisolated extension FakeStudy {
                     "status": score.status.rawValue, "points": score.points, "maxPoints": score.maxPoints,
                     "guessed": guessed, "answeredAt": QBankJSON.formatDate(.now), "inReview": inReview,
                     "label": score.label, "pointsText": question.type.flatMap(score.pointsText(for:)) ?? NSNull(),
-                    "ruleText": question.type?.scoringRule ?? NSNull(), "replayed": false,
+                    "ruleText": question.type.flatMap(score.ruleText(for:)) ?? NSNull(), "replayed": false,
                 ]
             )
         }

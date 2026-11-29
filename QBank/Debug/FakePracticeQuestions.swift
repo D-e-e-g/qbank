@@ -20,7 +20,8 @@ nonisolated enum FakePracticeQuestions {
 
     /// The question at `index` of a set, with the id the set listing gives it.
     static func question(setID: String, index: Int) -> [String: Any] {
-        var question = specialTemplate(setID: setID) ?? templates[index % templates.count]
+        let set = specialTemplates(setID: setID) ?? templates
+        var question = set[index % set.count]
         question["id"] = "\(setID)-q\(index)"
         question["publicId"] = "Q\(index + 1)"
         question["position"] = index + 1
@@ -30,16 +31,17 @@ nonisolated enum FakePracticeQuestions {
     /// The template behind a question id such as `mixed-v1-q3`.
     static func template(forQuestionID id: String) -> [String: Any]? {
         let setID = id.split(separator: "-").dropLast().joined(separator: "-")
-        if let special = specialTemplate(setID: setID) { return special }
         guard let suffix = id.split(separator: "-").last, suffix.hasPrefix("q"), let index = Int(suffix.dropFirst()) else { return nil }
-        return templates[index % templates.count]
+        let set = specialTemplates(setID: setID) ?? templates
+        return set[index % set.count]
     }
 
-    /// A set that is not one of the eight repeating formats.
-    private static func specialTemplate(setID: String) -> [String: Any]? {
+    /// A set that is not the eight repeating formats, in its own order.
+    private static func specialTemplates(setID: String) -> [[String: Any]]? {
         switch setID {
-        case findingsSetID: matrixMulti
-        case allCorrectSetID: allCorrectSelectAll
+        case findingsSetID: [matrixMulti]
+        case allCorrectSetID: [allCorrectSelectAll]
+        case FakeHotspotQuestions.setID: FakeHotspotQuestions.templates
         default: nil
         }
     }
