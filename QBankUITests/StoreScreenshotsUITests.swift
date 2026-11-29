@@ -142,8 +142,7 @@ final class StoreScreenshotsUITests: XCTestCase {
         let cloud = app.buttons["settings.cloud"]
         XCTAssertTrue(cloud.appears(timeout: 5))
         waitForLabel(cloud, containing: "Off")
-        cloud.tap()
-        XCTAssertTrue(app.navigationBars["QBank Cloud"].appears(timeout: 5))
+        open(cloud, titled: "QBank Cloud", in: app)
         for plan in ["monthly", "yearly"] {
             XCTAssertTrue(app.staticTexts["cloud.plan.\(plan).price"].appears(timeout: 5), plan)
         }

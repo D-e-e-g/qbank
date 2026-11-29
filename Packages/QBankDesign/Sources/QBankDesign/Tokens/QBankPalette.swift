@@ -1,7 +1,7 @@
 /// The accent palettes the web app offers (`data-palette` on `<html>`).
 /// Everything except the accent and the "guessed" color is identical across them.
 public enum QBankPalette: String, CaseIterable, Identifiable, Sendable {
-    /// Mauve with peach. The default, as on the web.
+    /// Mauve with lavender. The default, as on the web.
     case dusk
     /// Bubblegum pink with periwinkle.
     case pink
@@ -71,11 +71,6 @@ public enum QBankPalette: String, CaseIterable, Identifiable, Sendable {
     public var guess: QBankGuessRamp {
         typealias C = QBankBaseColors
         switch self {
-        case .dusk:
-            return QBankGuessRamp(
-                shade50: C.peach50, shade300: C.peach300, shade400: C.peach400, shade600: C.peach600,
-                shade900: C.peach900, borderDark: QBankRGBA(0x5C4630)
-            )
         case .pink, .slate:
             return QBankGuessRamp(
                 shade50: C.peri50, shade300: C.peri300, shade400: C.peri400, shade600: C.peri600,
@@ -86,7 +81,7 @@ public enum QBankPalette: String, CaseIterable, Identifiable, Sendable {
                 shade50: C.plum50, shade300: C.plum300, shade400: C.plum400, shade600: C.plum600,
                 shade900: C.plum900, borderDark: QBankRGBA(0x4B3E62)
             )
-        case .earth:
+        case .dusk, .earth:
             return QBankGuessRamp(
                 shade50: C.lav50, shade300: C.lav300, shade400: C.lav400, shade600: C.lav600,
                 shade900: C.lav900, borderDark: QBankRGBA(0x4A4070)

@@ -1,7 +1,7 @@
 /* Qbank color tokens. Warm paper neutrals shared by two palettes:
    [data-palette="pink"] (bubblegum), [data-palette="ink"] (ink blue) and
    [data-palette="earth"] (salmon/peach with lavender, from "The Palette Earth"),
-   [data-palette="dusk"] (default — mauve with peach, from "Violet Dusk"),
+   [data-palette="dusk"] (default — mauve with lavender, from "Violet Dusk"),
    [data-palette="slate"] (graphite with periwinkle). Dusk and Slate are the two an account
    can pick in Settings (Color).
    Light is the :root default; [data-theme="dark"] forces dark; [data-theme="auto"]
@@ -31,7 +31,6 @@
   /* ── Accent D: dusk (mauve, from "Violet Dusk": 502D55 · 935073 · F6DBC0 · F8F4E9) ── */
   --dusk-50: #F6ECF1;  --dusk-100: #EDD7E2; --dusk-300: #C994AE;  --dusk-400: #B26F92;
   --dusk-500: #935073; --dusk-600: #7C3F60; --dusk-700: #62324D;  --dusk-900: #502D55;
-  --peach-50: #FBF3EA; --peach-300: #F6DBC0; --peach-400: #E9C39E; --peach-600: #9C6A3C; --peach-900: #33241A;
 
   /* ── Accent E: slate (graphite) ── */
   --slate-50: #F1F4F6;  --slate-100: #E2E7EC; --slate-300: #B1BCC6;  --slate-400: #909DA9;
@@ -50,7 +49,7 @@
   --accent-500: var(--dusk-500);  --accent-600: var(--dusk-600);  --accent-700: var(--dusk-700);  --accent-900: var(--dusk-900);
   --accent-tint-dark: var(--dusk-300);  --accent-pressed-dark: var(--dusk-100);  --accent-on-tint-dark: var(--dusk-900);
   --accent-soft-dark: #2E1F2E;  --accent-soft-border-dark: #4A3348;
-  --guess-50: var(--peach-50);  --guess-300: var(--peach-300);  --guess-400: var(--peach-400);  --guess-600: var(--peach-600);  --guess-900: var(--peach-900);  --guess-border-dark: #5C4630;
+  --guess-50: var(--lav-50);  --guess-300: var(--lav-300);  --guess-400: var(--lav-400);  --guess-600: var(--lav-600);  --guess-900: var(--lav-900);  --guess-border-dark: #4A4070;
   --icon-top: #935073;  --icon-bottom: #502D55;  --icon-fg: #F8F4E9;
 
   /* ── Semantic (light default) ── */
@@ -127,7 +126,7 @@
   --accent-500: var(--dusk-500);  --accent-600: var(--dusk-600);  --accent-700: var(--dusk-700);  --accent-900: var(--dusk-900);
   --accent-tint-dark: var(--dusk-300);  --accent-pressed-dark: var(--dusk-100);  --accent-on-tint-dark: var(--dusk-900);
   --accent-soft-dark: #2E1F2E;  --accent-soft-border-dark: #4A3348;
-  --guess-50: var(--peach-50);  --guess-300: var(--peach-300);  --guess-400: var(--peach-400);  --guess-600: var(--peach-600);  --guess-900: var(--peach-900);  --guess-border-dark: #5C4630;
+  --guess-50: var(--lav-50);  --guess-300: var(--lav-300);  --guess-400: var(--lav-400);  --guess-600: var(--lav-600);  --guess-900: var(--lav-900);  --guess-border-dark: #4A4070;
   --icon-top: #935073;  --icon-bottom: #502D55;  --icon-fg: #F8F4E9;
 }
 
