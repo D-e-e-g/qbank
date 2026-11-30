@@ -124,7 +124,7 @@ final class CloudUITests: XCTestCase {
         app.buttons["practice.check"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["practice.feedback"].appears(timeout: 5))
         app.buttons["practice.close"].tap()
-        waitForLabel(sample, containing: "1 of 10 answered")
+        waitForLabel(sample, containing: "1 of 11 answered")
 
         // Cloud turns on: the plans sheet closes and the move covers the app until it ends.
         openTab(app, "Settings")
@@ -139,7 +139,7 @@ final class CloudUITests: XCTestCase {
         XCTAssertTrue(moved.appears(timeout: 15))
         XCTAssertEqual(moved.label, "Your bank is in QBank Cloud")
         XCTAssertEqual(count(app, "sets").label, "Sets, 1")
-        XCTAssertEqual(count(app, "questions").label, "Questions, 10")
+        XCTAssertEqual(count(app, "questions").label, "Questions, 11")
         XCTAssertEqual(count(app, "answers").label, "Answers, 1")
         XCTAssertTrue(app.staticTexts["cloudMove.safetyCopy"].label.contains("safety copy"))
         attachLooks(app, "moved to cloud")
@@ -148,7 +148,7 @@ final class CloudUITests: XCTestCase {
 
         // The app runs on the server's copy, which has the set and the answer.
         let movedSample = openSampleSet(app)
-        waitForLabel(movedSample, containing: "1 of 10 answered")
+        waitForLabel(movedSample, containing: "1 of 11 answered")
         attach(app, "the sample set in cloud")
         openTab(app, "Settings")
         waitForLabel(app.buttons["settings.cloud"], containing: "On")
@@ -216,7 +216,7 @@ final class CloudUITests: XCTestCase {
         XCTAssertEqual(returned.label, "Your bank is on this iPhone")
         let counted = app.descendants(matching: .any)
         XCTAssertEqual(counted["cloudReturn.count.sets"].label, "Sets, 2")
-        XCTAssertEqual(counted["cloudReturn.count.questions"].label, "Questions, 13")
+        XCTAssertEqual(counted["cloudReturn.count.questions"].label, "Questions, 14")
         XCTAssertEqual(app.staticTexts["cloudReturn.cloudKept"].label, "Nothing was deleted from QBank Cloud.")
         attachLooks(app, "cloud ended, returned")
         app.buttons["cloudReturn.done"].tap()
@@ -281,7 +281,7 @@ final class CloudUITests: XCTestCase {
             app.staticTexts["cloudCombine.body"].label,
             "QBank Cloud now holds everything from this iPhone and everything it already had. Nothing was removed.")
         XCTAssertEqual(combineCount(app, "sets").label, "Sets, 3", "the sample set is in both, and is one set")
-        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 15")
+        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 16")
         XCTAssertEqual(combineCount(app, "answers").label, "Answers, 0")
         XCTAssertEqual(app.staticTexts["cloudCombine.added"].label, "Added from this iPhone: 1 set, 0 answers")
         XCTAssertFalse(app.staticTexts["cloudCombine.newerKept"].exists, "nothing was changed in both places")
@@ -320,7 +320,7 @@ final class CloudUITests: XCTestCase {
         app.buttons["practice.check"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["practice.feedback"].appears(timeout: 5))
         app.buttons["practice.close"].tap()
-        waitForLabel(sample, containing: "1 of 10 answered")
+        waitForLabel(sample, containing: "1 of 11 answered")
         openTab(app, "Home")
         XCTAssertTrue(app.buttons["home.topic.\(renamedGeography)"].appears(timeout: 10))
 
@@ -336,7 +336,7 @@ final class CloudUITests: XCTestCase {
         let combined = app.staticTexts["cloudCombine.combined"]
         XCTAssertTrue(combined.appears(timeout: 30))
         XCTAssertEqual(combineCount(app, "sets").label, "Sets, 2")
-        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 13")
+        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 14")
         XCTAssertEqual(combineCount(app, "answers").label, "Answers, 1")
         XCTAssertEqual(app.staticTexts["cloudCombine.added"].label, "Added from this iPhone: 0 sets, 1 answer")
         XCTAssertEqual(app.staticTexts["cloudCombine.newerKept"].label, "Where something was changed in both places, the newer change was kept.")
@@ -348,7 +348,7 @@ final class CloudUITests: XCTestCase {
         openTab(app, "Home")
         XCTAssertTrue(app.buttons["home.topic.\(renamedGeography)"].appears(timeout: 10))
         XCTAssertFalse(app.buttons["home.topic.\(geography)"].exists, "the older name is not kept beside it")
-        waitForLabel(openSampleSet(app), containing: "1 of 10 answered")
+        waitForLabel(openSampleSet(app), containing: "1 of 11 answered")
         openTab(app, "Settings")
         waitForLabel(app.buttons["settings.cloud"], containing: "On")
         let saved = app.buttons["settings.savedForOffline"]
@@ -390,7 +390,7 @@ final class CloudUITests: XCTestCase {
             app.staticTexts["cloudCombine.body"].label,
             "Everything QBank held for you is on this iPhone, together with what was already here. Nothing in QBank was changed or deleted.")
         XCTAssertEqual(combineCount(app, "sets").label, "Sets, 2", "the sample set this iPhone filed is QBank's, and is one set")
-        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 13")
+        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 14")
         XCTAssertFalse(app.staticTexts["cloudCombine.added"].exists)
         attachLooks(app, "new iPhone, combined")
         app.buttons["cloudCombine.done"].tap()
@@ -429,7 +429,7 @@ final class CloudUITests: XCTestCase {
         XCTAssertTrue(returned.appears(timeout: 30))
         let counted = app.descendants(matching: .any)
         XCTAssertEqual(counted["cloudReturn.count.sets"].label, "Sets, 3")
-        XCTAssertEqual(counted["cloudReturn.count.questions"].label, "Questions, 15")
+        XCTAssertEqual(counted["cloudReturn.count.questions"].label, "Questions, 16")
         app.buttons["cloudReturn.done"].tap()
         XCTAssertTrue(returned.disappears(timeout: 5))
 
@@ -444,7 +444,7 @@ final class CloudUITests: XCTestCase {
         subscribe.tap()
         XCTAssertTrue(combined.appears(timeout: 30))
         XCTAssertEqual(combineCount(app, "sets").label, "Sets, 3")
-        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 15")
+        XCTAssertEqual(combineCount(app, "questions").label, "Questions, 16")
         XCTAssertEqual(app.staticTexts["cloudCombine.added"].label, "Added from this iPhone: 0 sets, 0 answers", "everything was in both already")
         attach(app, "repeated switches, combined again")
         app.buttons["cloudCombine.done"].tap()

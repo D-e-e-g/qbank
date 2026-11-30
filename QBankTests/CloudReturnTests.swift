@@ -46,7 +46,7 @@ struct CloudReturnTests {
         #expect(app.cloudReturn.isShown, "the screen covers the app at once")
         try await waitForOutcome(app)
         #expect(app.cloudReturn.phase == .returned(try BankSummary.of(sentStore)))
-        #expect(app.cloudReturn.phase == .returned(BankSummary(sets: 1, questions: 10, answers: 0)), "the sample set, counted as the person counts it")
+        #expect(app.cloudReturn.phase == .returned(BankSummary(sets: 1, questions: 11, answers: 0)), "the sample set, counted as the person counts it")
         let record = try phone.record.load()
         #expect(record.authority == .phone)
         #expect(record.lease == nil)

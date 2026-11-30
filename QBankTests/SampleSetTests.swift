@@ -24,9 +24,9 @@ struct SampleSetTests {
         #expect(report.warnings.isEmpty, "\(report.warnings)")
         #expect(report.ok)
         #expect(report.kind == .practice)
-        #expect(report.questionCount == 10)
-        #expect(report.formats.map(\.type) == ["single", "sata"], "single answer (true or false is one) and select all that apply")
-        #expect(report.formats.map(\.count) == [8, 2])
+        #expect(report.questionCount == 11)
+        #expect(report.formats.map(\.type) == ["single", "sata", "hotspot"], "single answer (true or false is one), select all that apply and hot spot")
+        #expect(report.formats.map(\.count) == [8, 2, 1])
     }
 
     @Test func everyQuestionIsAskedAndExplained() throws {
@@ -61,6 +61,47 @@ struct SampleSetTests {
         #expect(shown == ["G1": [.stem], "G3": [.rationale]], "one diagram with the question, one with the answer")
     }
 
+    // MARK: The hot spot question
+
+    @Test func itsHotSpotQuestionLoadsAndCanBeAnswered() async throws {
+        let app = freeApp(bank: try LocalBank(store: LocalStore.inMemory()), sampleSet: try source())
+        let topic = try #require(try await app.client.catalog().topics.first)
+        let filed = try #require(try await app.client.course(id: topic.id).folders.flatMap(\.sets).first)
+        let set = try await app.client.practiceSet(id: filed.id)
+        #expect(set.questions.indices.filter { set.questions[$0].type == .hotspot } == [5], "one, after the other geography question")
+        let question = set.questions[5]
+        guard case .hotspot(let hotspot) = question.body else {
+            Issue.record("the app cannot show the hot spot question: \(question.body)")
+            return
+        }
+        #expect(hotspot.spots.map(\.label) == ["Southwest"])
+        #expect(HotspotImages.size(of: hotspot.picture) == CGSize(width: 300, height: 300))
+        #expect(await HotspotImages.image(of: hotspot.picture) != nil, "the picture is drawn")
+
+        let found = try await app.client.recordAttempt(
+            AttemptSubmission(questionID: question.id, response: .hotspot(marks: [Self.onTheCompass(bearing: 225)]))
+        )
+        #expect(found.status == .correct && found.points == 1 && found.maxPoints == 1)
+        let missed = try await app.client.recordAttempt(
+            AttemptSubmission(questionID: question.id, response: .hotspot(marks: [Self.onTheCompass(bearing: 45)]))
+        )
+        #expect(missed.status == .incorrect && missed.points == 0)
+
+        // Only the southwest point is right, anywhere along it, and the middle of the dial is not.
+        for radius in [40.0, 70, 105] {
+            let right = stride(from: 0.0, to: 360, by: 45).filter { hotspot.spot(at: Self.onTheCompass(bearing: $0, radius: radius)) != nil }
+            #expect(right == [225], "\(radius) points from the middle")
+        }
+        #expect(hotspot.spot(at: Self.onTheCompass(bearing: 225, radius: 0)) == nil)
+    }
+
+    /// A point of the compass picture: a bearing in degrees clockwise from north, and a distance
+    /// from the dial's middle, in the points of the 300 by 300 drawing.
+    private static func onTheCompass(bearing: Double, radius: Double = 70) -> HotspotPoint {
+        let angle = bearing * .pi / 180
+        return HotspotPoint(x: (150 + radius * sin(angle)) / 300, y: (162 - radius * cos(angle)) / 300)
+    }
+
     // MARK: Filing it
 
     @Test func aNewFreeBankIsGivenItAsAnOrdinarySet() async throws {
@@ -72,7 +113,7 @@ struct SampleSetTests {
         let course = try await app.client.course(id: topic.id)
         let sets = course.folders.flatMap(\.sets)
         #expect(sets.map(\.title) == ["General knowledge sampler"])
-        #expect(sets.first?.questionCount == 10)
+        #expect(sets.first?.questionCount == 11)
 
         // An ordinary set: the person can delete it, and the sample does not come back.
         let setID = try #require(sets.first?.id)

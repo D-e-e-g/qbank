@@ -29,13 +29,13 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Unsorted"].appears(timeout: 5))
         let sample = app.buttons["course.set.\(set)"]
         XCTAssertTrue(sample.appears(timeout: 5))
-        XCTAssertTrue(sample.label.contains("10"), sample.label)
+        XCTAssertTrue(sample.label.contains("11 questions"), sample.label)
         attach(app, "first launch, the sample set")
 
         // It practices like any set: the first question, then the answer with its rationale.
         tapVisible(sample, in: app)
         XCTAssertTrue(app.buttons["practice.close"].appears(timeout: 5))
-        XCTAssertTrue(app.staticTexts["practice.count"].label.hasPrefix("1 of 10"))
+        XCTAssertTrue(app.staticTexts["practice.count"].label.hasPrefix("1 of 11"))
         XCTAssertTrue(app.buttons["practice.image"].appears(timeout: 5), "the first question shows its diagram")
         attach(app, "first launch, the first question")
         tapVisible(app.buttons["practice.option.1"], in: app)
@@ -48,6 +48,6 @@ final class FirstRunUITests: XCTestCase {
         attach(app, "first launch, practice")
         app.buttons["practice.close"].tap()
         XCTAssertTrue(app.navigationBars["Unsorted"].appears(timeout: 5))
-        waitForLabel(sample, containing: "1 of 10 answered")
+        waitForLabel(sample, containing: "1 of 11 answered")
     }
 }

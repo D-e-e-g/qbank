@@ -56,24 +56,27 @@ final class StoreScreenshotsUITests: XCTestCase {
         next(app)
         answer(app, [3])  // 5
         next(app)
-        answer(app, [0])  // 6: missed
+        markSouthwest(app)  // 6: found
+        check(app)
+        next(app)
+        answer(app, [0])  // 7: missed
         next(app)
 
-        // Question 7 checked: the verdict, every choice, the rationale and the takeaway, which
+        // Question 8 checked: the verdict, every choice, the rationale and the takeaway, which
         // together fit one iPhone screen.
         answer(app, [2])
         try take(&camera, "02-answer", of: app)
         next(app)
 
-        answer(app, [0, 1, 4])  // 8
+        answer(app, [0, 1, 4])  // 9
         next(app)
-        answer(app, [0], isGuess: true)  // 9: right, flagged as a guess
+        answer(app, [0], isGuess: true)  // 10: right, flagged as a guess
         next(app)
-        answer(app, [0])  // 10
+        answer(app, [0])  // 11
         next(app)
 
         XCTAssertTrue(app.staticTexts["result.title"].appears(timeout: 10))
-        XCTAssertEqual(app.staticTexts["result.title"].label, "8 of 10 fully right")
+        XCTAssertEqual(app.staticTexts["result.title"].label, "9 of 11 fully right")
         if isPad {
             // An iPad has room to show one question opened where it is listed.
             app.buttons["result.question.4"].tap()
@@ -89,7 +92,7 @@ final class StoreScreenshotsUITests: XCTestCase {
         makePage(app, holding: folder)
         let review = app.buttons["course.tile.review"]
         waitForLabel(review, containing: "3")
-        waitForLabel(app.descendants(matching: .any)["course.summary"], containing: "10 of 10 answered")
+        waitForLabel(app.descendants(matching: .any)["course.summary"], containing: "11 of 11 answered")
         // Home with the sample set's topic and how far it is answered, taken before the exam
         // answers change its counts.
         if !isPad {
@@ -185,6 +188,16 @@ final class StoreScreenshotsUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["practice.feedback"].appears(timeout: 5))
     }
 
+    /// Places the mark on the compass picture's southwest point, once the picture is drawn.
+    @MainActor
+    private func markSouthwest(_ app: XCUIApplication) {
+        let picture = app.descendants(matching: .any)["practice.hotspot.picture"]
+        reveal(picture, in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["practice.hotspot.drawing"].disappears(timeout: 15), "the picture is drawn")
+        picture.coordinate(withNormalizedOffset: CGVector(dx: 0.34, dy: 0.7)).tap()
+        XCTAssertTrue(app.descendants(matching: .any)["practice.hotspot.mark.0"].appears(timeout: 5))
+    }
+
     /// Next question, or See results after the last one.
     @MainActor
     private func next(_ app: XCUIApplication) {
@@ -213,12 +226,16 @@ final class StoreScreenshotsUITests: XCTestCase {
     @MainActor
     private func answerExam(_ app: XCUIApplication, upTo start: String) {
         let count = app.staticTexts["practice.count"]
-        for number in 1...10 {
-            waitForLabel(count, containing: "\(number) of 10")
+        for number in 1...11 {
+            waitForLabel(count, containing: "\(number) of 11")
             let stem = app.staticTexts["practice.stem"]
             XCTAssertTrue(stem.appears(timeout: 5))
             if stem.label.hasPrefix(start) { return }
-            tapVisible(app.buttons["practice.option.0"], in: app)
+            if app.staticTexts["practice.meta"].label.hasPrefix("Hot spot") {
+                markSouthwest(app)
+            } else {
+                tapVisible(app.buttons["practice.option.0"], in: app)
+            }
             app.buttons["exam.submit"].tap()
         }
         XCTFail("no question starts \"\(start)\"")
