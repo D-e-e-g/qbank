@@ -1,21 +1,74 @@
+/* The pages look like the app. The colors are the app's Dusk palette, under the
+   names QBankColorToken gives them (--text-1 is text1), and the type, spacing,
+   corner and shadow values follow the other tokens in
+   Packages/QBankDesign/Sources/QBankDesign/Tokens/. Change them together. */
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
-  --text: #1c1c1e;
-  --muted: #5c5c61;
-  --rule: #d8d8dc;
-  --link: #0a5bd3;
-  --code-bg: #f2f2f5;
+
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ede8df;
+  --surface-pressed: #e7e3da;
+  --text-1: #1c1b18;
+  /* The quietest color for words. The app's lighter text3 and text4 fall below
+     4.5:1 on these surfaces, so here text4 only draws the chevrons. */
+  --text-2: #5c5750;
+  --text-4: #b4aea3;
+  --separator: #e4dfd5;
+  --separator-strong: #cfc9bd;
+  --focus-ring: #935073;
+  --tint: #7c3f60;
+  --tint-pressed: #62324d;
+  --tint-soft: #f6ecf1;
+  --tint-soft-border: #edd7e2;
+  /* Teal for what is read rather than answered: table header bands. */
+  --exhibit: #08606f;
+  --exhibit-soft: #d5f1f7;
+
+  --shadow-card: 0 0.5px 0 rgb(28 27 24 / 0.04), 0 1px 2px rgb(28 27 24 / 0.05);
+  --shadow-raised: 0 1px 2px rgb(28 27 24 / 0.06), 0 4px 12px rgb(28 27 24 / 0.06);
+
+  --radius-xs: 6px;
+  --radius-md: 14px;
+  --hairline: 0.5px;
+  --gutter: 16px;
+
+  --font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Dark is a second palette, not inverted colors. It has no card shadow: surfaces
+   get lighter as they rise, with at most a faint ring. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101012;
-    --text: #f0f0f3;
-    --muted: #a3a3aa;
-    --rule: #34343a;
-    --link: #7db0ff;
-    --code-bg: #1c1c20;
+    --bg: #0c0c0b;
+    --surface: #151412;
+    --surface-raised: #1c1b18;
+    --surface-sunken: #232220;
+    --surface-pressed: #2a2825;
+    --text-1: #f3efe8;
+    --text-2: #b8b2a8;
+    --text-4: #5c5750;
+    --separator: #2a2825;
+    --separator-strong: #3a3833;
+    --focus-ring: #b26f92;
+    --tint: #c994ae;
+    --tint-pressed: #edd7e2;
+    --tint-soft: #2e1f2e;
+    --tint-soft-border: #4a3348;
+    --exhibit: #74cde2;
+    --exhibit-soft: #0d2e35;
+
+    --shadow-card: 0 0 transparent;
+    --shadow-raised: 0 0 0 0.5px rgb(255 255 255 / 0.06);
+  }
+}
+
+/* The app's iPad side margin, once there is room for it. */
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 24px;
   }
 }
 
@@ -26,78 +79,159 @@
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-1);
+  font: 17px/1.55 var(--font);
   -webkit-text-size-adjust: 100%;
 }
 
+/* A 34rem column holds about 72 characters of body text a line. */
 header,
 main,
 footer {
-  max-width: 44rem;
+  max-width: calc(34rem + 2 * var(--gutter));
   margin: 0 auto;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+a {
+  color: var(--tint);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.16em;
+}
+
+a:hover,
+a:active {
+  color: var(--tint-pressed);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 header {
-  padding-top: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
+  padding-top: 16px;
 }
 
+/* The app's mark and name. The mark is the Q of docs/app-icon/AppIcon.svg on the
+   Dusk gradient tile, drawn the same in light and dark. */
 header .brand {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-}
-
-nav ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-nav a[aria-current="page"] {
-  color: var(--text);
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--text-1);
+  font-size: 20px;
   font-weight: 600;
   text-decoration: none;
 }
 
+header .brand::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23935073'/%3E%3Cstop offset='1' stop-color='%23502d55'/%3E%3C/linearGradient%3E%3Crect width='1024' height='1024' rx='256' fill='url(%23f)'/%3E%3Cpath fill='%23f7f4ee' fill-rule='evenodd' d='M500 240A235 255 0 1 0 500 750A235 255 0 1 0 500 240ZM500 323A132 172 0 1 1 500 667A132 172 0 1 1 500 323Z'/%3E%3Cpath stroke='%23f7f4ee' stroke-width='100' d='M610 620L706 716'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The page links are the app's segmented control: a sunken track with the
+   current page raised on it. */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  background: var(--surface-sunken);
+  border: var(--hairline) solid var(--separator);
+  border-radius: 12px;
+  list-style: none;
+}
+
+nav li {
+  display: flex;
+  flex: 1 0 auto;
+  margin: 0;
+}
+
+nav a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:active {
+  color: var(--text-1);
+}
+
+nav a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+nav a[aria-current="page"] {
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
 main {
   padding-top: 8px;
-  padding-bottom: 32px;
+  padding-bottom: 40px;
 }
 
 footer {
-  padding-top: 16px;
   padding-bottom: 32px;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 15px;
+  color: var(--text-2);
+  font: 13px/18px var(--font-mono);
+}
+
+footer p {
+  margin: 0;
+  padding-top: 16px;
+  border-top: var(--hairline) solid var(--separator-strong);
+}
+
+/* Large title, title 2 and title 3. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 h1 {
-  margin: 28px 0 8px;
-  font-size: 1.9rem;
-  line-height: 1.2;
+  margin: 24px 0 12px;
+  font-size: 34px;
+  line-height: 41px;
+  letter-spacing: -0.4px;
 }
 
 h2 {
-  margin: 36px 0 8px;
-  font-size: 1.35rem;
-  line-height: 1.25;
+  margin: 32px 0 8px;
+  font-size: 22px;
+  line-height: 28px;
 }
 
 h3 {
   margin: 24px 0 6px;
-  font-size: 1.1rem;
-  line-height: 1.3;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 25px;
 }
 
 p,
@@ -106,24 +240,120 @@ ol {
   margin: 0 0 14px;
 }
 
+ul,
+ol {
+  padding-left: 1.35em;
+}
+
 li {
   margin-bottom: 6px;
 }
 
-a {
-  color: var(--link);
+li::marker {
+  color: var(--text-2);
+}
+
+.lede {
+  color: var(--text-2);
+}
+
+/* The app's tinted box, as around a question's key takeaway. */
+.note {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: var(--tint-soft);
+  border: var(--hairline) solid var(--tint-soft-border);
+  border-radius: var(--radius-md);
+}
+
+/* The app's grouped list: one card, a row a link, a chevron at its end. */
+.list-group {
+  margin: 20px 0 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--hairline) solid var(--separator);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.list-group li {
+  margin: 0;
+}
+
+.list-group a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 18px 11px 16px;
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+.list-group a:hover,
+.list-group a:active {
+  background: var(--surface-pressed);
+}
+
+/* The focus ring sits inside the card, which clips, and follows its corners. */
+.list-group a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.list-group li:first-child a {
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.list-group li:last-child a {
+  border-bottom-right-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.list-group li + li a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: var(--hairline) solid var(--separator);
+}
+
+.list-group a::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--text-4);
+  border-right: 2px solid var(--text-4);
+  transform: rotate(45deg);
 }
 
 code,
 pre {
-  font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  background: var(--code-bg);
-  border-radius: 4px;
+  font-family: var(--font-mono);
+  background: var(--surface-sunken);
 }
 
 code {
   padding: 1px 4px;
+  border-radius: var(--radius-xs);
+  font-size: 0.88em;
   overflow-wrap: anywhere;
+}
+
+/* A name in a heading or a table is set in mono alone: a tinted box would open a
+   gap before a heading's colon and stripe a wrapped message line by line. */
+h2 code,
+h3 code,
+td code {
+  padding: 0;
+  background: none;
 }
 
 /* A name in a table stays whole, so a narrow screen does not shrink its column
@@ -139,9 +369,73 @@ td:last-child {
   overflow-wrap: anywhere;
 }
 
+/* An example keeps its lines and indentation: a long line scrolls inside its box,
+   never the page. */
+pre {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: var(--hairline) solid var(--separator-strong);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* A table is drawn as the app draws a question's exhibit. */
+.table-wrap {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: var(--hairline) solid var(--separator-strong);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--exhibit-soft);
+  color: var(--exhibit);
+  font-weight: 600;
+}
+
+tr > :first-child {
+  font-weight: 600;
+}
+
+tbody tr > * {
+  border-top: var(--hairline) solid var(--separator);
+}
+
 /* On a phone the sentence in a three-column table gets most of the width, and a
    four-column table closes up so its last column holds more than a word a line. */
 @media (max-width: 34rem) {
+  th,
+  td {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
   th:nth-child(3):last-child {
     width: 60%;
   }
@@ -154,51 +448,6 @@ td:last-child {
   tr > :has(~ :nth-child(4):last-child) {
     padding-right: 4px;
     padding-left: 4px;
-    font-size: 0.9rem;
+    font-size: 14px;
   }
-}
-
-/* An example keeps its lines and indentation: a long line scrolls inside its box,
-   never the page. */
-pre {
-  margin: 0 0 16px;
-  padding: 12px;
-  white-space: pre;
-  overflow-x: auto;
-}
-
-pre code {
-  padding: 0;
-  background: none;
-  overflow-wrap: normal;
-}
-
-table {
-  width: 100%;
-  margin: 0 0 16px;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-th,
-td {
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.lede {
-  color: var(--muted);
-}
-
-.note {
-  margin: 0 0 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-}
-
-.table-wrap {
-  overflow-x: auto;
 }
