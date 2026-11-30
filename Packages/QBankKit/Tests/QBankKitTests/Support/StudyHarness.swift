@@ -4,7 +4,7 @@ import Testing
 @testable import QBankKit
 
 /// What the study tests share: a course with one set of single-answer questions, and a way to answer them.
-/// Question `Q1` is right at choice 0, `Q2` at choice 1, `Q3` at choice 2, `Q4` at choice 0 again, and so on.
+/// Question `Q1` is right at choice 0, `Q2` at choice 1, `Q3` at choice 2, `Q4` at choice 0 again, and so on, and asks "Which is right in Q1?".
 struct StudySet {
     let harness: LocalBankHarness
     let course: String
@@ -19,7 +19,7 @@ struct StudySet {
     }
 
     static func add(title: String, questions count: Int, to course: String, harness: LocalBankHarness, prefix: String = "Q") async throws -> StudySet {
-        let file = Files.make(title, (1...count).map { Files.single("\(prefix)\($0)", right: ($0 - 1) % 3) })
+        let file = Files.make(title, (1...count).map { Files.single("\(prefix)\($0)", ask: "Which is right in \(prefix)\($0)?", right: ($0 - 1) % 3) })
         let imported = try await harness.importFile(file, into: course)
         let setID = try #require(imported.body["setId"]?.stringValue)
         let read = try await harness.send("GET", "/api/practice-sets/\(setID)")

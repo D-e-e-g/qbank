@@ -160,10 +160,10 @@ import Testing
         let all = try await study.harness.send("GET", "/api/courses/\(study.course)/review").body
         #expect(all["filter"] == .string("all") && all["counts"] == .object(["all": .number(4), "missed": .number(3), "partial": .number(0), "guessed": .number(1)]))
         let questions = try #require(all["questions"]?.arrayValue)
-        // Newest first; two answered at the same moment read by topic.
+        // Newest first; two answered at the same moment read by title.
         #expect(questions.map { $0["questionId"]?.stringValue } == [study.questions[2], study.questions[3], study.questions[1], study.questions[0]])
         #expect(questions[0]["status"] == .string("incorrect") && questions[2]["status"] == .string("correct") && questions[2]["guessed"] == .bool(true))
-        #expect(questions[0]["topic"] == .string("Q3") && questions[0]["format"] == .string("Single answer") && questions[0]["setTitle"] == .string("Invented Study"))
+        #expect(questions[0]["topic"] == .string("Which is right in Q3?") && questions[0]["format"] == .string("Single answer") && questions[0]["setTitle"] == .string("Invented Study"))
         #expect(questions[0]["folderName"] == .string("Unsorted") && questions[0]["weekLabel"] == .string("Unsorted") && questions[0]["folderId"]?.stringValue != nil)
         func filtered(_ filter: String) async throws -> [String?] {
             var request = URLRequest(url: try #require(URL(string: "https://qbank.invalid/api/courses/\(study.course)/review?filter=\(filter)")))

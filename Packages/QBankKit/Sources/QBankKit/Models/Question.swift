@@ -170,6 +170,18 @@ public struct Question: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
+extension Question {
+    /// What a list calls the question.
+    public var title: String { Self.title(topic: topic, stem: stem, ask: ask) }
+
+    /// A question's title in every list: its topic, or without one its own words, the stem or else the ask. One line, so a row can
+    /// shorten it. Never `publicID`: that names the question within its file, and the app makes one up for a question written in it.
+    static func title(topic: String, stem: String, ask: String) -> String {
+        let lines = [topic, stem, ask].lazy.map { $0.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+        return lines.first { !$0.isEmpty } ?? ""
+    }
+}
+
 /// A term a question uses, with its definition.
 public struct QuestionTerm: Codable, Sendable, Equatable {
     public let key: String

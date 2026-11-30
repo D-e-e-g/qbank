@@ -218,7 +218,7 @@ struct ExamResultView: View {
     }
 }
 
-/// A question of the result: its number, topic, format and points, and its mark. A tap opens it
+/// A question of the result: its number, title, format and points, and its mark. A tap opens it
 /// in place with her answer marked against the right one, the rationale and the takeaway.
 private struct ExamResultQuestion: View {
     let number: Int
@@ -240,10 +240,11 @@ private struct ExamResultQuestion: View {
                         .frame(width: 24, height: 24)
                         .background(.qbank(.surfaceSunken), in: .circle)
                     VStack(alignment: .leading, spacing: QBankSpacing.space1) {
-                        Text(question.topic.isEmpty ? question.publicID : question.topic)
+                        Text(question.title)
                             .qbankFont(.body)
                             .foregroundStyle(.qbank(.text1))
                             .multilineTextAlignment(.leading)
+                            .lineLimit(2)
                         Text("\(Wording.format(question.type)) · \(item.points) of \(item.maxPoints)")
                             .qbankFont(.footnote)
                             .foregroundStyle(.qbank(.text3))

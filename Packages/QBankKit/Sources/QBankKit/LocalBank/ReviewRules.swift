@@ -65,7 +65,7 @@ enum ReviewRules {
     private static func rows(_ tx: StoreTransaction, courseID: String) throws -> [Entry] {
         let found = try tx.rows(
             """
-            SELECT q.id AS id, q.topic AS topic, q.public_id AS public_id, q.week_label AS week_label, q.type AS type,
+            SELECT q.id AS id, q.topic AS topic, q.stem AS stem, q.ask AS ask, q.week_label AS week_label, q.type AS type,
                    f.id AS folder_id, f.name AS folder_name, qp.last_status AS last_status, qp.last_guessed AS last_guessed,
                    qp.last_answered_at AS last_answered_at, qp.last_attempt_id AS last_attempt_id
             FROM question q JOIN practice_set ps ON ps.id = q.set_id JOIN folder f ON f.id = ps.folder_id
@@ -78,10 +78,11 @@ enum ReviewRules {
         for row in found where seen.insert(row.string("id")).inserted {
             let status = row.string("last_status")
             guard ["correct", "partial", "incorrect"].contains(status) else { continue }
-            let topic = row.string("topic")
+            // The row's `topic` is what the list shows, so a question without one is called by its own words.
+            let title = Question.title(topic: row.string("topic"), stem: row.string("stem"), ask: row.string("ask"))
             list.append(
                 Entry(
-                    questionId: row.string("id"), topic: JS.trim(topic).isEmpty ? row.string("public_id") : topic, weekLabel: row.string("week_label"),
+                    questionId: row.string("id"), topic: title, weekLabel: row.string("week_label"),
                     folderId: row.string("folder_id"), folderName: row.string("folder_name"), format: label(row.string("type")), status: status,
                     guessed: row.flag("last_guessed"), answeredAt: row.string("last_answered_at"), setTitle: try setTitle(tx, attemptID: row.string("last_attempt_id"))))
         }
