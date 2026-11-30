@@ -1,6 +1,6 @@
 {
   "title": "General knowledge sampler",
-  "desc": "A short set to try QBank: single answer, select all that apply, and true or false.",
+  "desc": "A short set to try QBank: single answer, select all that apply, true or false, and hot spot.",
   "questions": [
     {
       "id": "G1",
@@ -91,6 +91,28 @@
       ],
       "rationale": "The Pacific Ocean covers about a third of the Earth's surface, more than all of the land together.",
       "takeaway": "Largest to smallest: Pacific, Atlantic, Indian, Southern, Arctic."
+    },
+    {
+      "id": "G11",
+      "type": "hotspot",
+      "topic": "Geography",
+      "stem": "A compass rose shows directions. On this one, only north is marked.",
+      "ask": "Tap the point that shows southwest.",
+      "picture": {
+        "alt": "A compass rose with eight points, the one at the top marked N for north",
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' font-family='-apple-system, Helvetica, sans-serif'><rect width='300' height='300' fill='#ffffff'/><circle cx='150' cy='162' r='112' fill='none' stroke='#94a3b8' stroke-width='1.5'/><path d='M150 58 L150 50' stroke='#64748b' stroke-width='1.5'/><path d='M223.5 88.5 L229.2 82.8' stroke='#64748b' stroke-width='1.5'/><path d='M254 162 L262 162' stroke='#64748b' stroke-width='1.5'/><path d='M223.5 235.5 L229.2 241.2' stroke='#64748b' stroke-width='1.5'/><path d='M150 266 L150 274' stroke='#64748b' stroke-width='1.5'/><path d='M76.5 235.5 L70.8 241.2' stroke='#64748b' stroke-width='1.5'/><path d='M46 162 L38 162' stroke='#64748b' stroke-width='1.5'/><path d='M76.5 88.5 L70.8 82.8' stroke='#64748b' stroke-width='1.5'/><g stroke='#475569' stroke-width='1' stroke-linejoin='round'><path d='M150 162 L202.3 109.7 L150 140 Z' fill='#475569'/><path d='M150 162 L202.3 109.7 L172 162 Z' fill='#cbd5e1'/><path d='M150 162 L202.3 214.3 L172 162 Z' fill='#475569'/><path d='M150 162 L202.3 214.3 L150 184 Z' fill='#cbd5e1'/><path d='M150 162 L97.7 214.3 L150 184 Z' fill='#475569'/><path d='M150 162 L97.7 214.3 L128 162 Z' fill='#cbd5e1'/><path d='M150 162 L97.7 109.7 L128 162 Z' fill='#475569'/><path d='M150 162 L97.7 109.7 L150 140 Z' fill='#cbd5e1'/><path d='M150 162 L150 62 L133 145 Z' fill='#475569'/><path d='M150 162 L150 62 L167 145 Z' fill='#cbd5e1'/><path d='M150 162 L250 162 L167 145 Z' fill='#475569'/><path d='M150 162 L250 162 L167 179 Z' fill='#cbd5e1'/><path d='M150 162 L150 262 L167 179 Z' fill='#475569'/><path d='M150 162 L150 262 L133 179 Z' fill='#cbd5e1'/><path d='M150 162 L50 162 L133 179 Z' fill='#475569'/><path d='M150 162 L50 162 L133 145 Z' fill='#cbd5e1'/></g><circle cx='150' cy='162' r='5' fill='#ffffff' stroke='#475569' stroke-width='1.5'/><text x='150' y='38' font-size='20' font-weight='700' text-anchor='middle' fill='#111827'>N</text></svg>"
+      },
+      "spots": [
+        {
+          "label": "Southwest",
+          "areas": [
+            { "shape": "polygon", "points": [[0.3571, 0.8849], [0.3276, 0.8712], [0.2994, 0.8549], [0.2727, 0.8362], [0.2478, 0.8153], [0.2247, 0.7922], [0.2038, 0.7673], [0.1851, 0.7406], [0.1688, 0.7124], [0.1551, 0.6829], [0.4015, 0.5808], [0.4154, 0.6049], [0.4351, 0.6246], [0.4592, 0.6385]] }
+          ],
+          "why": "It lies halfway between south and west."
+        }
+      ],
+      "rationale": "With north at the top, east is on the right, south is at the bottom and west is on the left. That puts southwest at the lower left.",
+      "takeaway": "Clockwise from the top, the main directions are north, east, south and west."
     },
     {
       "id": "G6",

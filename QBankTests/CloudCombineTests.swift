@@ -66,7 +66,7 @@ struct CloudCombineTests {
 
         let combined = try combined(app)
         #expect(combined.direction == .up)
-        #expect(combined.summary == BankSummary(sets: 3, questions: 15, answers: 0), "the sample set is one set, under QBank Cloud's id")
+        #expect(combined.summary == BankSummary(sets: 3, questions: 16, answers: 0), "the sample set is one set, under QBank Cloud's id")
         #expect(combined.addedSets == 1, "only the invented rivers were only on this phone")
         #expect(combined.addedAnswers == 0)
         #expect(!combined.changedInBoth)
@@ -92,7 +92,7 @@ struct CloudCombineTests {
 
         try await phone.signIn(app)
 
-        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 15, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 16, answers: 0))
         #expect(app.kind == .store)
     }
 
@@ -134,7 +134,7 @@ struct CloudCombineTests {
 
         // Trying again from Settings combines.
         await app.cloudCombine.start()
-        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 15, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 16, answers: 0))
     }
 
     @Test func whileCombiningIsPausedNoneStartsAndSettingsSaysWhy() async throws {
@@ -170,7 +170,7 @@ struct CloudCombineTests {
         await app.cloudMove.start()
 
         #expect(!app.cloudMove.isShown)
-        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 15, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 16, answers: 0))
         #expect(app.kind == .store)
     }
 
@@ -184,7 +184,7 @@ struct CloudCombineTests {
 
         await app.cloudMove.start()
 
-        #expect(app.cloudMove.phase == .moved(BankSummary(sets: 1, questions: 10, answers: 0)))
+        #expect(app.cloudMove.phase == .moved(BankSummary(sets: 1, questions: 11, answers: 0)))
         #expect(!app.cloudCombine.isShown)
         #expect(app.kind == .store)
     }
@@ -204,7 +204,7 @@ struct CloudCombineTests {
         await app.cloudMove.finishLeftOpen()
 
         #expect(!app.cloudMove.isShown)
-        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 15, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 16, answers: 0))
         #expect(app.kind == .store)
     }
 
@@ -223,7 +223,7 @@ struct CloudCombineTests {
         #expect(app.cloudCombine.isShown, "its screen comes first")
         #expect(app.bank?.holdsWrites == true, "nothing changes the bank before it runs again")
         await app.cloudCombine.finishLeftOpen()
-        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 15, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 3, questions: 16, answers: 0))
         #expect(app.kind == .store)
         #expect(try phone.record.load().lease == nil)
     }
@@ -259,7 +259,7 @@ struct CloudCombineTests {
 
         let combined = try combined(app)
         #expect(combined.direction == .down)
-        #expect(combined.summary == BankSummary(sets: 2, questions: 13, answers: 0), "the sample set this phone filed is QBank's, joined")
+        #expect(combined.summary == BankSummary(sets: 2, questions: 14, answers: 0), "the sample set this phone filed is QBank's, joined")
         #expect(app.kind == .free)
         let record = try phone.record.load()
         #expect(record.authority == .phone)
@@ -318,7 +318,7 @@ struct CloudCombineTests {
         #expect(!(try phone.fileNames().contains(left)), "the file that never became the bank is gone")
         #expect(try phone.record.load() == .onPhone)
         await app.cloudCombine.finishLeftOpen()
-        #expect(try combined(app).summary == BankSummary(sets: 2, questions: 13, answers: 0))
+        #expect(try combined(app).summary == BankSummary(sets: 2, questions: 14, answers: 0))
     }
 
     @Test func aBankHandedBackWhenCloudEndsLeavesNothingToCombineDown() async throws {
