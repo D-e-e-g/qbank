@@ -84,6 +84,8 @@ public struct QBankListRow<Accessory: View>: View {
     private let accessory: Accessory
     private let accessibilityChildren: AccessibilityChildBehavior
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The icon column, which grows with the icon so it stays clear of the text.
+    @ScaledMetric(relativeTo: .title3) private var iconWidth: CGFloat = 24
 
     public init(
         _ title: String,
@@ -121,7 +123,7 @@ public struct QBankListRow<Accessory: View>: View {
                 Image(systemName: systemImage)
                     .font(.title3)  // 20pt at the default size, and scales
                     .foregroundStyle(.qbank(isDestructive ? .wrong : .tint))
-                    .frame(width: 24)
+                    .frame(width: iconWidth)
                     .accessibilityHidden(true)
             }
             content {

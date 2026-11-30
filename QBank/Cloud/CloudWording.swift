@@ -5,9 +5,10 @@ import QBankKit
 nonisolated enum CloudWording {
     static let title = "QBank Cloud"
 
-    /// What Cloud is, at the top of the plans sheet, with what it needs a connection for.
+    /// What Cloud is, at the top of the plans sheet, with what it needs a connection for. The no-break
+    /// space keeps the last word from wrapping onto a line by itself.
     static let lead =
-        "QBank Cloud keeps your question bank on the QBank service, so the same sets and progress are on every iPhone and iPad where you sign in. With Cloud, practice works without a connection; exams and adding sets need one."
+        "QBank Cloud keeps your question bank on the QBank service, so the same sets and progress are on every device where you sign in. With Cloud, practice works without a connection; exams and adding sets need\u{00A0}one."
 
     /// What the App Store asks every subscription to say before it is bought.
     static let autoRenew =
@@ -42,7 +43,7 @@ nonisolated enum CloudWording {
         return status.active ? paidUntil(expiresAt) : "Ended \(day(expiresAt))"
     }
 
-    static let offer = "Your bank on every iPhone and iPad"
+    static let offer = "Your bank on every device"
 
     static let pending = "Your purchase is waiting for approval. QBank Cloud turns on once it is approved."
     static let restored = "Your subscription is restored. QBank Cloud is on."
