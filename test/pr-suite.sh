@@ -9,12 +9,14 @@
 #   ipad
 #   <test id>
 #
-# skip: documentation or CI files and scripts only. The Mac job does not run.
+# skip: documentation, the public pages in site/, or CI files and scripts only.
+#   The Mac job does not run.
 # quick: package tests, the Release compile, every unit test, the smoke walk
 #   below, and every UI test class in a UI test file the change added or
 #   edited. The iPad simulator starts only when one of those classes runs there.
 # full: the whole suite. Shared test machinery, a path this script does not
-#   know, or anything it cannot classify. When unsure, this runs more.
+#   know, a public page changed along with app or test code, or anything it
+#   cannot classify. When unsure, this runs more.
 #
 # --as-quick prints the quick plan even when the paths would be skip or full,
 # so a manual run can time the quick check on a branch that changes machinery.
@@ -191,6 +193,7 @@ fi
 saw_any=0
 saw_full=0
 saw_quick=0
+saw_page=0
 iphone_classes=()
 ipad_classes=()
 
@@ -228,6 +231,16 @@ while IFS= read -r path || [ -n "$path" ]; do
       ;;
     # CI files and scripts, apart from the machinery matched above.
     .github/* | .gitleaks.toml | scripts/* | test/*)
+      continue
+      ;;
+    # The site's custom domain, not a page: a unit test compares it with the app.
+    site/CNAME)
+      saw_full=1
+      continue
+      ;;
+    # The public pages, which are not part of the app. ci.yml checks them on Linux.
+    site/*)
+      saw_page=1
       continue
       ;;
     *)
@@ -268,6 +281,8 @@ done
 if [ "$as_quick" -eq 1 ]; then
   mode=quick
 elif [ "$saw_any" -eq 0 ] || [ "$saw_full" -eq 1 ]; then
+  mode=full
+elif [ "$saw_page" -eq 1 ] && [ "$saw_quick" -eq 1 ]; then
   mode=full
 elif [ "$saw_quick" -eq 1 ]; then
   mode=quick

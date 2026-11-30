@@ -347,8 +347,9 @@ require_grep 'run: \./test/package-tests\.sh$' "$XCODE" "xcode.yml tests the Swi
 forbid_grep '^[^#]*sudo[[:space:]]' "$XCODE" "xcode.yml needs no sudo (the self-hosted runner has none)"
 require_grep 'chosen by hand' test/pr-suite.sh "the smoke walk is chosen by hand in one place"
 # A changed UI test file selects that class and the smoke walk. Shared test
-# machinery and an unknown path run the full suite. Documentation and CI-only
-# changes skip the Mac. An app or fake-server change stays on the quick check.
+# machinery and an unknown path run the full suite. Documentation, public page,
+# and CI-only changes skip the Mac. A page change mixed with app code runs the
+# full suite. An app or fake-server change stays on the quick check.
 expect_mode() {
   local want="$1" got
   shift
@@ -386,6 +387,27 @@ expect_mode skip test/release-checks.sh
 expect_mode skip test/only-testing.sh
 expect_mode skip .gitleaks.toml
 expect_mode skip docs/ci.md .github/workflows/ci.yml scripts/testflight-upload.sh
+expect_mode skip site/index.html site/privacy/index.html site/support/index.html site/format/index.html
+expect_mode skip site/404.html site/style.css
+expect_mode skip site/support/index.html docs/ci.md
+expect_mode skip site/privacy/index.html docs/privacy-policy.md scripts/render-privacy-page.rb
+expect_mode full site/support/index.html QBank/QBankApp.swift
+expect_mode full QBank/QBankApp.swift site/support/index.html
+expect_mode full site/support/index.html Packages/QBankKit/Package.swift
+expect_mode full site/support/index.html QBankUITests/SataAllCorrectUITests.swift
+expect_mode full site/support/index.html test/sim.sh
+expect_mode full site/support/index.html NEW-FILE
+# A unit test reads the custom domain, so it is part of what the app is tested
+# against and does not skip the Mac.
+expect_mode full site/CNAME
+expect_mode full site/index.html site/CNAME
+expect_mode full site/../QBank/QBankApp.swift
+site_reads="$(git grep -nE --untracked '"site(/[^"]*)?"' -- QBank QBankTests QBankUITests Packages | grep -vF '"site/CNAME"' || true)"
+if [ -z "$site_reads" ]; then
+  pass "no app code or test reads a page of site/, which pr-suite.sh counts on"
+else
+  fail "no app code or test reads a page of site/, which pr-suite.sh counts on: $site_reads"
+fi
 sata="$(printf '%s\n' QBankUITests/SataAllCorrectUITests.swift | ./test/pr-suite.sh)"
 add="$(printf '%s\n' QBankUITests/AddUITests.swift | ./test/pr-suite.sh)"
 here="$(printf '%s\n' QBankUITests/AddHereUITests.swift | ./test/pr-suite.sh)"

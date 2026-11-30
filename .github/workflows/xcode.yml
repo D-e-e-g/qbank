@@ -3,14 +3,14 @@ name: Xcode
 # Builds and tests the app on a Mac. Runs only for trusted code: pull requests
 # from this repository's own branches, pushes to main, qbank-v* tags, and
 # manual runs. A fork's pull request never reaches the Mac (see docs/ci.md).
-# A pull request runs the quick check unless it changes shared test machinery
-# or a path test/pr-suite.sh does not know, in which case it runs the full
-# suite. Pushes to main, tags, and manual runs run the full suite. The full
-# suite on main is meant to take about 80 minutes of work, watched as a weekly
-# median, not as a limit that fails the job (see docs/ci.md). A manual run can
-# ask for the quick check with suite=quick. After a test fails, retry only that
-# test with the only_testing input before spending the suite again (see
-# docs/testing.md).
+# A pull request that changes only documentation, public pages, or CI files
+# skips the Mac. Any other runs the quick check, or the full suite when
+# test/pr-suite.sh says so (see docs/ci.md). Pushes to main, tags, and manual
+# runs run the full suite. The full suite on main is meant to take about 80
+# minutes of work, watched as a weekly median, not as a limit that fails the job
+# (see docs/ci.md). A manual run can ask for the quick check with suite=quick.
+# After a test fails, retry only that test with the only_testing input before
+# spending the suite again (see docs/testing.md).
 on:
   pull_request:
   push:
@@ -45,9 +45,10 @@ permissions:
 
 jobs:
   # Decides on GitHub's Linux, before any Mac is asked for, what a run needs.
-  # A pull request that changes only documentation or CI files skips the Mac.
-  # Any other pull request builds: the quick check, or the full suite when
-  # test/pr-suite.sh is unsure or the change touches shared test machinery.
+  # A pull request that changes only documentation, public pages, or CI files
+  # skips the Mac. Any other pull request builds: the quick check, or the full
+  # suite when test/pr-suite.sh is unsure, the change touches shared test
+  # machinery, or it changes a public page along with app or test code.
   # A push to main, a tag, or a manual run always runs the full suite. A manual
   # run with suite=quick runs the quick check instead, so it can be timed.
   # A named-tests run's names are checked here too, so a bad one fails without
@@ -126,7 +127,8 @@ jobs:
   # A pull request or a push to main builds only on the self-hosted MAC_RUNNER.
   # With no MAC_RUNNER the build would fall back to a GitHub-hosted Mac on every
   # merge, so it is skipped and this job says why. It also says why a fork's
-  # pull request, or a documentation-only or CI-only pull request, skips the build.
+  # pull request, or one that changes only documentation, public pages, or CI
+  # files, skips the build.
   mac-build-skipped:
     name: Mac build skipped
     needs: scope
@@ -146,7 +148,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
             message="This pull request comes from a fork, so it skips the Mac build: the self-hosted Mac builds only this repository's own branches (see docs/ci.md)."
           elif [ "$NEEDS_MAC" = false ]; then
-            message="This pull request changes only documentation or CI files and scripts, so it skips the Mac build. test/pr-suite.sh names those paths. Shared test machinery still builds, and merging still runs the full suite on main."
+            message="This pull request changes only documentation, public pages, or CI files and scripts, so it skips the Mac build. test/pr-suite.sh names those paths. Shared test machinery still builds, and merging still runs the full suite on main."
           else
             message="MAC_RUNNER is not set, so this run skips the Mac build. Set it to the self-hosted runner's label (see docs/ci.md)."
           fi
