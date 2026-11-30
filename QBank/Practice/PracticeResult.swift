@@ -20,8 +20,7 @@ nonisolated struct PracticeResult: Equatable {
 
         var score: Score? { feedback?.score }
 
-        /// The topic, or the question's id when it has none.
-        var title: String { question.topic.isEmpty ? question.publicID : question.topic }
+        var title: String { question.title }
 
         /// "Select all that apply · 1 of 3".
         var detail: String {

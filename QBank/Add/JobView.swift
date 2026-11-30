@@ -331,7 +331,7 @@ private struct SamplesView: View {
     }
 }
 
-/// A sample: its topic, format, and NCLEX step, which opens it in the runner, and her verdict.
+/// A sample: its title, format, and NCLEX step, which opens it in the runner, and her verdict.
 private struct SampleRow: View {
     let number: Int
     let question: Question
@@ -345,9 +345,11 @@ private struct SampleRow: View {
                 HStack(spacing: QBankSpacing.space4) {
                     PositionMark(number: number)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(question.topic)
+                        Text(question.title)
                             .qbankFont(.body)
                             .foregroundStyle(.qbank(.text1))
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(2)
                         Text([Wording.format(question.type), question.clinicalJudgmentStep].compactMap(\.self).joined(separator: " · "))
                             .qbankFont(.footnote)
                             .foregroundStyle(.qbank(.text3))

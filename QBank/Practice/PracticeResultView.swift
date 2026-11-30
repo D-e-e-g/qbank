@@ -115,7 +115,7 @@ struct PracticeResultView: View {
     }
 }
 
-/// A question in the result list: its number, topic, format and points, and its mark. A tap
+/// A question in the result list: its number, title, format and points, and its mark. A tap
 /// opens it in place.
 private struct ResultQuestionRow: View {
     let row: PracticeResult.Row
@@ -137,6 +137,7 @@ private struct ResultQuestionRow: View {
                             .qbankFont(.body)
                             .foregroundStyle(.qbank(.text1))
                             .multilineTextAlignment(.leading)
+                            .lineLimit(2)
                         Text(row.detail)
                             .qbankFont(.footnote)
                             .foregroundStyle(.qbank(.text3))

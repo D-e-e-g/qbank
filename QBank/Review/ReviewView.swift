@@ -126,7 +126,7 @@ struct ReviewView: View {
     }
 }
 
-/// A Review question: its topic, week and format, set and when she answered, and its mark.
+/// A Review question: its title, week and format, set and when she answered, and its mark.
 private struct ReviewRow: View {
     let question: ReviewQuestion
 
@@ -137,6 +137,7 @@ private struct ReviewRow: View {
                     .qbankFont(.body)
                     .foregroundStyle(.qbank(.text1))
                     .multilineTextAlignment(.leading)
+                    .lineLimit(2)
                 Text("\(question.folderName) · \(question.format)")
                     .qbankFont(.footnote)
                     .foregroundStyle(.qbank(.text3))

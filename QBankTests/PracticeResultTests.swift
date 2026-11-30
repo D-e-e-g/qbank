@@ -53,7 +53,7 @@ struct PracticeResultTests {
             ])
         #expect(result.rows.map(\.mark) == ["Guessed - Correct", "Partly correct", "Not correct", "Correct", "Not answered"])
         #expect(result.rows.map(\.detail) == ["Single answer · 2 of 2", "Single answer · 1 of 3", "Single answer · 0 of 1", "Single answer · 2 of 2", "Single answer"])
-        #expect(result.rows.last?.title == "P-5", "a question without a topic shows its id")
+        #expect(result.rows.last?.title == "S", "a question without a topic is called by its own words")
         #expect(result.rows.map(\.number) == [1, 2, 3, 4, 5])
     }
 
