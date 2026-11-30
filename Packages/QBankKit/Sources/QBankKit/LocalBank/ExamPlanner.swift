@@ -80,8 +80,9 @@ public enum ExamPlanner {
     }
 }
 
-/// Where a timed exam stands. Only its end is stored (`finished_at`); the rest is told from the
-/// clock, here and nowhere else, so every reader agrees on the moment an exam stops being open.
+/// Where a timed exam stands. Only its end is stored (`finished_at`, or a phone exam's `finishedAt`);
+/// the rest is told from the clock, here and nowhere else, so every reader agrees on the moment an
+/// exam stops being open.
 enum ExamClock {
     /// How long after an exam's time runs out an answer sent before the end is still taken.
     static let graceMilliseconds = 30_000
@@ -107,9 +108,12 @@ enum ExamClock {
     static func text(milliseconds: Int) -> String { QBankJSON.formatDate(Date(timeIntervalSince1970: Double(milliseconds) / 1000)) }
 
     static func status(startedAt: String, limitSeconds: Int?, finishedAt: String?, now: Date) -> Status {
-        if finishedAt != nil { return .ended }
-        let end = endsAt(startedAt: startedAt, limitSeconds: limitSeconds)
-        let at = milliseconds(now)
+        status(endsAt: endsAt(startedAt: startedAt, limitSeconds: limitSeconds), ended: finishedAt != nil, now: milliseconds(now))
+    }
+
+    /// Where an exam whose time runs out at `endsAt` stands at `now`, both in milliseconds since 1970.
+    static func status(endsAt end: Int, ended: Bool, now at: Int) -> Status {
+        if ended { return .ended }
         if at < end { return .running }
         return at <= end + graceMilliseconds ? .grace : .expired
     }
