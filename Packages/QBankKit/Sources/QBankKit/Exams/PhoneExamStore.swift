@@ -101,7 +101,8 @@ public final class InMemoryPhoneExamStore: PhoneExamStore {
 
 /// The exams taken on this phone: started, answered and ended with each change written to the
 /// store before it counts. A change the store could not write is undone and its error thrown, so
-/// what the screen shows is always what a relaunch reads back.
+/// what the screen shows is always what a relaunch reads back. The one exception is a start that
+/// `replaces` an open exam: when the new exam cannot be written, the open one stays ended as left.
 public actor PhoneExams {
     private let store: any PhoneExamStore
     private let now: @Sendable () -> Date
@@ -215,7 +216,8 @@ public actor PhoneExams {
     }
 }
 
-/// Why `PhoneExams` did not make a change. Nothing was written.
+/// Why `PhoneExams` did not make a change. Nothing was written, except that a start which
+/// `replaces` an open exam and fails to write the new one leaves the open one ended as left.
 public enum PhoneExamError: Error, Sendable, Equatable {
     /// The rules refused it.
     case refused(PhoneExamRefusal)
