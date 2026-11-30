@@ -236,6 +236,8 @@ public enum PhoneExamRefusal: Error, Sendable, Equatable {
     case alreadyAnswered
     /// The answer is in another format than its question, or the question cannot be scored.
     case cannotScore(String)
+    /// An exam on the phone is still open and the start did not agree to end it: this is that exam.
+    case examInProgress(PhoneExam)
 
     public var message: String {
         switch self {
@@ -249,6 +251,7 @@ public enum PhoneExamRefusal: Error, Sendable, Equatable {
         case .questionNotInExam: "That question is not on this exam."
         case .alreadyAnswered: "That question was already answered on this exam."
         case .cannotScore(let reason): reason
+        case .examInProgress: "An exam is still running. Starting a new one ends it, so confirm that first."
         }
     }
 }

@@ -197,8 +197,8 @@ import Testing
         #expect(kept == ["Week 1-P1", "Week 1-P2", "Week 1-P3", "Week 2-P1", "Week 2-P2"])
         // Always swapping with the first place, from the last to the second, as the server's loop does.
         let swapped = try course.start(["Week 1", "Week 2"], random: { _ in 0 }).items.map(\.question.publicID)
-        let shuffle = { (items: [String]) in ServerShuffle.shuffled(items, random: { _ in 0 }) }
-        #expect(swapped == shuffle(shuffle(["Week 1-P1", "Week 1-P2", "Week 1-P3"]) + shuffle(["Week 2-P1", "Week 2-P2"])))
+        // Worked by hand: Week 1 becomes P2, P3, P1 and Week 2 becomes P2, P1, then the whole of those five is shuffled the same way.
+        #expect(swapped == ["Week 1-P3", "Week 1-P1", "Week 2-P2", "Week 2-P1", "Week 1-P2"])
     }
 
     @Test func aFolderWithAnExamBankGivesOnlyItsExamBankQuestions() throws {
@@ -343,7 +343,7 @@ import Testing
         let clock = Clock(Self.start)
         let exams = PhoneExams(store: FilePhoneExamStore(directory: directory), now: { clock.now })
         let started = try await exams.start(
-            courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets,
+            courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets, replaces: false,
             id: "e0000000-0000-4000-8000-000000000009")
         clock.now = Self.start.addingTimeInterval(12.3456)
         try await exams.answer(examID: started.id, questionID: started.items[0].question.id, response: right, shuffle: .plain, guessed: false, clientAttemptID: "a1")
@@ -385,7 +385,7 @@ import Testing
         try course.add("Week 1", count: 2)
         let exams = PhoneExams(store: FilePhoneExamStore(directory: directory), now: { Self.start })
         let started = try await exams.start(
-            courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets)
+            courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets, replaces: false)
 
         try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
         await #expect {
@@ -415,14 +415,85 @@ import Testing
         let exams = PhoneExams(store: FilePhoneExamStore(directory: directory), now: { Self.start })
         await #expect {
             try await exams.start(
-                courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets)
+                courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets, replaces: false)
         } throws: { error in
             guard case .storage = error as? PhoneExamError else { return false }
             return true
         }
         await #expect(throws: PhoneExamError.refused(.noFolders)) {
-            try await exams.start(courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [], pool: .all, sets: course.sets)
+            try await exams.start(courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [], pool: .all, sets: course.sets, replaces: false)
         }
+    }
+
+    // MARK: One open exam at a time
+
+    private func startWeek1(_ exams: PhoneExams, _ course: Course, replaces: Bool, id: String) async throws -> PhoneExam {
+        try await exams.start(
+            courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: course.pools, folderIDs: [course.folder("Week 1")], pool: .all, sets: course.sets,
+            replaces: replaces, id: id)
+    }
+
+    @Test func startingWhileAnExamIsOpenIsRefusedUnlessItReplacesItAndThenTheOpenOneEndsAsLeft() async throws {
+        var course = Course()
+        try course.add("Week 1", count: 2)
+        let clock = Clock(Self.start)
+        let store = InMemoryPhoneExamStore()
+        let exams = PhoneExams(store: store, now: { clock.now })
+        let first = try await startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000001")
+        clock.now = Self.start.addingTimeInterval(60)
+
+        await #expect(throws: PhoneExamError.refused(.examInProgress(first))) {
+            try await self.startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000002")
+        }
+        #expect(try store.exams() == [first], "the refused start changed nothing")
+
+        // Its time is up but its grace is not: it is still open.
+        clock.now = first.endsAt.addingTimeInterval(10)
+        await #expect(throws: PhoneExamError.refused(.examInProgress(first))) {
+            try await self.startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000002")
+        }
+
+        clock.now = Self.start.addingTimeInterval(60)
+        let second = try await startWeek1(exams, course, replaces: true, id: "e0000000-0000-4000-8000-000000000002")
+        let kept = try store.exams()
+        #expect(kept.map(\.id) == [first.id, second.id])
+        #expect(kept[0].endReason == .left && kept[0].finishedAt == PhoneExam.instant(clock.now))
+        #expect(kept[1] == second && second.status(at: clock.now) == .running)
+    }
+
+    @Test func anExamWhoseTimeIsUpDoesNotBlockAStartAndEndsAsATimeout() async throws {
+        var course = Course()
+        try course.add("Week 1", count: 2)
+        let clock = Clock(Self.start)
+        let store = InMemoryPhoneExamStore()
+        let exams = PhoneExams(store: store, now: { clock.now })
+        let first = try await startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000001")
+        clock.now = first.endsAt.addingTimeInterval(31)
+        let second = try await startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000002")
+        let kept = try store.exams()
+        #expect(kept[0].endReason == .timeout && kept[0].finishedAt == first.endsAt)
+        #expect(kept[1] == second)
+    }
+
+    @Test func anOpenExamWhoseEndCannotBeWrittenIsNotReplaced() async throws {
+        let directory = scratch()
+        defer {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        var course = Course()
+        try course.add("Week 1", count: 2)
+        let exams = PhoneExams(store: FilePhoneExamStore(directory: directory), now: { Self.start })
+        let first = try await startWeek1(exams, course, replaces: false, id: "e0000000-0000-4000-8000-000000000001")
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: directory.path)
+        await #expect {
+            try await self.startWeek1(exams, course, replaces: true, id: "e0000000-0000-4000-8000-000000000002")
+        } throws: { error in
+            guard case .storage = error as? PhoneExamError else { return false }
+            return true
+        }
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+        #expect(try await exams.exams() == [first], "the open exam is still open and nothing new started")
     }
 
     @Test func aFileThatCannotBeReadIsAnErrorAndIsKept() throws {
