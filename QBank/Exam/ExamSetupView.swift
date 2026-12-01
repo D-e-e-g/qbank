@@ -105,12 +105,12 @@ struct ExamSetupView: View {
         .confirmSheet(
             isPresented: $model.asksToStartOnPhone,
             title: "QBank cannot be reached",
-            message: "Start this exam on this \(Device.noun) instead? It runs here from what is saved, and sends when QBank can be reached.",
+            message: model.startOnPhoneMessage,
             confirm: "Start on this \(Device.noun)",
             isDestructive: false,
             identifier: "exam.startOnPhoneSheet"
         ) {
-            open { await model.startOnPhoneInstead() }
+            open { await model.start() }
         }
         .fullScreenCover(item: $running, onDismiss: closed) { route in
             ExamView(app: app, examID: route.id, kind: model.course.kind) { how in

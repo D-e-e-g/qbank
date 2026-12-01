@@ -68,6 +68,8 @@ final class ExamSetupModel {
     private(set) var isNotSaved = false
     /// "Start on this iPhone?" is open, after a start failed because QBank could not be reached.
     var asksToStartOnPhone = false
+    /// The folders she ticked that are not saved on the phone, which the exam there leaves out, by name.
+    private(set) var leftOffPhone: [String] = []
     /// "Start a new exam?" is open, about `running`'s exam.
     var asksToReplace = false
     /// The ticked folders, by id.
@@ -376,17 +378,19 @@ final class ExamSetupModel {
     }
 
     /// Works from the copy saved on the phone: its setup, the course's exam pools and its saved
-    /// sets. With nothing saved for the course's exams, no exam can start here.
-    private func loadFromPhone(_ reason: PhoneSetup.Reason) async {
+    /// sets. With nothing saved for the course's exams, no exam can start here. Returns whether it
+    /// is still the newest read.
+    @discardableResult
+    private func loadFromPhone(_ reason: PhoneSetup.Reason) async -> Bool {
         reads += 1
         let read = reads
         guard let offline = app.offline, let saved = await offline.saved(.examSetup(courseID: course.id))?.value,
             let pools = await offline.saved(.examPools(courseID: course.id))?.value
         else {
-            guard read == reads else { return }
+            guard read == reads else { return false }
             onPhone = nil
             isNotSaved = true
-            return
+            return true
         }
         var sets: [PracticeSet] = []
         if let detail = await offline.saved(.course(course.id))?.value {
@@ -396,7 +400,7 @@ final class ExamSetupModel {
                 }
             }
         }
-        guard read == reads else { return }
+        guard read == reads else { return false }
         setup = saved
         setupPick = nil
         requested = nil
@@ -410,6 +414,7 @@ final class ExamSetupModel {
             let ids = Set(saved.folders.map(\.id))
             ticked = Set(route.folderIDs.filter(ids.contains))
         }
+        return true
     }
 
     private func read(_ pick: Pick) async {
@@ -437,9 +442,8 @@ final class ExamSetupModel {
             guard read == reads else { return }
             // QBank cannot be reached: the exam can still run on the phone, from what is saved.
             if takesExamsOffline, OfflineStore.fallsBackToSaved(error) {
-                await loadFromPhone(needsConnection ? .noConnection : .unreachable)
                 // With nothing saved, the failure is said as it is.
-                if !isOnPhone, read == reads { report(error) }
+                if await loadFromPhone(needsConnection ? .noConnection : .unreachable), !isOnPhone { report(error) }
                 return
             }
             report(error)
@@ -486,8 +490,9 @@ final class ExamSetupModel {
     /// Starts the exam once she agreed that her running exam ends. An open exam on the phone ends
     /// on the phone, as left, and joins what waits to be sent; then the start goes on as usual.
     func startReplacing() async -> Exam? {
-        guard isStudent, canStart, let exam = running.exam else { return nil }
+        guard isStudent, canStart else { return nil }
         if isOnPhone { return await startOnPhone(replacing: true) }
+        guard let exam = running.exam else { return nil }
         if exam.id == phoneRunning?.id {
             isStarting = true
             defer { isStarting = false }
@@ -504,18 +509,31 @@ final class ExamSetupModel {
         return await start(replacing: exam.id)
     }
 
-    /// Starts on the phone after a start failed because QBank could not be reached, from the copy
-    /// saved on the phone, over the folders ticked now.
-    func startOnPhoneInstead() async -> Exam? {
-        guard isStudent, takesExamsOffline, !picked.isEmpty, !isStarting else { return nil }
-        let folders = ticked
-        await loadFromPhone(needsConnection ? .noConnection : .unreachable)
+    /// After a start failed because QBank could not be reached, the setup works from the copy saved
+    /// on the phone, and "Start on this iPhone?" offers the exam there over the ticked folders that
+    /// are saved, naming those that are not. With none of them saved, it says so instead.
+    private func offerOnPhone() async {
+        let wanted = picked.map { (id: $0.id, name: name($0)) }
+        guard await loadFromPhone(needsConnection ? .noConnection : .unreachable) else { return }
         guard isOnPhone else {
             problem = "This \(words.container)’s exams are not saved on this \(Device.noun) yet, so no exam can start here."
-            return nil
+            return
         }
-        ticked = folders
-        return await start()
+        let kept = Set(picked.map(\.id))
+        guard !kept.isEmpty else {
+            problem = "None of the folders you ticked are saved on this \(Device.noun), so this exam cannot start here."
+            return
+        }
+        leftOffPhone = wanted.filter { !kept.contains($0.id) }.map(\.name)
+        asksToStartOnPhone = true
+    }
+
+    /// "Start on this iPhone?"'s message, saying which ticked folders the exam there leaves out.
+    var startOnPhoneMessage: String {
+        let runs = "It runs here from what is saved, and sends when QBank can be reached."
+        guard !leftOffPhone.isEmpty else { return "Start this exam on this \(Device.noun) instead? \(runs)" }
+        let left = "\(Wording.folders(leftOffPhone)) \(leftOffPhone.count == 1 ? "is" : "are") not saved on this \(Device.noun)"
+        return "\(left), so this exam covers \(Wording.folders(picked.map(name))) only. Start it on this \(Device.noun) instead? \(runs)"
     }
 
     /// Draws the exam on the phone from the saved copy and starts it there. Returns the new exam to
@@ -576,7 +594,7 @@ final class ExamSetupModel {
             // QBank cannot be reached: she is offered the exam on the phone instead.
             if takesExamsOffline, isStudent, OfflineStore.fallsBackToSaved(error) {
                 problem = nil
-                asksToStartOnPhone = true
+                await offerOnPhone()
                 return nil
             }
             report(error)

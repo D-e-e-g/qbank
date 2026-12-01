@@ -52,9 +52,10 @@ struct RootView: View {
             await model.refreshSession()
         }
         .onChange(of: scenePhase) { _, phase in
-            // Back to the front: answers left waiting may go now.
-            if phase == .active {
-                model.offline?.sendIfWaiting()
+            // Back to the front: an exam whose time ran out meanwhile joins what waits, and what
+            // waits may go now.
+            if phase == .active, let offline = model.offline {
+                Task { await offline.examsChanged() }
             }
         }
     }

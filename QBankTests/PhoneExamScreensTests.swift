@@ -103,7 +103,8 @@ extension ExamModelTests {
         let storage = try await PhoneExamCourse.storage()
         try await PhoneExamCourse.startExam(in: storage, at: Date().addingTimeInterval(-400))
         let app = Self.phoneApp(storage)
-        #expect(app.offline?.waitingExams.isEmpty == true, "nothing ended it before the relaunch")
+        for _ in 0..<300 where app.offline?.waitingExams.isEmpty == true { try? await Task.sleep(for: .milliseconds(10)) }
+        #expect(app.offline?.waitingExams.map(\.id) == [Self.phoneExamID], "counted as waiting once the app opens, before any screen shows it")
         let model = Self.phoneModel(app)
         await model.load()
         #expect(model.isEnded && model.exam?.endReason == .timeout && model.exam?.result?.unanswered == 3)
@@ -196,11 +197,75 @@ struct ExamSetupOnPhoneTests {
         model.toggle(try folder(model, "Week 1"))
         #expect(await model.start() == nil)
         #expect(model.asksToStartOnPhone && model.problem == nil)
-
-        let started = try #require(await model.startOnPhoneInstead())
         #expect(model.onPhone?.reason == .unreachable)
+        #expect(
+            model.startOnPhoneMessage
+                == "Start this exam on this \(Device.noun) instead? It runs here from what is saved, and sends when QBank can be reached.")
+
+        let started = try #require(await model.start())
         #expect(Set(started.questions.map(\.id)) == ["set1-q0", "set1-q1", "set1-q2"])
         #expect(app.offline?.holds(examID: started.id) == true)
+    }
+
+    private func unreachableApp(_ storage: PhoneStorage) -> AppModel {
+        let server = StubServer([
+            "GET /api/courses/c1/exams": .ok(PhoneExamCourse.setup()),
+            "GET /api/courses/c1": .ok(PhoneExamCourse.detail),
+            "POST /api/courses/c1/exams": .error(503, "unavailable", "QBank is restarting."),
+        ])
+        return ExamModelTests.phoneApp(storage, server: server, online: true)
+    }
+
+    @Test func theOfferOnThePhoneNamesTheTickedFoldersItLeavesOut() async throws {
+        let app = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
+        let model = model(app)
+        await model.load()
+        model.toggle(try folder(model, "Week 1"))
+        model.toggle(try folder(model, "Week 2"))
+        #expect(await model.start() == nil)
+        #expect(model.asksToStartOnPhone && model.problem == nil)
+        #expect(
+            model.startOnPhoneMessage
+                == "Week 2 is not saved on this \(Device.noun), so this exam covers Week 1 only. Start it on this \(Device.noun) instead? It runs here from what is saved, and sends when QBank can be reached."
+        )
+
+        let started = try #require(await model.start())
+        #expect(Set(started.questions.map(\.id)) == ["set1-q0", "set1-q1", "set1-q2"], "Week 1 only, as the offer said")
+    }
+
+    @Test func withNoneOfTheTickedFoldersSavedNoStartIsOfferedOnThePhone() async throws {
+        let app = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
+        let model = model(app)
+        await model.load()
+        model.toggle(try folder(model, "Week 2"))
+        #expect(await model.start() == nil)
+        #expect(!model.asksToStartOnPhone)
+        #expect(model.problem == "None of the folders you ticked are saved on this \(Device.noun), so this exam cannot start here.")
+        #expect(app.offline?.phoneExams.isEmpty == true)
+    }
+
+    @Test func whenQBankCannotBeReachedAndNothingIsSavedItsProblemShows() async throws {
+        let server = StubServer(["GET /api/courses/c1/exams": .error(503, "unavailable", "QBank is restarting.")])
+        let app = ExamModelTests.phoneApp(.memory(), server: server, online: true)
+        let model = model(app)
+        await model.load()
+        #expect(!model.isOnPhone && model.isNotSaved && model.setup == nil)
+        #expect(model.problem != nil, "said, rather than loading for ever")
+    }
+
+    @Test func anOpenExamOfAnotherCourseOnThePhoneEndsOnceSheAgrees() async throws {
+        let storage = try await PhoneExamCourse.storage()
+        let open = try await PhoneExamCourse.startExam(in: storage, at: Date(), courseID: "c9")
+        let app = ExamModelTests.phoneApp(storage)
+        let model = model(app)
+        await model.load()
+        #expect(model.running == RunningExam.none, "not of this course")
+        model.toggle(try folder(model, "Week 2"))
+        #expect(await model.start() == nil)
+        #expect(model.asksToReplace)
+        let started = try #require(await model.startReplacing())
+        #expect(started.id != open.id && started.questions.count == 2)
+        #expect(app.offline?.phoneExams.first { $0.id == open.id }?.endReason == .left)
     }
 
     @Test func aWaitingExamIsFirstAmongPastExamsWithItsTag() async throws {

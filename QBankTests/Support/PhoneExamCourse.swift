@@ -49,20 +49,24 @@ enum PhoneExamCourse {
         return #"{"id":"c1","code":"NURS 101","title":"Invented Basics","archivedAt":null,"semester":{"id":"s1","number":1,"name":"Semester 1"},"questionCount":5,"examQuestionCount":5,"weekCount":2,"termCount":0,"reviewCount":0,"answeredCount":0,"fullyRightCount":0,"points":0,"maxPoints":0,"weeks":[],"exams":[],"folders":[\#(folders.joined(separator: ","))]}"#
     }()
 
-    static func set(_ id: String, folder: String, name: String, count: Int) throws -> PracticeSet {
+    static func set(_ id: String, folder: String, name: String, count: Int, courseID: String = "c1") throws -> PracticeSet {
         let questions = (0..<count).map { StudyBodies.question("\(id)-q\($0)", position: $0 + 1) }.joined(separator: ",")
         return try decode(
             PracticeSet.self,
-            #"{"id":"\#(id)","courseId":"c1","title":"Invented \#(id)","weekLabel":"\#(name)","folderId":"\#(folder)","kind":"practice","questions":[\#(questions)]}"#)
+            #"{"id":"\#(id)","courseId":"\#(courseID)","title":"Invented \#(id)","weekLabel":"\#(name)","folderId":"\#(folder)","kind":"practice","questions":[\#(questions)]}"#)
     }
 
     /// Starts an exam over Week 1 straight in the phone's exam files, as if at `startedAt`, so a test
-    /// can open one that started earlier, such as before a relaunch or one whose time ran out.
+    /// can open one that started earlier, such as before a relaunch or one whose time ran out. With
+    /// `courseID`, the same Week 1 as another course's.
     @discardableResult
-    static func startExam(in storage: PhoneStorage, at startedAt: Date, id: String = "e0000000-0000-4000-8000-000000000001") async throws -> PhoneExam {
+    static func startExam(
+        in storage: PhoneStorage, at startedAt: Date, id: String = "e0000000-0000-4000-8000-000000000001", courseID: String = "c1"
+    ) async throws -> PhoneExam {
         let exams = PhoneExams(store: storage.open("a1").exams, now: { startedAt })
         return try await exams.start(
-            courseCode: "NURS 101", courseTitle: "Invented Basics", pools: pools, folderIDs: ["f1"], pool: .all, sets: try sets(), replaces: false, id: id,
+            courseCode: "NURS 101", courseTitle: "Invented Basics", pools: CourseExamPools(courseID: courseID, folders: pools.folders, rules: pools.rules),
+            folderIDs: ["f1"], pool: .all, sets: [try set("set1", folder: "f1", name: "Week 1", count: 3, courseID: courseID)], replaces: false, id: id,
             random: { $0 - 1 })
     }
 
