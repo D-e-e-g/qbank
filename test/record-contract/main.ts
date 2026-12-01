@@ -19,6 +19,7 @@ import { recordAccountDeletion } from "./account";
 import { recordAdmin } from "./admin";
 import { recordAgents } from "./agents";
 import { recordDeletion } from "./deletion";
+import { recordSentExams } from "./exams-sent";
 import { recordMakeQuestions } from "./make-questions";
 import { recordOffline } from "./offline";
 import { recordOrganizing } from "./organize";
@@ -48,7 +49,7 @@ const IMAGES: Record<string, string> = {
   "9a3e5efeb2f8418db88080cfcf77051e0e94fe23": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:07efe69adbc878619705a0ad4f0f6eee363944f608d022811e7d46421b2696af",
 };
 
-const SCENARIOS: (() => Promise<World[]>)[] = [recordAdmin, recordSessions, recordAccountDeletion, recordAgents, recordPractice, recordOrganizing, recordDeletion, recordTopics, recordMakeQuestions, recordTwins, recordOffline];
+const SCENARIOS: (() => Promise<World[]>)[] = [recordAdmin, recordSessions, recordAccountDeletion, recordAgents, recordPractice, recordOrganizing, recordDeletion, recordTopics, recordMakeQuestions, recordTwins, recordOffline, recordSentExams];
 
 const [commit, fixturesDir, openapiPath] = process.argv.slice(2);
 if (commit === undefined || fixturesDir === undefined || openapiPath === undefined || !/^[0-9a-f]{40}$/.test(commit)) {

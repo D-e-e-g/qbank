@@ -4,7 +4,7 @@
     "method": "DELETE",
     "path": "/api/folders/f0000000-0000-4000-8000-000000000701",
     "query": {
-      "confirm": "a777416b2fae5a58"
+      "confirm": "1ce4b28c42659317"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null

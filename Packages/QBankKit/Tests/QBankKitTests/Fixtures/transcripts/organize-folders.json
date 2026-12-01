@@ -5,7 +5,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.849Z",
+      "at": "2026-12-01T06:10:50.854Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T00:06:15.849Z"
+          "expiresAt": "2028-01-05T06:10:50.854Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.897Z",
+      "at": "2026-12-01T06:10:50.902Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.903Z",
+      "at": "2026-12-01T06:10:50.907Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.908Z",
+      "at": "2026-12-01T06:10:50.912Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -148,7 +148,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.916Z",
+      "at": "2026-12-01T06:10:50.918Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -188,7 +188,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.921Z",
+      "at": "2026-12-01T06:10:50.923Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -228,7 +228,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.926Z",
+      "at": "2026-12-01T06:10:50.928Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -268,7 +268,7 @@
     {
       "step": "request",
       "name": "course-exam-create-blank",
-      "at": "2026-12-01T00:06:15.931Z",
+      "at": "2026-12-01T06:10:50.935Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -291,7 +291,7 @@
     {
       "step": "request",
       "name": "course-exam-create",
-      "at": "2026-12-01T00:06:15.934Z",
+      "at": "2026-12-01T06:10:50.938Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -328,7 +328,7 @@
     {
       "step": "request",
       "name": "course-exam-create-folder-taken",
-      "at": "2026-12-01T00:06:15.941Z",
+      "at": "2026-12-01T06:10:50.946Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -354,7 +354,7 @@
     {
       "step": "request",
       "name": "course-exam-create-name-taken",
-      "at": "2026-12-01T00:06:15.945Z",
+      "at": "2026-12-01T06:10:50.951Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -379,7 +379,7 @@
     {
       "step": "request",
       "name": "course-exam-create-unknown-folder",
-      "at": "2026-12-01T00:06:15.948Z",
+      "at": "2026-12-01T06:10:50.954Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -404,7 +404,7 @@
     {
       "step": "request",
       "name": "course-exam-update",
-      "at": "2026-12-01T00:06:15.952Z",
+      "at": "2026-12-01T06:10:50.958Z",
       "request": {
         "method": "PUT",
         "path": "/api/course-exams/ce000000-0000-4000-8000-000000000001",
@@ -441,7 +441,7 @@
     {
       "step": "request",
       "name": "course-exam-not-found",
-      "at": "2026-12-01T00:06:15.958Z",
+      "at": "2026-12-01T06:10:50.963Z",
       "request": {
         "method": "GET",
         "path": "/api/course-exams/ce000000-0000-4000-8000-000000000002/delete-preview",
@@ -461,7 +461,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:15.962Z",
+      "at": "2026-12-01T06:10:50.966Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/course-exams",
@@ -495,7 +495,7 @@
     {
       "step": "request",
       "name": "course-exam-update-folder-taken",
-      "at": "2026-12-01T00:06:15.968Z",
+      "at": "2026-12-01T06:10:50.972Z",
       "request": {
         "method": "PUT",
         "path": "/api/course-exams/ce000000-0000-4000-8000-000000000002",
@@ -521,7 +521,7 @@
     {
       "step": "request",
       "name": "folder-create-blank",
-      "at": "2026-12-01T00:06:15.972Z",
+      "at": "2026-12-01T06:10:50.976Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folders",
@@ -543,7 +543,7 @@
     {
       "step": "request",
       "name": "folder-create",
-      "at": "2026-12-01T00:06:15.975Z",
+      "at": "2026-12-01T06:10:50.979Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folders",
@@ -570,7 +570,7 @@
     {
       "step": "request",
       "name": "folder-create-taken",
-      "at": "2026-12-01T00:06:15.982Z",
+      "at": "2026-12-01T06:10:50.986Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folders",
@@ -592,7 +592,7 @@
     {
       "step": "request",
       "name": "folder-rename",
-      "at": "2026-12-01T00:06:15.985Z",
+      "at": "2026-12-01T06:10:50.989Z",
       "request": {
         "method": "PATCH",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000011",
@@ -619,7 +619,7 @@
     {
       "step": "request",
       "name": "folder-rename-taken",
-      "at": "2026-12-01T00:06:15.992Z",
+      "at": "2026-12-01T06:10:50.996Z",
       "request": {
         "method": "PATCH",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000002",
@@ -641,7 +641,7 @@
     {
       "step": "request",
       "name": "folder-not-found",
-      "at": "2026-12-01T00:06:15.996Z",
+      "at": "2026-12-01T06:10:51.000Z",
       "request": {
         "method": "PATCH",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000999",
@@ -663,7 +663,7 @@
     {
       "step": "request",
       "name": "folder-put-on-page",
-      "at": "2026-12-01T00:06:15.999Z",
+      "at": "2026-12-01T06:10:51.003Z",
       "request": {
         "method": "PATCH",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000011",
@@ -690,7 +690,7 @@
     {
       "step": "request",
       "name": "folder-take-off-page",
-      "at": "2026-12-01T00:06:16.006Z",
+      "at": "2026-12-01T06:10:51.010Z",
       "request": {
         "method": "PATCH",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000011",
@@ -717,7 +717,7 @@
     {
       "step": "request",
       "name": "practice-set-move",
-      "at": "2026-12-01T00:06:16.012Z",
+      "at": "2026-12-01T06:10:51.017Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000004/move",
@@ -741,8 +741,8 @@
               "title": "Week 3 - Set 2: Invented mixed review",
               "description": "Invented practice questions for week 3.",
               "questionCount": 2,
-              "importedAt": "2026-12-01T00:06:15.926Z",
-              "activeSince": "2026-12-01T00:06:15.926Z",
+              "importedAt": "2026-12-01T06:10:50.928Z",
+              "activeSince": "2026-12-01T06:10:50.928Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -765,7 +765,7 @@
     {
       "step": "request",
       "name": "practice-set-move-new-folder",
-      "at": "2026-12-01T00:06:16.021Z",
+      "at": "2026-12-01T06:10:51.024Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000004/move",
@@ -789,8 +789,8 @@
               "title": "Week 3 - Set 2: Invented mixed review",
               "description": "Invented practice questions for week 3.",
               "questionCount": 2,
-              "importedAt": "2026-12-01T00:06:15.926Z",
-              "activeSince": "2026-12-01T00:06:15.926Z",
+              "importedAt": "2026-12-01T06:10:50.928Z",
+              "activeSince": "2026-12-01T06:10:50.928Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -813,7 +813,7 @@
     {
       "step": "request",
       "name": "practice-set-move-new-folder-taken",
-      "at": "2026-12-01T00:06:16.030Z",
+      "at": "2026-12-01T06:10:51.033Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000004/move",
@@ -835,7 +835,7 @@
     {
       "step": "request",
       "name": "folder-order",
-      "at": "2026-12-01T00:06:16.033Z",
+      "at": "2026-12-01T06:10:51.037Z",
       "request": {
         "method": "PUT",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folder-order",
@@ -865,8 +865,8 @@
                   "title": "Week 1 - Set 1: Invented week 1",
                   "description": "Invented practice questions for week 1.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-01T00:06:15.908Z",
-                  "activeSince": "2026-12-01T00:06:15.908Z",
+                  "importedAt": "2026-12-01T06:10:50.912Z",
+                  "activeSince": "2026-12-01T06:10:50.912Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -896,8 +896,8 @@
                   "title": "Week 2 - Set 1: Invented week 2",
                   "description": "Invented practice questions for week 2.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.916Z",
-                  "activeSince": "2026-12-01T00:06:15.916Z",
+                  "importedAt": "2026-12-01T06:10:50.918Z",
+                  "activeSince": "2026-12-01T06:10:50.918Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -922,7 +922,7 @@
     {
       "step": "request",
       "name": "folder-order-stale",
-      "at": "2026-12-01T00:06:16.040Z",
+      "at": "2026-12-01T06:10:51.044Z",
       "request": {
         "method": "PUT",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folder-order",
@@ -947,7 +947,7 @@
     {
       "step": "request",
       "name": "course-with-exams",
-      "at": "2026-12-01T00:06:16.043Z",
+      "at": "2026-12-01T06:10:51.048Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101",
@@ -989,8 +989,8 @@
                   "title": "Week 1 - Set 1: Invented week 1",
                   "description": "Invented practice questions for week 1.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-01T00:06:15.908Z",
-                  "activeSince": "2026-12-01T00:06:15.908Z",
+                  "importedAt": "2026-12-01T06:10:50.912Z",
+                  "activeSince": "2026-12-01T06:10:50.912Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1016,8 +1016,8 @@
                   "title": "Week 2 - Set 1: Invented week 2",
                   "description": "Invented practice questions for week 2.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.916Z",
-                  "activeSince": "2026-12-01T00:06:15.916Z",
+                  "importedAt": "2026-12-01T06:10:50.918Z",
+                  "activeSince": "2026-12-01T06:10:50.918Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1042,8 +1042,8 @@
                   "title": "Week 3 - Set 1: Invented week 3",
                   "description": "Invented practice questions for week 3.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.921Z",
-                  "activeSince": "2026-12-01T00:06:15.921Z",
+                  "importedAt": "2026-12-01T06:10:50.923Z",
+                  "activeSince": "2026-12-01T06:10:50.923Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1068,8 +1068,8 @@
                   "title": "Week 3 - Set 2: Invented mixed review",
                   "description": "Invented practice questions for week 3.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.926Z",
-                  "activeSince": "2026-12-01T00:06:15.926Z",
+                  "importedAt": "2026-12-01T06:10:50.928Z",
+                  "activeSince": "2026-12-01T06:10:50.928Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1099,8 +1099,8 @@
                   "title": "Week 1 - Set 1: Invented week 1",
                   "description": "Invented practice questions for week 1.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-01T00:06:15.908Z",
-                  "activeSince": "2026-12-01T00:06:15.908Z",
+                  "importedAt": "2026-12-01T06:10:50.912Z",
+                  "activeSince": "2026-12-01T06:10:50.912Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1130,8 +1130,8 @@
                   "title": "Week 2 - Set 1: Invented week 2",
                   "description": "Invented practice questions for week 2.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.916Z",
-                  "activeSince": "2026-12-01T00:06:15.916Z",
+                  "importedAt": "2026-12-01T06:10:50.918Z",
+                  "activeSince": "2026-12-01T06:10:50.918Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1160,8 +1160,8 @@
                   "title": "Week 3 - Set 1: Invented week 3",
                   "description": "Invented practice questions for week 3.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.921Z",
-                  "activeSince": "2026-12-01T00:06:15.921Z",
+                  "importedAt": "2026-12-01T06:10:50.923Z",
+                  "activeSince": "2026-12-01T06:10:50.923Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1199,8 +1199,8 @@
                   "title": "Week 3 - Set 2: Invented mixed review",
                   "description": "Invented practice questions for week 3.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T00:06:15.926Z",
-                  "activeSince": "2026-12-01T00:06:15.926Z",
+                  "importedAt": "2026-12-01T06:10:50.928Z",
+                  "activeSince": "2026-12-01T06:10:50.928Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -1255,7 +1255,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:16.051Z",
+      "at": "2026-12-01T06:10:51.055Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/exams",
@@ -1288,22 +1288,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 450,
-          "startedAt": "2026-12-01T00:06:16.051Z",
-          "endsAt": "2026-12-01T00:13:46.051Z",
+          "startedAt": "2026-12-01T06:10:51.055Z",
+          "endsAt": "2026-12-01T06:18:21.055Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
           "receivedAt": null,
-          "serverNow": "2026-12-01T00:06:16.051Z",
+          "serverNow": "2026-12-01T06:10:51.055Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8013-000000000003",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8013-000000000007",
+              "publicId": "Q2",
               "position": 1,
               "type": "single",
-              "topic": "week 1 topic 1",
+              "topic": "week 2 topic 2",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 1.",
+              "stem": "An invented client presents with a finding about week 2 topic 2.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1331,16 +1331,16 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 1"
+              "weekLabel": "Week 2"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000007",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8013-000000000006",
+              "publicId": "Q1",
               "position": 2,
               "type": "single",
-              "topic": "week 2 topic 2",
+              "topic": "week 2 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 2.",
+              "stem": "An invented client presents with a finding about week 2 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1408,13 +1408,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000006",
+              "id": "00000000-0000-4000-8013-000000000003",
               "publicId": "Q1",
               "position": 4,
               "type": "single",
-              "topic": "week 2 topic 1",
+              "topic": "week 1 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 1.",
+              "stem": "An invented client presents with a finding about week 1 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1442,7 +1442,7 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 2"
+              "weekLabel": "Week 1"
             },
             {
               "id": "00000000-0000-4000-8013-000000000005",
@@ -1490,7 +1490,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:16.058Z",
+      "at": "2026-12-01T06:10:51.062Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000001/finish",
@@ -1519,22 +1519,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 450,
-          "startedAt": "2026-12-01T00:06:16.051Z",
-          "endsAt": "2026-12-01T00:13:46.051Z",
+          "startedAt": "2026-12-01T06:10:51.055Z",
+          "endsAt": "2026-12-01T06:18:21.055Z",
           "status": "ended",
-          "finishedAt": "2026-12-01T00:06:16.058Z",
+          "finishedAt": "2026-12-01T06:10:51.062Z",
           "endReason": "finished",
           "receivedAt": null,
-          "serverNow": "2026-12-01T00:06:16.058Z",
+          "serverNow": "2026-12-01T06:10:51.062Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8013-000000000003",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8013-000000000007",
+              "publicId": "Q2",
               "position": 1,
               "type": "single",
-              "topic": "week 1 topic 1",
+              "topic": "week 2 topic 2",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 1.",
+              "stem": "An invented client presents with a finding about week 2 topic 2.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1562,16 +1562,16 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 1"
+              "weekLabel": "Week 2"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000007",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8013-000000000006",
+              "publicId": "Q1",
               "position": 2,
               "type": "single",
-              "topic": "week 2 topic 2",
+              "topic": "week 2 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 2.",
+              "stem": "An invented client presents with a finding about week 2 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1639,13 +1639,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000006",
+              "id": "00000000-0000-4000-8013-000000000003",
               "publicId": "Q1",
               "position": 4,
               "type": "single",
-              "topic": "week 2 topic 1",
+              "topic": "week 1 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 1.",
+              "stem": "An invented client presents with a finding about week 1 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1673,7 +1673,7 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 2"
+              "weekLabel": "Week 1"
             },
             {
               "id": "00000000-0000-4000-8013-000000000005",
@@ -1762,7 +1762,7 @@
             ],
             "items": [
               {
-                "questionId": "00000000-0000-4000-8013-000000000003",
+                "questionId": "00000000-0000-4000-8013-000000000007",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -1772,7 +1772,7 @@
                 "shuffle": null
               },
               {
-                "questionId": "00000000-0000-4000-8013-000000000007",
+                "questionId": "00000000-0000-4000-8013-000000000006",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -1792,7 +1792,7 @@
                 "shuffle": null
               },
               {
-                "questionId": "00000000-0000-4000-8013-000000000006",
+                "questionId": "00000000-0000-4000-8013-000000000003",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -1819,7 +1819,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:16.065Z",
+      "at": "2026-12-01T06:10:51.068Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/exams",
@@ -1855,22 +1855,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 630,
-          "startedAt": "2026-12-01T00:06:16.065Z",
-          "endsAt": "2026-12-01T00:16:46.065Z",
+          "startedAt": "2026-12-01T06:10:51.068Z",
+          "endsAt": "2026-12-01T06:21:21.068Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
           "receivedAt": null,
-          "serverNow": "2026-12-01T00:06:16.065Z",
+          "serverNow": "2026-12-01T06:10:51.068Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8013-000000000005",
-              "publicId": "Q3",
+              "id": "00000000-0000-4000-8013-000000000003",
+              "publicId": "Q1",
               "position": 1,
               "type": "single",
-              "topic": "week 1 topic 3",
+              "topic": "week 1 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 3.",
+              "stem": "An invented client presents with a finding about week 1 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1901,9 +1901,46 @@
               "weekLabel": "Week 1"
             },
             {
+              "id": "00000000-0000-4000-8013-000000000009",
+              "publicId": "Q2",
+              "position": 2,
+              "type": "single",
+              "topic": "week 3 topic 2",
+              "cj": "Analyze cues",
+              "stem": "An invented client presents with a finding about week 3 topic 2.",
+              "ask": "Which action should the nurse take first?",
+              "rationale": "The first action addresses the invented finding.",
+              "takeaway": "Match the action to the finding.",
+              "body": {
+                "options": [
+                  {
+                    "t": "The action that addresses the finding",
+                    "ok": true,
+                    "why": "It addresses the finding."
+                  },
+                  {
+                    "t": "An action for a different finding",
+                    "why": "It does not change this finding."
+                  },
+                  {
+                    "t": "Waiting to reassess later",
+                    "why": "It delays care."
+                  },
+                  {
+                    "t": "Documenting only",
+                    "why": "It does not treat the client."
+                  }
+                ]
+              },
+              "table": null,
+              "images": [],
+              "terms": [],
+              "weekLabel": "Week 3"
+            },
+            {
               "id": "00000000-0000-4000-8013-000000000008",
               "publicId": "Q1",
-              "position": 2,
+              "position": 3,
               "type": "single",
               "topic": "week 3 topic 1",
               "cj": "Analyze cues",
@@ -1936,43 +1973,6 @@
               "images": [],
               "terms": [],
               "weekLabel": "Week 3"
-            },
-            {
-              "id": "00000000-0000-4000-8013-000000000006",
-              "publicId": "Q1",
-              "position": 3,
-              "type": "single",
-              "topic": "week 2 topic 1",
-              "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 1.",
-              "ask": "Which action should the nurse take first?",
-              "rationale": "The first action addresses the invented finding.",
-              "takeaway": "Match the action to the finding.",
-              "body": {
-                "options": [
-                  {
-                    "t": "The action that addresses the finding",
-                    "ok": true,
-                    "why": "It addresses the finding."
-                  },
-                  {
-                    "t": "An action for a different finding",
-                    "why": "It does not change this finding."
-                  },
-                  {
-                    "t": "Waiting to reassess later",
-                    "why": "It delays care."
-                  },
-                  {
-                    "t": "Documenting only",
-                    "why": "It does not treat the client."
-                  }
-                ]
-              },
-              "table": null,
-              "images": [],
-              "terms": [],
-              "weekLabel": "Week 2"
             },
             {
               "id": "00000000-0000-4000-8013-000000000007",
@@ -2049,13 +2049,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000003",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8013-000000000005",
+              "publicId": "Q3",
               "position": 6,
               "type": "single",
-              "topic": "week 1 topic 1",
+              "topic": "week 1 topic 3",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 1.",
+              "stem": "An invented client presents with a finding about week 1 topic 3.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2086,13 +2086,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000009",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8013-000000000006",
+              "publicId": "Q1",
               "position": 7,
               "type": "single",
-              "topic": "week 3 topic 2",
+              "topic": "week 2 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 3 topic 2.",
+              "stem": "An invented client presents with a finding about week 2 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2120,7 +2120,7 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 3"
+              "weekLabel": "Week 2"
             }
           ],
           "answeredQuestionIds": [],
@@ -2131,7 +2131,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:16.072Z",
+      "at": "2026-12-01T06:10:51.074Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000002/finish",
@@ -2162,22 +2162,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 630,
-          "startedAt": "2026-12-01T00:06:16.065Z",
-          "endsAt": "2026-12-01T00:16:46.065Z",
+          "startedAt": "2026-12-01T06:10:51.068Z",
+          "endsAt": "2026-12-01T06:21:21.068Z",
           "status": "ended",
-          "finishedAt": "2026-12-01T00:06:16.072Z",
+          "finishedAt": "2026-12-01T06:10:51.074Z",
           "endReason": "finished",
           "receivedAt": null,
-          "serverNow": "2026-12-01T00:06:16.072Z",
+          "serverNow": "2026-12-01T06:10:51.074Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8013-000000000005",
-              "publicId": "Q3",
+              "id": "00000000-0000-4000-8013-000000000003",
+              "publicId": "Q1",
               "position": 1,
               "type": "single",
-              "topic": "week 1 topic 3",
+              "topic": "week 1 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 3.",
+              "stem": "An invented client presents with a finding about week 1 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2208,9 +2208,46 @@
               "weekLabel": "Week 1"
             },
             {
+              "id": "00000000-0000-4000-8013-000000000009",
+              "publicId": "Q2",
+              "position": 2,
+              "type": "single",
+              "topic": "week 3 topic 2",
+              "cj": "Analyze cues",
+              "stem": "An invented client presents with a finding about week 3 topic 2.",
+              "ask": "Which action should the nurse take first?",
+              "rationale": "The first action addresses the invented finding.",
+              "takeaway": "Match the action to the finding.",
+              "body": {
+                "options": [
+                  {
+                    "t": "The action that addresses the finding",
+                    "ok": true,
+                    "why": "It addresses the finding."
+                  },
+                  {
+                    "t": "An action for a different finding",
+                    "why": "It does not change this finding."
+                  },
+                  {
+                    "t": "Waiting to reassess later",
+                    "why": "It delays care."
+                  },
+                  {
+                    "t": "Documenting only",
+                    "why": "It does not treat the client."
+                  }
+                ]
+              },
+              "table": null,
+              "images": [],
+              "terms": [],
+              "weekLabel": "Week 3"
+            },
+            {
               "id": "00000000-0000-4000-8013-000000000008",
               "publicId": "Q1",
-              "position": 2,
+              "position": 3,
               "type": "single",
               "topic": "week 3 topic 1",
               "cj": "Analyze cues",
@@ -2243,43 +2280,6 @@
               "images": [],
               "terms": [],
               "weekLabel": "Week 3"
-            },
-            {
-              "id": "00000000-0000-4000-8013-000000000006",
-              "publicId": "Q1",
-              "position": 3,
-              "type": "single",
-              "topic": "week 2 topic 1",
-              "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 2 topic 1.",
-              "ask": "Which action should the nurse take first?",
-              "rationale": "The first action addresses the invented finding.",
-              "takeaway": "Match the action to the finding.",
-              "body": {
-                "options": [
-                  {
-                    "t": "The action that addresses the finding",
-                    "ok": true,
-                    "why": "It addresses the finding."
-                  },
-                  {
-                    "t": "An action for a different finding",
-                    "why": "It does not change this finding."
-                  },
-                  {
-                    "t": "Waiting to reassess later",
-                    "why": "It delays care."
-                  },
-                  {
-                    "t": "Documenting only",
-                    "why": "It does not treat the client."
-                  }
-                ]
-              },
-              "table": null,
-              "images": [],
-              "terms": [],
-              "weekLabel": "Week 2"
             },
             {
               "id": "00000000-0000-4000-8013-000000000007",
@@ -2356,13 +2356,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000003",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8013-000000000005",
+              "publicId": "Q3",
               "position": 6,
               "type": "single",
-              "topic": "week 1 topic 1",
+              "topic": "week 1 topic 3",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 1 topic 1.",
+              "stem": "An invented client presents with a finding about week 1 topic 3.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2393,13 +2393,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8013-000000000009",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8013-000000000006",
+              "publicId": "Q1",
               "position": 7,
               "type": "single",
-              "topic": "week 3 topic 2",
+              "topic": "week 2 topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about week 3 topic 2.",
+              "stem": "An invented client presents with a finding about week 2 topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2427,7 +2427,7 @@
               "table": null,
               "images": [],
               "terms": [],
-              "weekLabel": "Week 3"
+              "weekLabel": "Week 2"
             }
           ],
           "answeredQuestionIds": [],
@@ -2490,7 +2490,17 @@
             ],
             "items": [
               {
-                "questionId": "00000000-0000-4000-8013-000000000005",
+                "questionId": "00000000-0000-4000-8013-000000000003",
+                "status": "unanswered",
+                "label": "Not answered",
+                "points": 0,
+                "maxPoints": 1,
+                "guessed": false,
+                "response": null,
+                "shuffle": null
+              },
+              {
+                "questionId": "00000000-0000-4000-8013-000000000009",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -2501,16 +2511,6 @@
               },
               {
                 "questionId": "00000000-0000-4000-8013-000000000008",
-                "status": "unanswered",
-                "label": "Not answered",
-                "points": 0,
-                "maxPoints": 1,
-                "guessed": false,
-                "response": null,
-                "shuffle": null
-              },
-              {
-                "questionId": "00000000-0000-4000-8013-000000000006",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -2540,7 +2540,7 @@
                 "shuffle": null
               },
               {
-                "questionId": "00000000-0000-4000-8013-000000000003",
+                "questionId": "00000000-0000-4000-8013-000000000005",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -2550,7 +2550,7 @@
                 "shuffle": null
               },
               {
-                "questionId": "00000000-0000-4000-8013-000000000009",
+                "questionId": "00000000-0000-4000-8013-000000000006",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -2567,7 +2567,7 @@
     {
       "step": "request",
       "name": "exam-setup-course-exams",
-      "at": "2026-12-01T00:06:16.077Z",
+      "at": "2026-12-01T06:10:51.080Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101/exams",
@@ -2660,10 +2660,10 @@
               "practiceWeeks": null,
               "questionCount": 7,
               "timeLimitSeconds": 630,
-              "startedAt": "2026-12-01T00:06:16.065Z",
-              "endsAt": "2026-12-01T00:16:46.065Z",
+              "startedAt": "2026-12-01T06:10:51.068Z",
+              "endsAt": "2026-12-01T06:21:21.068Z",
               "status": "ended",
-              "finishedAt": "2026-12-01T00:06:16.072Z",
+              "finishedAt": "2026-12-01T06:10:51.074Z",
               "endReason": "finished",
               "answeredCount": 0,
               "fullyRight": 0,
@@ -2688,10 +2688,10 @@
               "practiceWeeks": null,
               "questionCount": 5,
               "timeLimitSeconds": 450,
-              "startedAt": "2026-12-01T00:06:16.051Z",
-              "endsAt": "2026-12-01T00:13:46.051Z",
+              "startedAt": "2026-12-01T06:10:51.055Z",
+              "endsAt": "2026-12-01T06:18:21.055Z",
               "status": "ended",
-              "finishedAt": "2026-12-01T00:06:16.058Z",
+              "finishedAt": "2026-12-01T06:10:51.062Z",
               "endReason": "finished",
               "answeredCount": 0,
               "fullyRight": 0,

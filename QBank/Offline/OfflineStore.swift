@@ -110,7 +110,7 @@ final class OfflineStore {
         let queue: AttemptQueue
         if let opened = try? AttemptQueue(store: storage.pending, sender: client, now: now) {
             queue = opened
-            waiting = (try? storage.pending.load()) ?? []
+            waiting = (try? storage.pending.load())?.compactMap(\.answer) ?? []
             problem = nil
             keepsAnswers = true
         } else if storage.setAsideUnreadableAnswers(), let fresh = try? AttemptQueue(store: storage.pending, sender: client, now: now) {

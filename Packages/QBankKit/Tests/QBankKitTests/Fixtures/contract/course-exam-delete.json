@@ -4,7 +4,7 @@
     "method": "DELETE",
     "path": "/api/course-exams/ce000000-0000-4000-8000-000000000902",
     "query": {
-      "confirm": "2002091a61530ab0"
+      "confirm": "82b1317363321d40"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null

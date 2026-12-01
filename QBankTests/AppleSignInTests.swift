@@ -371,7 +371,7 @@ struct AppleSignInTests {
         let session = try QBankJSON.decoder.decode(StoredSession.self, from: Data(older.utf8))
         let storage = PhoneStorage.memory()
         let submission = AttemptSubmission(clientAttemptID: "attempt-1", questionID: "q1", response: .single(choice: 0))
-        try storage.open("a1").pending.save([PendingAttempt(submission: submission, courseID: "c1", queuedAt: Date())])
+        try storage.open("a1").pending.save([.answer(PendingAttempt(submission: submission, courseID: "c1", queuedAt: Date()))])
         let server = StubServer(["GET /api/session": .ok(Bodies.session())])
         let client = QBankClient(
             configuration: APIConfiguration(baseURL: URL(string: "https://stub.invalid")!), transport: server, sessionStore: InMemorySessionStore(session))

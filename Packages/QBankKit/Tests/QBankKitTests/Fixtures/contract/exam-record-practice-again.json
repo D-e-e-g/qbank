@@ -1,0 +1,260 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "PUT",
+    "path": "/api/exams/e1000000-0000-4000-8000-000000000241",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000241",
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000241"
+      ],
+      "weeks": [
+        "Week 1"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "questionIds": [
+        "00000000-0000-4000-8024-000000000002",
+        "00000000-0000-4000-8024-000000000001",
+        "00000000-0000-4000-8024-000000000003"
+      ],
+      "startedAt": "2026-12-01T06:00:59.471Z",
+      "finishedAt": "2026-12-01T06:02:59.471Z",
+      "endReason": "finished",
+      "answers": [
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000001",
+          "questionId": "00000000-0000-4000-8024-000000000002",
+          "response": {
+            "type": "single",
+            "choice": 0
+          },
+          "guessed": false,
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              2,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000002",
+          "questionId": "00000000-0000-4000-8024-000000000001",
+          "response": {
+            "type": "single",
+            "choice": 1
+          },
+          "guessed": true
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "id": "e1000000-0000-4000-8000-000000000241",
+      "courseId": "c0000000-0000-4000-8000-000000000241",
+      "courseCode": "NURS 101",
+      "courseTitle": "Invented Nursing Basics",
+      "weeks": [
+        "Week 1"
+      ],
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000241"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "timeLimitSeconds": 270,
+      "startedAt": "2026-12-01T06:00:59.471Z",
+      "endsAt": "2026-12-01T06:05:29.471Z",
+      "status": "ended",
+      "finishedAt": "2026-12-01T06:02:59.471Z",
+      "endReason": "finished",
+      "receivedAt": "2026-12-01T06:10:59.471Z",
+      "serverNow": "2026-12-01T06:10:59.479Z",
+      "questions": [
+        {
+          "id": "00000000-0000-4000-8024-000000000002",
+          "publicId": "P2",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8024-000000000001",
+          "publicId": "P1",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8024-000000000003",
+          "publicId": "P3",
+          "position": 3,
+          "type": "single",
+          "topic": "Invented topic 3",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        }
+      ],
+      "answeredQuestionIds": [
+        "00000000-0000-4000-8024-000000000002",
+        "00000000-0000-4000-8024-000000000001"
+      ],
+      "result": {
+        "questionCount": 3,
+        "answered": 2,
+        "unanswered": 1,
+        "fullyRight": 1,
+        "partial": 0,
+        "missed": 1,
+        "guessed": 1,
+        "points": 1,
+        "maxPoints": 3,
+        "minutesUsed": 2,
+        "reviewCount": 1,
+        "examBankWrong": 0,
+        "byFolder": [
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000241",
+            "label": "Week 1",
+            "right": 1,
+            "total": 3
+          }
+        ],
+        "byWeek": [
+          {
+            "label": "Week 1",
+            "right": 1,
+            "total": 3
+          }
+        ],
+        "byStep": [
+          {
+            "label": "Analyze cues",
+            "right": 1,
+            "total": 3
+          }
+        ],
+        "items": [
+          {
+            "questionId": "00000000-0000-4000-8024-000000000002",
+            "status": "correct",
+            "label": "Correct",
+            "points": 1,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": {
+              "type": "single",
+              "choice": 0
+            },
+            "shuffle": {
+              "kind": "options",
+              "order": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "questionId": "00000000-0000-4000-8024-000000000001",
+            "status": "incorrect",
+            "label": "Not correct",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": true,
+            "response": {
+              "type": "single",
+              "choice": 1
+            },
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8024-000000000003",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          }
+        ]
+      },
+      "leftOutAnswers": []
+    }
+  }
+}

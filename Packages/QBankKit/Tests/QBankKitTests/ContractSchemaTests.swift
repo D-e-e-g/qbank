@@ -84,6 +84,8 @@ struct ContractSchemaTests {
             ("exam-pools", CourseExamPools.self),
             ("exam-recorded", Exam.self),
             ("exam-start", Exam.self),
+            ("exam-record-practice", RecordedExam.self),
+            ("exam-record-left-out", RecordedExam.self),
             ("practice-set", PracticeSet.self),
             ("practice-set-exam", PracticeSet.self),
             ("practice-set-sitting", PracticeSet.self),

@@ -589,9 +589,9 @@ private final class LosesFirstReply: HTTPTransport {
 
 /// A pending-answers store whose file can never be read.
 private struct UnreadableStore: PendingAttemptStore {
-    func load() throws(StorageError) -> [PendingAttempt] {
+    func load() throws(StorageError) -> [WaitingItem] {
         throw StorageError(operation: "read unsent answers", reason: "unreadable")
     }
 
-    func save(_ attempts: [PendingAttempt]) throws(StorageError) {}
+    func save(_ items: [WaitingItem]) throws(StorageError) {}
 }

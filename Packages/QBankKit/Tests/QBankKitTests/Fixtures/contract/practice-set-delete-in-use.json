@@ -4,7 +4,7 @@
     "method": "DELETE",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000703",
     "query": {
-      "confirm": "77851143332f48b8"
+      "confirm": "7ac7903301422f7e"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null
