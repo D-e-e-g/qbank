@@ -36,11 +36,7 @@ struct BankCall {
     func newID() -> String { ids() }
 
     /// The items in a new random order, by the server's own shuffle (from the last place to the second, each swapped with one at or before it).
-    func shuffled<Item>(_ items: [Item]) -> [Item] {
-        var list = items
-        for index in stride(from: list.count - 1, to: 0, by: -1) { list.swapAt(index, random(index + 1)) }
-        return list
-    }
+    func shuffled<Item>(_ items: [Item]) -> [Item] { ServerShuffle.shuffled(items, random: random) }
 }
 
 /// One route of the bank: a method and a path pattern whose `:name` parts are parameters.
