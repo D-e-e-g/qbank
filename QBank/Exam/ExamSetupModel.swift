@@ -68,8 +68,8 @@ final class ExamSetupModel {
     private(set) var isNotSaved = false
     /// "Start on this iPhone?" is open, after a start failed because QBank could not be reached.
     var asksToStartOnPhone = false
-    /// The folders she ticked that are not saved on the phone, which the exam there leaves out, by name.
-    private(set) var leftOffPhone: [String] = []
+    /// The folders she ticked that are not saved on the phone, which the exam there leaves out, by id.
+    private(set) var leftOffPhone: Set<String> = []
     /// "Start a new exam?" is open, about `running`'s exam.
     var asksToReplace = false
     /// The ticked folders, by id.
@@ -384,14 +384,33 @@ final class ExamSetupModel {
     private func loadFromPhone(_ reason: PhoneSetup.Reason) async -> Bool {
         reads += 1
         let read = reads
-        guard let offline = app.offline, let saved = await offline.saved(.examSetup(courseID: course.id))?.value,
-            let pools = await offline.saved(.examPools(courseID: course.id))?.value
-        else {
-            guard read == reads else { return false }
+        let copy = await savedCopy(reason)
+        guard read == reads else { return false }
+        guard let copy else {
             onPhone = nil
             isNotSaved = true
             return true
         }
+        setup = copy.setup
+        setupPick = nil
+        requested = nil
+        isNotSaved = false
+        problem = nil
+        onPhone = copy.phone
+        if !hasTicked {
+            hasTicked = true
+            let ids = Set(copy.setup.folders.map(\.id))
+            ticked = Set(route.folderIDs.filter(ids.contains))
+        }
+        return true
+    }
+
+    /// The setup saved on the phone and what the phone draws from, or nil with nothing saved for
+    /// the course's exams. Reading it changes nothing on screen.
+    private func savedCopy(_ reason: PhoneSetup.Reason) async -> (setup: ExamSetup, phone: PhoneSetup)? {
+        guard let offline = app.offline, let saved = await offline.saved(.examSetup(courseID: course.id))?.value,
+            let pools = await offline.saved(.examPools(courseID: course.id))?.value
+        else { return nil }
         var sets: [PracticeSet] = []
         if let detail = await offline.saved(.course(course.id))?.value {
             for folder in detail.folders {
@@ -400,21 +419,10 @@ final class ExamSetupModel {
                 }
             }
         }
-        guard read == reads else { return false }
-        setup = saved
-        setupPick = nil
-        requested = nil
-        isNotSaved = false
-        problem = nil
-        onPhone = PhoneSetup(
+        let phone = PhoneSetup(
             reason: reason, pools: pools, sets: sets, savedAll: PhoneExamDraw.savedFolders(pools, pool: .all, sets: sets),
             savedWrong: PhoneExamDraw.savedFolders(pools, pool: .wrong, sets: sets))
-        if !hasTicked {
-            hasTicked = true
-            let ids = Set(saved.folders.map(\.id))
-            ticked = Set(route.folderIDs.filter(ids.contains))
-        }
-        return true
+        return (saved, phone)
     }
 
     private func read(_ pick: Pick) async {
@@ -509,31 +517,50 @@ final class ExamSetupModel {
         return await start(replacing: exam.id)
     }
 
-    /// After a start failed because QBank could not be reached, the setup works from the copy saved
-    /// on the phone, and "Start on this iPhone?" offers the exam there over the ticked folders that
-    /// are saved, naming those that are not. With none of them saved, it says so instead.
+    /// After a start failed because QBank could not be reached, "Start on this iPhone?" offers the
+    /// exam there over the ticked folders that are saved, naming those that are not. With none of
+    /// them saved, it says so instead. The setup on screen stays the server's until she agrees.
     private func offerOnPhone() async {
-        let wanted = picked.map { (id: $0.id, name: name($0)) }
-        guard await loadFromPhone(needsConnection ? .noConnection : .unreachable) else { return }
-        guard isOnPhone else {
-            problem = "This \(words.container)’s exams are not saved on this \(Device.noun) yet, so no exam can start here."
+        let reason: PhoneSetup.Reason = needsConnection ? .noConnection : .unreachable
+        guard let copy = await savedCopy(reason) else {
+            problem = notSavedOnPhone
             return
         }
-        let kept = Set(picked.map(\.id))
+        let savedIDs = Set(copy.setup.folders.map(\.id))
+        let kept = picked.filter {
+            savedIDs.contains($0.id) && copy.phone.isSaved($0.id, pool: pool) && copy.phone.pool($0.id)?.questions(pool).isEmpty == false
+        }
         guard !kept.isEmpty else {
             problem = "None of the folders you ticked are saved on this \(Device.noun), so this exam cannot start here."
             return
         }
-        leftOffPhone = wanted.filter { !kept.contains($0.id) }.map(\.name)
+        leftOffPhone = Set(picked.map(\.id)).subtracting(kept.map(\.id))
         asksToStartOnPhone = true
     }
 
     /// "Start on this iPhone?"'s message, saying which ticked folders the exam there leaves out.
     var startOnPhoneMessage: String {
         let runs = "It runs here from what is saved, and sends when QBank can be reached."
-        guard !leftOffPhone.isEmpty else { return "Start this exam on this \(Device.noun) instead? \(runs)" }
-        let left = "\(Wording.folders(leftOffPhone)) \(leftOffPhone.count == 1 ? "is" : "are") not saved on this \(Device.noun)"
-        return "\(left), so this exam covers \(Wording.folders(picked.map(name))) only. Start it on this \(Device.noun) instead? \(runs)"
+        let left = picked.filter { leftOffPhone.contains($0.id) }.map(name)
+        guard !left.isEmpty else { return "Start this exam on this \(Device.noun) instead? \(runs)" }
+        let kept = picked.filter { !leftOffPhone.contains($0.id) }.map(name)
+        return "\(Wording.folders(left)) \(left.count == 1 ? "is" : "are") not saved on this \(Device.noun), so this exam covers \(Wording.folders(kept)) only. Start it on this \(Device.noun) instead? \(runs)"
+    }
+
+    /// Once she agreed to "Start on this iPhone?": the setup works from the copy saved on the phone,
+    /// and the exam starts there over the ticked folders that are saved.
+    func startOnPhoneInstead() async -> Exam? {
+        guard isStudent, takesExamsOffline, !isStarting else { return nil }
+        guard await loadFromPhone(needsConnection ? .noConnection : .unreachable) else { return nil }
+        guard isOnPhone else {
+            problem = notSavedOnPhone
+            return nil
+        }
+        return await start()
+    }
+
+    private var notSavedOnPhone: String {
+        "This \(words.container)’s exams are not saved on this \(Device.noun) yet, so no exam can start here."
     }
 
     /// Draws the exam on the phone from the saved copy and starts it there. Returns the new exam to

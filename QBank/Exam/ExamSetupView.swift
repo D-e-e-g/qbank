@@ -110,7 +110,7 @@ struct ExamSetupView: View {
             isDestructive: false,
             identifier: "exam.startOnPhoneSheet"
         ) {
-            open { await model.start() }
+            open { await model.startOnPhoneInstead() }
         }
         .fullScreenCover(item: $running, onDismiss: closed) { route in
             ExamView(app: app, examID: route.id, kind: model.course.kind) { how in

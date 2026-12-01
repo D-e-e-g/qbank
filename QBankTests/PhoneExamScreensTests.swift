@@ -197,27 +197,28 @@ struct ExamSetupOnPhoneTests {
         model.toggle(try folder(model, "Week 1"))
         #expect(await model.start() == nil)
         #expect(model.asksToStartOnPhone && model.problem == nil)
-        #expect(model.onPhone?.reason == .unreachable)
+        #expect(!model.isOnPhone, "still the server's setup until she agrees")
         #expect(
             model.startOnPhoneMessage
                 == "Start this exam on this \(Device.noun) instead? It runs here from what is saved, and sends when QBank can be reached.")
 
-        let started = try #require(await model.start())
+        let started = try #require(await model.startOnPhoneInstead())
+        #expect(model.onPhone?.reason == .unreachable)
         #expect(Set(started.questions.map(\.id)) == ["set1-q0", "set1-q1", "set1-q2"])
         #expect(app.offline?.holds(examID: started.id) == true)
     }
 
-    private func unreachableApp(_ storage: PhoneStorage) -> AppModel {
+    private func unreachableApp(_ storage: PhoneStorage) -> (AppModel, StubServer) {
         let server = StubServer([
             "GET /api/courses/c1/exams": .ok(PhoneExamCourse.setup()),
             "GET /api/courses/c1": .ok(PhoneExamCourse.detail),
             "POST /api/courses/c1/exams": .error(503, "unavailable", "QBank is restarting."),
         ])
-        return ExamModelTests.phoneApp(storage, server: server, online: true)
+        return (ExamModelTests.phoneApp(storage, server: server, online: true), server)
     }
 
     @Test func theOfferOnThePhoneNamesTheTickedFoldersItLeavesOut() async throws {
-        let app = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
+        let (app, _) = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
         let model = model(app)
         await model.load()
         model.toggle(try folder(model, "Week 1"))
@@ -229,18 +230,39 @@ struct ExamSetupOnPhoneTests {
                 == "Week 2 is not saved on this \(Device.noun), so this exam covers Week 1 only. Start it on this \(Device.noun) instead? It runs here from what is saved, and sends when QBank can be reached."
         )
 
-        let started = try #require(await model.start())
+        let started = try #require(await model.startOnPhoneInstead())
         #expect(Set(started.questions.map(\.id)) == ["set1-q0", "set1-q1", "set1-q2"], "Week 1 only, as the offer said")
     }
 
     @Test func withNoneOfTheTickedFoldersSavedNoStartIsOfferedOnThePhone() async throws {
-        let app = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
+        let (app, _) = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
         let model = model(app)
         await model.load()
         model.toggle(try folder(model, "Week 2"))
         #expect(await model.start() == nil)
         #expect(!model.asksToStartOnPhone)
         #expect(model.problem == "None of the folders you ticked are saved on this \(Device.noun), so this exam cannot start here.")
+        #expect(app.offline?.phoneExams.isEmpty == true)
+    }
+
+    @Test func cancellingTheOfferKeepsTheServersSetupWithEveryTick() async throws {
+        let (app, server) = unreachableApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
+        let model = model(app)
+        await model.load()
+        let weekOne = try folder(model, "Week 1")
+        let weekTwo = try folder(model, "Week 2")
+        model.toggle(weekOne)
+        model.toggle(weekTwo)
+        #expect(await model.start() == nil)
+        #expect(model.asksToStartOnPhone)
+
+        model.asksToStartOnPhone = false
+        #expect(!model.isOnPhone && model.onPhone == nil)
+        #expect(model.isTicked(weekOne) && model.isTicked(weekTwo))
+        let starts = { server.requests.filter { $0.httpMethod == "POST" && $0.url?.path() == "/api/courses/c1/exams" }.count }
+        #expect(starts() == 1)
+        #expect(await model.start() == nil)
+        #expect(starts() == 2, "the next Start asks QBank again")
         #expect(app.offline?.phoneExams.isEmpty == true)
     }
 
