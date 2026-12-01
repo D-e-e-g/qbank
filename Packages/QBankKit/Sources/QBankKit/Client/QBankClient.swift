@@ -680,6 +680,12 @@ public struct QBankClient: Sendable {
         return try await send(Request(.get, "/api/courses/\(courseID)/exams", query: query))
     }
 
+    /// Each folder's exam pools by question id, as the server reads them when it starts an exam, so
+    /// the phone can draw one from its saved sets. It changes nothing.
+    public func examPools(courseID: String) async throws(QBankError) -> CourseExamPools {
+        try await send(Request(.get, "/api/courses/\(courseID)/exam-pools"))
+    }
+
     /// Starts an exam over the ticked folders, sized and timed by the server's rules and drawn from
     /// their sets in proportion to each folder's size. With `.wrong`, only the questions she last
     /// answered not fully right; a ticked folder with none is refused with 400 `no_wrong_questions`.

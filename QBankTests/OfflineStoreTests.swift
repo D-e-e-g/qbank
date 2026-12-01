@@ -277,12 +277,13 @@ struct OfflineStoreTests {
 
     @Test func savingCoursesSavesEverySetOnceAndForgetsReplacedOnes() async throws {
         let course = Bodies.courseDetail(sets: [Bodies.set(id: "set1"), Bodies.set(id: "set2")])
-        let server = StubServer([
-            "GET /api/courses/c1": .ok(course),
-            "GET /api/practice-sets/set1": .ok(PracticeModelTests.practiceSet()),
-            "GET /api/practice-sets/set2": .ok(PracticeModelTests.practiceSet()),
-            "GET /api/practice-sets/set3": .ok(PracticeModelTests.practiceSet()),
-        ])
+        let server = StubServer(
+            [
+                "GET /api/courses/c1": .ok(course),
+                "GET /api/practice-sets/set1": .ok(PracticeModelTests.practiceSet()),
+                "GET /api/practice-sets/set2": .ok(PracticeModelTests.practiceSet()),
+                "GET /api/practice-sets/set3": .ok(PracticeModelTests.practiceSet()),
+            ].merging(StudyBodies.examAndReviewReads()) { first, _ in first })
         let semesters = try Bodies.decodeCatalog(
             Bodies.semesters([
                 Bodies.course(id: "c1", code: "NURS 101"),
@@ -294,17 +295,21 @@ struct OfflineStoreTests {
         #expect(store.isSavingCourses)
         await store.finishSavingCourses()
         #expect(!store.isSavingCourses)
-        #expect(server.calls == ["GET /api/courses/c1", "GET /api/practice-sets/set1", "GET /api/practice-sets/set2"], "archived courses are not saved")
+        #expect(
+            server.calls == ["GET /api/courses/c1", "GET /api/practice-sets/set1", "GET /api/practice-sets/set2"] + Self.examAndReviewCalls("c1"),
+            "archived courses are not saved")
         #expect(store.savedRevision == 1)
 
         store.saveCourses(in: semesters)
         await store.finishSavingCourses()
-        #expect(server.calls.count == 3, "it saved them a moment ago")
+        #expect(server.calls.count == 6, "it saved them a moment ago")
 
         server["GET /api/courses/c1"] = .ok(Bodies.courseDetail(sets: [Bodies.set(id: "set2"), Bodies.set(id: "set3")]))
         store.saveCourses(in: semesters, force: true)
         await store.finishSavingCourses()
-        #expect(server.calls.suffix(2) == ["GET /api/courses/c1", "GET /api/practice-sets/set3"], "a saved set is not loaded again")
+        #expect(
+            Array(server.calls.dropFirst(6)) == ["GET /api/courses/c1", "GET /api/practice-sets/set3"] + Self.examAndReviewCalls("c1"),
+            "a saved set is not loaded again")
         #expect(await store.saved(.practiceSet("set1")) == nil, "a set no longer in the course is forgotten")
         #expect(await store.saved(.practiceSet("set3")) != nil)
 
@@ -316,11 +321,12 @@ struct OfflineStoreTests {
     }
 
     @Test func savingStopsWithoutSignalAndKeepsWhatItHas() async throws {
-        let server = StubServer([
-            "GET /api/courses/c1": .ok(Bodies.courseDetail(sets: [Bodies.set(id: "set1"), Bodies.set(id: "set2")])),
-            "GET /api/practice-sets/set1": .ok(PracticeModelTests.practiceSet()),
-            "GET /api/practice-sets/set2": .offline,
-        ])
+        let server = StubServer(
+            [
+                "GET /api/courses/c1": .ok(Bodies.courseDetail(sets: [Bodies.set(id: "set1"), Bodies.set(id: "set2")])),
+                "GET /api/practice-sets/set1": .ok(PracticeModelTests.practiceSet()),
+                "GET /api/practice-sets/set2": .offline,
+            ].merging(StudyBodies.examAndReviewReads()) { first, _ in first })
         let semesters = try Bodies.decodeCatalog(Bodies.semesters())
         let store = Self.store(server, storage: PhoneStorage.memory().open("a1"))
         store.saveCourses(in: semesters)
@@ -334,6 +340,198 @@ struct OfflineStoreTests {
         store.saveCourses(in: semesters)
         await store.finishSavingCourses()
         #expect(await store.savedCourses().first?.isComplete == true, "an unfinished save tries again without waiting")
+    }
+
+    // MARK: Exams and Review
+
+    static func examAndReviewCalls(_ course: String) -> [String] {
+        ["exam-pools", "exams", "review"].map { "GET /api/courses/\(course)/\($0)" }
+    }
+
+    /// A server with courses c1 and c2, each a practice set and an exam set in one folder.
+    static func bankedServer() -> StubServer {
+        let examSet = PracticeModelTests.practiceSet(kind: "exam")
+        var routes: [String: StubServer.Reply] = [
+            "GET /api/courses/c1": .ok(StudyBodies.bankedCourse()),
+            "GET /api/courses/c2": .ok(StudyBodies.bankedCourse(id: "c2", examSets: ["bank2"]).replacingOccurrences(of: "set1", with: "set2")),
+            "GET /api/practice-sets/set1": .ok(PracticeModelTests.practiceSet()),
+            "GET /api/practice-sets/set2": .ok(PracticeModelTests.practiceSet(courseID: "c2")),
+            "GET /api/practice-sets/bank1": .ok(examSet),
+            "GET /api/practice-sets/bank2": .ok(PracticeModelTests.practiceSet(courseID: "c2", kind: "exam")),
+        ]
+        for course in ["c1", "c2"] {
+            routes.merge(StudyBodies.examAndReviewReads(course)) { first, _ in first }
+        }
+        return StubServer(routes)
+    }
+
+    static func bothCourses() throws -> Catalog {
+        try Bodies.decodeCatalog(Bodies.semesters([Bodies.course(id: "c1", code: "NURS 101"), Bodies.course(id: "c2", code: "NURS 102")]))
+    }
+
+    static func save(_ catalog: Catalog, in store: OfflineStore) async {
+        store.saveCourses(in: catalog, force: true)
+        await store.finishSavingCourses()
+    }
+
+    static func savedNames(_ cache: any ContentCache) async throws -> Set<String> {
+        Set(try await cache.entries().map(\.name))
+    }
+
+    /// Everything a save keeps of course c1 or c2.
+    static func names(course: Int) -> Set<String> {
+        [
+            "course-c\(course)", "practice-set-set\(course)", "practice-set-bank\(course)",
+            "exam-pools-c\(course)", "exam-setup-c\(course)", "review-c\(course)",
+        ]
+    }
+
+    @Test func savingCoursesAlsoSavesWhatExamsAndReviewNeed() async throws {
+        let server = Self.bankedServer()
+        let storage = PhoneStorage.memory().open("a1")
+        let store = Self.store(server, storage: storage)
+        await Self.save(try Bodies.decodeCatalog(Bodies.semesters()), in: store)
+
+        #expect(server.calls == ["GET /api/courses/c1", "GET /api/practice-sets/set1", "GET /api/practice-sets/bank1"] + Self.examAndReviewCalls("c1"))
+        #expect(server.requests.allSatisfy { $0.url?.query() == nil }, "the setup with no folder ticked, and the whole Review list")
+        #expect(try await Self.savedNames(storage.cache) == Self.names(course: 1))
+        #expect(await store.saved(.practiceSet("bank1"))?.value.kind == .exam)
+        #expect(await store.saved(.examPools(courseID: "c1"))?.value.courseID == "c1")
+        #expect(await store.saved(.examSetup(courseID: "c1"))?.value.rules == ExamRules(maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90))
+        #expect(await store.saved(.review(courseID: "c1"))?.value.counts.all == 2)
+        let course = try #require(await store.savedCourses().first)
+        #expect(course.savedQuestionCount == 2, "Saved for offline counts the practice questions")
+        #expect(course.isComplete)
+    }
+
+    @Test func aSavedExamSetIsNotLoadedAgainButItsPoolsSetupAndReviewAre() async throws {
+        let server = Self.bankedServer()
+        let store = Self.store(server, storage: PhoneStorage.memory().open("a1"))
+        let catalog = try Bodies.decodeCatalog(Bodies.semesters())
+        await Self.save(catalog, in: store)
+
+        server["GET /api/courses/c1/review"] = .ok(StudyBodies.review(counts: (0, 0, 0, 0), questions: []))
+        await Self.save(catalog, in: store)
+
+        #expect(Array(server.calls.dropFirst(6)) == ["GET /api/courses/c1"] + Self.examAndReviewCalls("c1"))
+        #expect(await store.saved(.review(courseID: "c1"))?.value.questions.isEmpty == true, "the list as it is now")
+    }
+
+    @Test func aSetMovedToAnotherFolderIsLoadedAgain() async throws {
+        let server = Self.bankedServer()
+        let filed = { (body: String, folder: String) in
+            StubServer.Reply.ok(body.replacingOccurrences(of: #""kind""#, with: #""folderId":"\#(folder)","kind""#))
+        }
+        server["GET /api/practice-sets/set1"] = filed(PracticeModelTests.practiceSet(), "f1")
+        server["GET /api/practice-sets/bank1"] = filed(PracticeModelTests.practiceSet(kind: "exam"), "f1")
+        let store = Self.store(server, storage: PhoneStorage.memory().open("a1"))
+        let catalog = try Bodies.decodeCatalog(Bodies.semesters())
+        await Self.save(catalog, in: store)
+        await Self.save(catalog, in: store)
+        #expect(server.calls.count { $0.hasPrefix("GET /api/practice-sets/") } == 2, "each where it was saved")
+
+        server["GET /api/courses/c1"] = .ok(StudyBodies.bankedCourse(folder: "f2"))
+        server["GET /api/practice-sets/set1"] = filed(PracticeModelTests.practiceSet(), "f2")
+        server["GET /api/practice-sets/bank1"] = filed(PracticeModelTests.practiceSet(kind: "exam"), "f2")
+        await Self.save(catalog, in: store)
+
+        #expect(await store.saved(.practiceSet("set1"))?.value.folderID == "f2")
+        #expect(await store.saved(.practiceSet("bank1"))?.value.folderID == "f2")
+    }
+
+    @Test func savingForgetsExamSetsAndCoursesNoLongerListed() async throws {
+        let server = Self.bankedServer()
+        let storage = PhoneStorage.memory().open("a1")
+        let store = Self.store(server, storage: storage)
+        await Self.save(try Self.bothCourses(), in: store)
+        #expect(try await Self.savedNames(storage.cache) == Self.names(course: 1).union(Self.names(course: 2)))
+
+        // Course 2 leaves Home, and course 1's exam bank is deleted.
+        server["GET /api/courses/c1"] = .ok(StudyBodies.bankedCourse(examSets: []))
+        await Self.save(try Bodies.decodeCatalog(Bodies.semesters()), in: store)
+
+        #expect(try await Self.savedNames(storage.cache) == Self.names(course: 1).subtracting(["practice-set-bank1"]))
+    }
+
+    @Test func whileAnAnswerWaitsNothingSavedIsForgotten() async throws {
+        let server = Self.bankedServer()
+        server["POST /api/attempts"] = .offline
+        let storage = PhoneStorage.memory().open("a1")
+        let store = Self.store(server, storage: storage)
+        await Self.save(try Self.bothCourses(), in: store)
+        let everything = try await Self.savedNames(storage.cache)
+        _ = try await store.submit(Self.answer("a1"), courseID: "c1")
+
+        server["GET /api/courses/c1"] = .ok(StudyBodies.bankedCourse(examSets: []))
+        await Self.save(try Bodies.decodeCatalog(Bodies.semesters()), in: store)
+
+        #expect(store.waiting.map(\.id) == ["a1"])
+        #expect(try await Self.savedNames(storage.cache) == everything)
+    }
+
+    @Test(arguments: ["GET /api/practice-sets/bank1", "GET /api/courses/c1/exam-pools", "GET /api/courses/c1/exams", "GET /api/courses/c1/review"])
+    func aRefusedReadLeavesTheRestSavedAndForgetsNothing(route: String) async throws {
+        let server = Self.bankedServer()
+        server[route] = .error(404, "request_refused", "That is not in the app.")
+        let storage = PhoneStorage.memory().open("a1")
+        try await storage.cache.store([Term](), for: CacheKey("review-gone"), savedAt: Date())
+        let store = Self.store(server, storage: storage)
+        let catalog = try Self.bothCourses()
+        store.saveCourses(in: catalog)
+        await store.finishSavingCourses()
+
+        let names = try await Self.savedNames(storage.cache)
+        #expect(names.isSuperset(of: Self.names(course: 2)), "it goes on to the next course")
+        #expect(names.count == 12, "all but the one refused, and the old entry stays")
+
+        server[route] = Self.bankedServer()[route]
+        store.saveCourses(in: catalog)
+        await store.finishSavingCourses()
+        #expect(
+            try await Self.savedNames(storage.cache) == Self.names(course: 1).union(Self.names(course: 2)),
+            "an unfinished save tries again without waiting")
+    }
+
+    @Test(arguments: ["GET /api/practice-sets/bank1", "GET /api/courses/c1/exam-pools", "GET /api/courses/c1/exams", "GET /api/courses/c1/review"])
+    func savingStopsAtAnExamOrReviewReadWithoutSignal(route: String) async throws {
+        let server = Self.bankedServer()
+        server[route] = .offline
+        let storage = PhoneStorage.memory().open("a1")
+        let store = Self.store(server, storage: storage)
+        await Self.save(try Self.bothCourses(), in: store)
+
+        #expect(server.calls.last == route)
+        #expect(try await Self.savedNames(storage.cache).isDisjoint(with: Self.names(course: 2)))
+        #expect(await store.saved(.practiceSet("set1")) != nil)
+    }
+
+    /// What an exam drawn on the phone needs: every question of every pool is in a saved set.
+    @Test func everyQuestionInASavedPoolIsInASavedSet() async throws {
+        let server = FakeQBankServer(signedIn: true)
+        let session = FakeQBankServer.storedStudentSession()
+        let storage = PhoneStorage.memory().open("a1")
+        let store = Self.store(server, storage: storage, session: session)
+        let catalog = try await Self.client(server, session: session).catalog()
+        await Self.save(catalog, in: store)
+
+        let courseID = FakeQBankServer.mentalHealthID
+        let course = try #require(await store.saved(.course(courseID))?.value)
+        let pools = try #require(await store.saved(.examPools(courseID: courseID))?.value)
+        let setup = try #require(await store.saved(.examSetup(courseID: courseID))?.value)
+        #expect(await store.saved(.review(courseID: courseID))?.value.questions.isEmpty == false)
+        #expect(pools.folders.map(\.id) == setup.folders.map(\.id))
+        #expect(pools.folders.map(\.questionIDs.count) == setup.folders.map(\.questionCount))
+        #expect(pools.folders.map(\.wrongQuestionIDs.count) == setup.folders.map(\.wrongCount))
+        #expect(pools.folders.contains { $0.source == .exam })
+        var saved: Set<String> = []
+        for folder in course.folders {
+            for id in folder.sets.map(\.id) + folder.examSets.map(\.id) {
+                let set = try #require(await store.saved(.practiceSet(id))?.value, "\(id)")
+                saved.formUnion(set.questions.map(\.id))
+            }
+        }
+        #expect(Set(pools.folders.flatMap(\.questionIDs)).subtracting(saved).isEmpty)
+        #expect(await store.savedCourses().allSatisfy(\.isComplete))
     }
 
     @Test func waitingAnswersAreGroupedByTheirSet() async throws {

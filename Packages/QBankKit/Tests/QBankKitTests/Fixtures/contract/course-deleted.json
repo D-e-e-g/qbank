@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000701/deleted",
@@ -44,8 +44,8 @@
               "questionCount": 3
             }
           ],
-          "deletedAt": "2026-11-29T08:03:27.619Z",
-          "undoUntil": "2026-12-29T08:03:27.619Z",
+          "deletedAt": "2026-12-01T00:06:17.793Z",
+          "undoUntil": "2026-12-31T00:06:17.793Z",
           "undoRefusal": null,
           "deletedByAgent": null
         }
@@ -58,8 +58,8 @@
           "questionCount": 3,
           "folderId": "f0000000-0000-4000-8000-000000000702",
           "folderName": "Week 2",
-          "deletedAt": "2026-11-29T08:03:27.655Z",
-          "undoUntil": "2026-12-29T08:03:27.655Z",
+          "deletedAt": "2026-12-01T00:06:17.821Z",
+          "undoUntil": "2026-12-31T00:06:17.821Z",
           "undoRefusal": null,
           "deletedByAgent": null
         }
@@ -81,18 +81,19 @@
           ],
           "questionCount": 3,
           "timeLimitSeconds": 270,
-          "startedAt": "2026-11-29T08:03:27.486Z",
-          "endsAt": "2026-11-29T08:07:57.486Z",
+          "startedAt": "2026-12-01T00:06:17.705Z",
+          "endsAt": "2026-12-01T00:10:47.705Z",
           "status": "ended",
-          "finishedAt": "2026-11-29T08:03:27.525Z",
+          "finishedAt": "2026-12-01T00:06:17.728Z",
           "endReason": "finished",
           "answeredCount": 2,
           "fullyRight": 2,
           "points": 2,
           "maxPoints": 3,
           "minutesUsed": 1,
-          "deletedAt": "2026-11-29T08:03:27.640Z",
-          "undoUntil": "2026-12-29T08:03:27.640Z"
+          "receivedAt": null,
+          "deletedAt": "2026-12-01T00:06:17.808Z",
+          "undoUntil": "2026-12-31T00:06:17.808Z"
         }
       ]
     }

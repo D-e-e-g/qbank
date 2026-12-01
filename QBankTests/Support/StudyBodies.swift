@@ -15,6 +15,24 @@ enum StudyBodies {
         #"{"id":"\#(id)","name":"\#(name)","examPageId":\#(page.map { "\"\($0)\"" } ?? "null"),"sortOrder":\#(order),"sets":[\#(sets.joined(separator: ","))],"examBankCount":\#(bank)}"#
     }
 
+    /// A course whose one folder, `folder`, lists a practice set `set1` and these sets of its exam bank.
+    static func bankedCourse(id: String = "c1", folder: String = "f1", examSets: [String] = ["bank1"]) -> String {
+        let practice = set("set1", questions: 2)
+        let banks = examSets.map { #"{"id":"\#($0)","title":"Invented \#($0)","questionCount":2}"# }.joined(separator: ",")
+        let listed = #"{"id":"\#(folder)","name":"Week 1","examPageId":null,"sortOrder":1,"sets":[\#(practice)],"examBankCount":\#(examSets.count * 2),"examSets":[\#(banks)]}"#
+        return #"{"id":"\#(id)","code":"NURS 101","title":"Invented Basics","archivedAt":null,"semester":{"id":"s1","number":1,"name":"Semester 1"},"questionCount":2,"examQuestionCount":4,"weekCount":1,"termCount":0,"reviewCount":0,"answeredCount":0,"fullyRightCount":0,"points":0,"maxPoints":0,"weeks":[],"exams":[],"folders":[\#(listed)]}"#
+    }
+
+    /// What a save reads of a course beside its sets: its exam pools, its Exam setup, and its Review list.
+    static func examAndReviewReads(_ course: String = "c1") -> [String: StubServer.Reply] {
+        let ruleField = #""rules":{"maxQuestions":40,"fullTimeSeconds":3600,"secondsPerQuestion":90}"#
+        return [
+            "GET /api/courses/\(course)/exam-pools": .ok(#"{"courseId":"\#(course)","folders":[],\#(ruleField)}"#),
+            "GET /api/courses/\(course)/exams": .ok(setup(folders: []).replacingOccurrences(of: #""courseId":"c1""#, with: #""courseId":"\#(course)""#)),
+            "GET /api/courses/\(course)/review": .ok(review()),
+        ]
+    }
+
     static func set(_ id: String, questions: Int, answered: Int = 0, right: Int = 0) -> String {
         let ids = (0..<questions).map { #""\#(id)-q\#($0)""# }.joined(separator: ",")
         let last = answered == 0 ? "null" : #""2026-10-10T00:00:00.000Z""#

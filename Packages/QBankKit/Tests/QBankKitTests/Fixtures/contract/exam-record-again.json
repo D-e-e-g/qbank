@@ -1,0 +1,369 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "PUT",
+    "path": "/api/exams/c1000000-0000-4000-8000-000000000003",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000801",
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000801",
+        "f0000000-0000-4000-8000-000000000802"
+      ],
+      "weeks": [
+        "Week 1",
+        "Week 2"
+      ],
+      "pool": "all",
+      "practiceWeeks": [
+        "Week 2"
+      ],
+      "questionIds": [
+        "00000000-0000-4000-8023-000000000003",
+        "00000000-0000-4000-8023-000000000005",
+        "00000000-0000-4000-8023-000000000004",
+        "00000000-0000-4000-8023-000000000006"
+      ],
+      "startedAt": "2026-11-30T23:56:24.646Z",
+      "finishedAt": "2026-12-01T00:00:24.646Z",
+      "endReason": "finished",
+      "answers": [
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000004",
+          "questionId": "00000000-0000-4000-8023-000000000003",
+          "response": {
+            "type": "single",
+            "choice": 0
+          },
+          "guessed": false,
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              2,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000005",
+          "questionId": "00000000-0000-4000-8023-000000000005",
+          "response": {
+            "type": "single",
+            "choice": 1
+          },
+          "guessed": false,
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              2,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000006",
+          "questionId": "00000000-0000-4000-8023-000000000004",
+          "response": {
+            "type": "sata",
+            "picks": [
+              0
+            ]
+          },
+          "guessed": false,
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              2,
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "id": "c1000000-0000-4000-8000-000000000003",
+      "courseId": "c0000000-0000-4000-8000-000000000801",
+      "courseCode": "NURS 201",
+      "courseTitle": "Invented Offline Nursing",
+      "weeks": [
+        "Week 1",
+        "Week 2"
+      ],
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000801",
+        "f0000000-0000-4000-8000-000000000802"
+      ],
+      "pool": "all",
+      "practiceWeeks": [
+        "Week 2"
+      ],
+      "timeLimitSeconds": 360,
+      "startedAt": "2026-11-30T23:56:24.646Z",
+      "endsAt": "2026-12-01T00:02:24.646Z",
+      "status": "ended",
+      "finishedAt": "2026-12-01T00:00:24.646Z",
+      "endReason": "finished",
+      "receivedAt": "2026-12-01T00:06:24.646Z",
+      "serverNow": "2026-12-01T00:06:24.657Z",
+      "questions": [
+        {
+          "id": "00000000-0000-4000-8023-000000000003",
+          "publicId": "R1",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented week 2 topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8023-000000000005",
+          "publicId": "E1",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented exam topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented exam stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
+          "body": {
+            "twinOf": "Q1",
+            "options": [
+              {
+                "t": "Right",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong",
+                "why": "No."
+              },
+              {
+                "t": "Also wrong",
+                "why": "No."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8023-000000000004",
+          "publicId": "R2",
+          "position": 3,
+          "type": "single",
+          "topic": "Invented week 2 topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8023-000000000006",
+          "publicId": "E2",
+          "position": 4,
+          "type": "single",
+          "topic": "Invented exam topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented exam stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
+          "body": {
+            "twinOf": "Q2",
+            "options": [
+              {
+                "t": "Right",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong",
+                "why": "No."
+              },
+              {
+                "t": "Also wrong",
+                "why": "No."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        }
+      ],
+      "answeredQuestionIds": [
+        "00000000-0000-4000-8023-000000000003",
+        "00000000-0000-4000-8023-000000000005"
+      ],
+      "result": {
+        "questionCount": 4,
+        "answered": 2,
+        "unanswered": 2,
+        "fullyRight": 1,
+        "partial": 0,
+        "missed": 1,
+        "guessed": 0,
+        "points": 1,
+        "maxPoints": 4,
+        "minutesUsed": 4,
+        "reviewCount": 0,
+        "examBankWrong": 1,
+        "byFolder": [
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000801",
+            "label": "Week 1",
+            "right": 0,
+            "total": 2
+          },
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000802",
+            "label": "Week 2",
+            "right": 1,
+            "total": 2
+          }
+        ],
+        "byWeek": [
+          {
+            "label": "Week 1",
+            "right": 0,
+            "total": 2
+          },
+          {
+            "label": "Week 2",
+            "right": 1,
+            "total": 2
+          }
+        ],
+        "byStep": [
+          {
+            "label": "Analyze cues",
+            "right": 1,
+            "total": 4
+          }
+        ],
+        "items": [
+          {
+            "questionId": "00000000-0000-4000-8023-000000000003",
+            "status": "correct",
+            "label": "Correct",
+            "points": 1,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": {
+              "type": "single",
+              "choice": 0
+            },
+            "shuffle": {
+              "kind": "options",
+              "order": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "questionId": "00000000-0000-4000-8023-000000000005",
+            "status": "incorrect",
+            "label": "Not correct",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": {
+              "type": "single",
+              "choice": 1
+            },
+            "shuffle": {
+              "kind": "options",
+              "order": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "questionId": "00000000-0000-4000-8023-000000000004",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8023-000000000006",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          }
+        ]
+      },
+      "leftOutAnswers": [
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000006",
+          "questionId": "00000000-0000-4000-8023-000000000004",
+          "error": "invalid_response",
+          "message": "Cannot score a single question with a sata answer."
+        }
+      ]
+    }
+  }
+}

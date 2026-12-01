@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "world": "twins",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.317Z",
+      "at": "2026-12-01T00:06:23.460Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:37.317Z"
+          "expiresAt": "2028-01-05T00:06:23.460Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.418Z",
+      "at": "2026-12-01T00:06:23.553Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -76,14 +76,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:37.418Z"
+          "expiresAt": "2028-01-05T00:06:23.553Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.467Z",
+      "at": "2026-12-01T00:06:23.599Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -110,7 +110,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.477Z",
+      "at": "2026-12-01T00:06:23.606Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -146,7 +146,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.483Z",
+      "at": "2026-12-01T00:06:23.610Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -182,7 +182,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.493Z",
+      "at": "2026-12-01T00:06:23.617Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -218,7 +218,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.499Z",
+      "at": "2026-12-01T00:06:23.622Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -254,7 +254,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.506Z",
+      "at": "2026-12-01T00:06:23.628Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000501",
@@ -426,7 +426,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.512Z",
+      "at": "2026-12-01T00:06:23.633Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -453,7 +453,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:37.512Z",
+          "answeredAt": "2026-12-01T00:06:23.633Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -465,7 +465,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.524Z",
+      "at": "2026-12-01T00:06:23.642Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000501",
@@ -632,7 +632,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8021-000000000006",
-            "startedAt": "2026-11-29T08:03:37.512Z",
+            "startedAt": "2026-12-01T00:06:23.633Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8021-000000000002"
             ],
@@ -644,7 +644,7 @@
                 "points": 0,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:37.512Z",
+                "answeredAt": "2026-12-01T00:06:23.633Z",
                 "inReview": true,
                 "label": "Not correct",
                 "pointsText": null,
@@ -663,7 +663,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.531Z",
+      "at": "2026-12-01T00:06:23.648Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -690,7 +690,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:37.531Z",
+          "answeredAt": "2026-12-01T00:06:23.648Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -702,7 +702,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.540Z",
+      "at": "2026-12-01T00:06:23.656Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000502",
@@ -802,7 +802,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.548Z",
+      "at": "2026-12-01T00:06:23.660Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -829,7 +829,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:37.548Z",
+          "answeredAt": "2026-12-01T00:06:23.660Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -841,7 +841,7 @@
     {
       "step": "request",
       "name": "twin-jobs-not-allowed",
-      "at": "2026-11-29T08:03:37.562Z",
+      "at": "2026-12-01T00:06:23.666Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs",
@@ -861,7 +861,7 @@
     {
       "step": "request",
       "name": "twin-job-no-wrong",
-      "at": "2026-11-29T08:03:37.569Z",
+      "at": "2026-12-01T00:06:23.670Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -887,7 +887,7 @@
     {
       "step": "request",
       "name": "twin-job-start",
-      "at": "2026-11-29T08:03:37.577Z",
+      "at": "2026-12-01T00:06:23.677Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -951,8 +951,8 @@
           "note": "QBank writes exam twins of 3 wrong questions in Week 5. Once they are filed, exams over Week 5 ask only its exam twins.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.577-05",
-          "updatedAt": "2026-11-29 03:03:37.577-05",
+          "createdAt": "2026-11-30 19:06:23.677-05",
+          "updatedAt": "2026-11-30 19:06:23.677-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -969,7 +969,7 @@
     {
       "step": "request",
       "name": "twin-job-twins",
-      "at": "2026-11-29T08:03:37.592Z",
+      "at": "2026-12-01T00:06:23.690Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000501",
@@ -1027,8 +1027,8 @@
           "note": "QBank writes exam twins of 3 wrong questions in Week 5. Once they are filed, exams over Week 5 ask only its exam twins.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.577-05",
-          "updatedAt": "2026-11-29 03:03:37.592-05",
+          "createdAt": "2026-11-30 19:06:23.677-05",
+          "updatedAt": "2026-11-30 19:06:23.69-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1045,7 +1045,7 @@
     {
       "step": "request",
       "name": "twin-job-done",
-      "at": "2026-11-29T08:03:37.616Z",
+      "at": "2026-12-01T00:06:23.709Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000501",
@@ -1135,9 +1135,9 @@
             ],
             "pool": "wrong"
           },
-          "createdAt": "2026-11-29 03:03:37.577-05",
-          "updatedAt": "2026-11-29 03:03:37.615-05",
-          "finishedAt": "2026-11-29 03:03:37.615-05",
+          "createdAt": "2026-11-30 19:06:23.677-05",
+          "updatedAt": "2026-11-30 19:06:23.709-05",
+          "finishedAt": "2026-11-30 19:06:23.709-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -1153,7 +1153,7 @@
     {
       "step": "request",
       "name": "twin-exam-start",
-      "at": "2026-11-29T08:03:37.620Z",
+      "at": "2026-12-01T00:06:23.713Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000501/exams",
@@ -1184,26 +1184,27 @@
           "pool": "wrong",
           "practiceWeeks": [],
           "timeLimitSeconds": 270,
-          "startedAt": "2026-11-29T08:03:37.620Z",
-          "endsAt": "2026-11-29T08:08:07.620Z",
+          "startedAt": "2026-12-01T00:06:23.713Z",
+          "endsAt": "2026-12-01T00:10:53.713Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
-          "serverNow": "2026-11-29T08:03:37.620Z",
+          "receivedAt": null,
+          "serverNow": "2026-12-01T00:06:23.713Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8021-000000000009",
-              "publicId": "XA01",
+              "publicId": "XA03",
               "position": 1,
               "type": "sata",
-              "topic": "Harder A 1",
+              "topic": "Harder A 3",
               "cj": "Recognize cues",
-              "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
+              "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
               "ask": "Which findings need a report? Select all that apply.",
-              "rationale": "Invented twin rationale for Harder A 1.",
+              "rationale": "Invented twin rationale for Harder A 3.",
               "takeaway": "Report changes.",
               "body": {
-                "twinOf": "A01",
+                "twinOf": "A03",
                 "options": [
                   {
                     "t": "Heart rate of 124",
@@ -1236,17 +1237,17 @@
             },
             {
               "id": "00000000-0000-4000-8021-000000000010",
-              "publicId": "XA03",
+              "publicId": "XA01",
               "position": 2,
               "type": "sata",
-              "topic": "Harder A 3",
+              "topic": "Harder A 1",
               "cj": "Recognize cues",
-              "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
+              "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
               "ask": "Which findings need a report? Select all that apply.",
-              "rationale": "Invented twin rationale for Harder A 3.",
+              "rationale": "Invented twin rationale for Harder A 1.",
               "takeaway": "Report changes.",
               "body": {
-                "twinOf": "A03",
+                "twinOf": "A01",
                 "options": [
                   {
                     "t": "Heart rate of 124",
@@ -1329,7 +1330,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.632Z",
+      "at": "2026-12-01T00:06:23.720Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000501/finish",
@@ -1356,26 +1357,27 @@
           "pool": "wrong",
           "practiceWeeks": [],
           "timeLimitSeconds": 270,
-          "startedAt": "2026-11-29T08:03:37.620Z",
-          "endsAt": "2026-11-29T08:08:07.620Z",
+          "startedAt": "2026-12-01T00:06:23.713Z",
+          "endsAt": "2026-12-01T00:10:53.713Z",
           "status": "ended",
-          "finishedAt": "2026-11-29T08:03:37.632Z",
+          "finishedAt": "2026-12-01T00:06:23.720Z",
           "endReason": "finished",
-          "serverNow": "2026-11-29T08:03:37.632Z",
+          "receivedAt": null,
+          "serverNow": "2026-12-01T00:06:23.720Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8021-000000000009",
-              "publicId": "XA01",
+              "publicId": "XA03",
               "position": 1,
               "type": "sata",
-              "topic": "Harder A 1",
+              "topic": "Harder A 3",
               "cj": "Recognize cues",
-              "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
+              "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
               "ask": "Which findings need a report? Select all that apply.",
-              "rationale": "Invented twin rationale for Harder A 1.",
+              "rationale": "Invented twin rationale for Harder A 3.",
               "takeaway": "Report changes.",
               "body": {
-                "twinOf": "A01",
+                "twinOf": "A03",
                 "options": [
                   {
                     "t": "Heart rate of 124",
@@ -1408,17 +1410,17 @@
             },
             {
               "id": "00000000-0000-4000-8021-000000000010",
-              "publicId": "XA03",
+              "publicId": "XA01",
               "position": 2,
               "type": "sata",
-              "topic": "Harder A 3",
+              "topic": "Harder A 1",
               "cj": "Recognize cues",
-              "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
+              "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
               "ask": "Which findings need a report? Select all that apply.",
-              "rationale": "Invented twin rationale for Harder A 3.",
+              "rationale": "Invented twin rationale for Harder A 1.",
               "takeaway": "Report changes.",
               "body": {
-                "twinOf": "A03",
+                "twinOf": "A01",
                 "options": [
                   {
                     "t": "Heart rate of 124",
@@ -1568,7 +1570,7 @@
     {
       "step": "request",
       "name": "twin-job-cancel-finished",
-      "at": "2026-11-29T08:03:37.642Z",
+      "at": "2026-12-01T00:06:23.728Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000501/cancel",
@@ -1588,7 +1590,7 @@
     {
       "step": "request",
       "name": "twin-job-already-twinned",
-      "at": "2026-11-29T08:03:37.647Z",
+      "at": "2026-12-01T00:06:23.732Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -1614,7 +1616,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.656Z",
+      "at": "2026-12-01T00:06:23.741Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -1678,8 +1680,8 @@
           "note": "QBank writes exam twins of 3 questions in Week 6.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.656-05",
-          "updatedAt": "2026-11-29 03:03:37.656-05",
+          "createdAt": "2026-11-30 19:06:23.741-05",
+          "updatedAt": "2026-11-30 19:06:23.741-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1696,7 +1698,7 @@
     {
       "step": "request",
       "name": "twin-job-cancel",
-      "at": "2026-11-29T08:03:37.667Z",
+      "at": "2026-12-01T00:06:23.751Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000502/cancel",
@@ -1754,9 +1756,9 @@
           "note": "QBank writes exam twins of 3 questions in Week 6.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.656-05",
-          "updatedAt": "2026-11-29 03:03:37.667-05",
-          "finishedAt": "2026-11-29 03:03:37.667-05",
+          "createdAt": "2026-11-30 19:06:23.741-05",
+          "updatedAt": "2026-11-30 19:06:23.751-05",
+          "finishedAt": "2026-11-30 19:06:23.751-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -1772,7 +1774,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.673Z",
+      "at": "2026-12-01T00:06:23.756Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000501",
@@ -1939,7 +1941,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8021-000000000006",
-            "startedAt": "2026-11-29T08:03:37.512Z",
+            "startedAt": "2026-12-01T00:06:23.633Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8021-000000000002",
               "00000000-0000-4000-8021-000000000004"
@@ -1952,7 +1954,7 @@
                 "points": 0,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:37.512Z",
+                "answeredAt": "2026-12-01T00:06:23.633Z",
                 "inReview": true,
                 "label": "Not correct",
                 "pointsText": null,
@@ -1970,7 +1972,7 @@
                 "points": 0,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:37.531Z",
+                "answeredAt": "2026-12-01T00:06:23.648Z",
                 "inReview": true,
                 "label": "Not correct",
                 "pointsText": null,
@@ -1989,7 +1991,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.679Z",
+      "at": "2026-12-01T00:06:23.761Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -2016,7 +2018,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:37.679Z",
+          "answeredAt": "2026-12-01T00:06:23.761Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -2028,7 +2030,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:37.693Z",
+      "at": "2026-12-01T00:06:23.769Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -2092,8 +2094,8 @@
           "note": "QBank writes exam twins of 1 wrong question in Week 5. 3 questions already have one and stay as they are.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.693-05",
-          "updatedAt": "2026-11-29 03:03:37.693-05",
+          "createdAt": "2026-11-30 19:06:23.769-05",
+          "updatedAt": "2026-11-30 19:06:23.769-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -2110,7 +2112,7 @@
     {
       "step": "request",
       "name": "twin-job-failed",
-      "at": "2026-11-29T08:03:37.721Z",
+      "at": "2026-12-01T00:06:23.781Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000503",
@@ -2168,9 +2170,9 @@
           "note": "QBank writes exam twins of 1 wrong question in Week 5. 3 questions already have one and stay as they are.",
           "sets": [],
           "exam": null,
-          "createdAt": "2026-11-29 03:03:37.693-05",
-          "updatedAt": "2026-11-29 03:03:37.72-05",
-          "finishedAt": "2026-11-29 03:03:37.72-05",
+          "createdAt": "2026-11-30 19:06:23.769-05",
+          "updatedAt": "2026-11-30 19:06:23.781-05",
+          "finishedAt": "2026-11-30 19:06:23.781-05",
           "failure": "The model did not answer.",
           "warnings": [],
           "usage": {
@@ -2186,7 +2188,7 @@
     {
       "step": "request",
       "name": "twin-jobs",
-      "at": "2026-11-29T08:03:37.728Z",
+      "at": "2026-12-01T00:06:23.784Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs",
@@ -2246,9 +2248,9 @@
               "note": "QBank writes exam twins of 1 wrong question in Week 5. 3 questions already have one and stay as they are.",
               "sets": [],
               "exam": null,
-              "createdAt": "2026-11-29 03:03:37.693-05",
-              "updatedAt": "2026-11-29 03:03:37.72-05",
-              "finishedAt": "2026-11-29 03:03:37.72-05",
+              "createdAt": "2026-11-30 19:06:23.769-05",
+              "updatedAt": "2026-11-30 19:06:23.781-05",
+              "finishedAt": "2026-11-30 19:06:23.781-05",
               "failure": "The model did not answer.",
               "warnings": [],
               "usage": {
@@ -2306,9 +2308,9 @@
               "note": "QBank writes exam twins of 3 questions in Week 6.",
               "sets": [],
               "exam": null,
-              "createdAt": "2026-11-29 03:03:37.656-05",
-              "updatedAt": "2026-11-29 03:03:37.667-05",
-              "finishedAt": "2026-11-29 03:03:37.667-05",
+              "createdAt": "2026-11-30 19:06:23.741-05",
+              "updatedAt": "2026-11-30 19:06:23.751-05",
+              "finishedAt": "2026-11-30 19:06:23.751-05",
               "failure": null,
               "warnings": [],
               "usage": {
@@ -2398,9 +2400,9 @@
                 ],
                 "pool": "wrong"
               },
-              "createdAt": "2026-11-29 03:03:37.577-05",
-              "updatedAt": "2026-11-29 03:03:37.615-05",
-              "finishedAt": "2026-11-29 03:03:37.615-05",
+              "createdAt": "2026-11-30 19:06:23.677-05",
+              "updatedAt": "2026-11-30 19:06:23.709-05",
+              "finishedAt": "2026-11-30 19:06:23.709-05",
               "failure": null,
               "warnings": [],
               "usage": {
@@ -2418,7 +2420,7 @@
     {
       "step": "request",
       "name": "twin-job-daily-limit",
-      "at": "2026-11-29T08:03:37.734Z",
+      "at": "2026-12-01T00:06:23.788Z",
       "request": {
         "method": "POST",
         "path": "/api/twin-jobs",
@@ -2438,14 +2440,14 @@
         "body": {
           "error": "daily_limit",
           "message": "You have started 3 sets in the last 24 hours, the most for one day. You can start another in 24 hours.",
-          "availableAt": "2026-11-30T08:03:37.577Z"
+          "availableAt": "2026-12-02T00:06:23.677Z"
         }
       }
     },
     {
       "step": "request",
       "name": "question-maker-twins-daily-limit",
-      "at": "2026-11-29T08:03:37.743Z",
+      "at": "2026-12-01T00:06:23.797Z",
       "request": {
         "method": "GET",
         "path": "/api/question-maker",
@@ -2461,7 +2463,7 @@
           "reason": "You have started 3 sets in the last 24 hours, the most for one day.",
           "dailyLimit": 3,
           "startedToday": 3,
-          "nextAvailableAt": "2026-11-30T08:03:37.577Z",
+          "nextAvailableAt": "2026-12-02T00:06:23.677Z",
           "levels": [
             {
               "level": "exam",
@@ -2507,7 +2509,7 @@
     {
       "step": "request",
       "name": "twin-job-not-found",
-      "at": "2026-11-29T08:03:37.747Z",
+      "at": "2026-12-01T00:06:23.801Z",
       "request": {
         "method": "GET",
         "path": "/api/twin-jobs/0e000000-0000-4000-8000-000000000501",

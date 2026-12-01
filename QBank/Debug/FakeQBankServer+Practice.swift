@@ -7,10 +7,10 @@ import QBankKit
 nonisolated extension FakeQBankServer {
     // MARK: Practice
 
-    /// A set of either course, its questions drawn from `FakePracticeQuestions`.
+    /// A set of either course, practice or exam bank, its questions drawn from `FakePracticeQuestions`.
     func practiceSet(id: String) -> Reply {
         guard let (courseID, folder) = find(set: id), let entry = summary(of: id) else {
-            return failure(404, "request_refused", "That set is not in the app.")
+            return examSet(id: id)
         }
         return (
             200,
@@ -20,6 +20,21 @@ nonisolated extension FakeQBankServer {
                 "questions": (0..<entry.questions).map { FakePracticeQuestions.question(setID: id, index: $0) },
                 "sitting": sittingJSON(id, questionCount: entry.questions),
                 "run": state.withLock { Self.run(setID: id, questionIDs: (0..<entry.questions).map { "\(id)-q\($0)" }, state: $0) },
+            ]
+        )
+    }
+
+    /// An exam bank's set, read as any set is. She never practices it, so it has no sitting.
+    private func examSet(id: String) -> Reply {
+        guard let (folder, questionIDs) = study.folder(holdingExamSet: id) else {
+            return failure(404, "request_refused", "That set is not in the app.")
+        }
+        return (
+            200,
+            [
+                "id": id, "courseId": folder.courseID, "title": examSetTitle(id), "weekLabel": folder.name, "folderId": folder.id, "kind": "exam",
+                "questions": questionIDs.enumerated().map { FakeStudy.questionJSON($1, position: $0 + 1, week: folder.name) },
+                "sitting": NSNull(), "run": "new",
             ]
         )
     }

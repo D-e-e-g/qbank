@@ -168,6 +168,68 @@ struct ExamContractTests {
         #expect(exam.result != nil)
     }
 
+    /// Each folder's pools are the question ids the phone draws from: its exam bank's where it has
+    /// one, and in the wrong pool the exam twin of a practice question she missed.
+    @Test func poolsNameEachFoldersQuestions() async throws {
+        let fixture = try Fixture.load("exam-pools")
+        let transport = try FixtureTransport([fixture])
+        let (client, _) = TestClient.make(transport)
+        let pools = try await client.examPools(courseID: courseID(of: fixture))
+        try expectRequest(transport.requests.first, matches: fixture)
+        #expect(pools.courseID == courseID(of: fixture))
+        #expect(pools.rules == ExamRules(maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90))
+        #expect(pools.folders.map(\.name) == ["Week 1", "Week 2"])
+        #expect(pools.folders.map(\.source) == [.exam, .practice])
+        #expect(pools.folders.map(\.questionIDs.count) == [2, 2])
+        let bank = try Fixture.load("practice-set-exam").decodeBody(PracticeSet.self)
+        let week1 = try #require(pools.folders.first)
+        #expect(Set(week1.questionIDs) == Set(bank.questions.map(\.id)), "a folder with an exam bank draws only it")
+        let twin = try #require(bank.questions.first { $0.publicID == "E1" })
+        #expect(week1.questions(.wrong) == [twin.id])
+        #expect(pools.folders.allSatisfy { Set($0.wrongQuestionIDs).isSubset(of: $0.questionIDs) && $0.wrongQuestionIDs.count == 1 })
+    }
+
+    /// An exam bank's set is read as any set is, so the phone can save its questions.
+    @Test func anExamSetReadsWithItsQuestions() async throws {
+        let fixture = try Fixture.load("practice-set-exam")
+        let transport = try FixtureTransport([fixture])
+        let (client, _) = TestClient.make(transport)
+        let id = String(fixture.request.path.split(separator: "/").last!)
+        let set = try await client.practiceSet(id: id)
+        try expectRequest(transport.requests.first, matches: fixture)
+        #expect(set.kind == .exam)
+        #expect(set.folderID != nil)
+        #expect(set.questions.count == 2)
+    }
+
+    /// An exam taken on the phone and sent afterwards is an ended exam like any other, dated when it
+    /// was taken; the server says when it received it, and Exam setup lists it.
+    @Test func anExamTakenOnThePhoneReadsAsAnEndedExam() async throws {
+        let fixture = try Fixture.load("exam-recorded")
+        let transport = try FixtureTransport([fixture])
+        let (client, _) = TestClient.make(transport)
+        let id = String(fixture.request.path.split(separator: "/").last!)
+        let exam = try await client.exam(id: id)
+        try expectRequest(transport.requests.first, matches: fixture)
+        #expect(exam.status == .ended)
+        #expect(exam.endReason == .finished)
+        let result = try #require(exam.result)
+        #expect(result.questionCount == 4)
+        #expect(result.answered == 2, "the answer the server could not score reads as Not answered")
+        let received = try #require(fixture.response.body["receivedAt"]?.stringValue.flatMap(TranscriptReplay.time))
+        #expect(try #require(exam.finishedAt) < received)
+
+        let sent = try Fixture.load("exam-record")
+        #expect(sent.request.method == "PUT")
+        #expect(sent.response.body["leftOutAnswers"]?.arrayValue?.count == 1)
+        #expect(try sent.decodeBody(Exam.self).result == result)
+        #expect(try Fixture.load("exam-record-again").decodeBody(Exam.self).result == result, "sent again, recorded once")
+
+        let setup = try Fixture.load("exam-setup-recorded").decodeBody(ExamSetup.self)
+        #expect(setup.exams.map(\.id) == [id])
+        #expect(setup.inProgress == nil)
+    }
+
     @Test func endedExamResult() throws {
         let exam = try Fixture.load("exam-ended").decodeBody(Exam.self)
         let result = try #require(exam.result)

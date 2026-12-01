@@ -33,7 +33,10 @@ import Testing
 
     /// Transcripts that hold a request of a later slice: how many steps come before the first such
     /// request, and what it is. Those steps replay now.
-    static let waiting: [String: (step: Int, request: String)] = [:]
+    static let waiting: [String: (step: Int, request: String)] = [
+        // The pools a phone draws its own exam from, and the exam it sends afterwards, are asked of the server.
+        "offline": (13, "GET /api/courses/c0000000-0000-4000-8000-000000000801/exam-pools")
+    ]
 
     /// Transcripts whose exam asks for sets the server's twin job filed, which the phone has no job to write: how many
     /// steps come before it and what it is. Those steps replay now.
