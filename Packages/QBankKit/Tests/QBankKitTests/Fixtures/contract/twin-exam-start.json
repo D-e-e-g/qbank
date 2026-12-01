@@ -30,13 +30,13 @@
       "pool": "wrong",
       "practiceWeeks": [],
       "timeLimitSeconds": 270,
-      "startedAt": "2026-12-01T00:06:23.713Z",
-      "endsAt": "2026-12-01T00:10:53.713Z",
+      "startedAt": "2026-12-01T06:10:57.988Z",
+      "endsAt": "2026-12-01T06:15:27.988Z",
       "status": "running",
       "finishedAt": null,
       "endReason": null,
       "receivedAt": null,
-      "serverNow": "2026-12-01T00:06:23.713Z",
+      "serverNow": "2026-12-01T06:10:57.988Z",
       "questions": [
         {
           "id": "00000000-0000-4000-8021-000000000009",
@@ -83,17 +83,17 @@
         },
         {
           "id": "00000000-0000-4000-8021-000000000010",
-          "publicId": "XA01",
+          "publicId": "XB02",
           "position": 2,
           "type": "sata",
-          "topic": "Harder A 1",
+          "topic": "Harder B 2",
           "cj": "Recognize cues",
-          "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
+          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
           "ask": "Which findings need a report? Select all that apply.",
-          "rationale": "Invented twin rationale for Harder A 1.",
+          "rationale": "Invented twin rationale for Harder B 2.",
           "takeaway": "Report changes.",
           "body": {
-            "twinOf": "A01",
+            "twinOf": "B02",
             "options": [
               {
                 "t": "Heart rate of 124",
@@ -126,17 +126,17 @@
         },
         {
           "id": "00000000-0000-4000-8021-000000000011",
-          "publicId": "XB02",
+          "publicId": "XA01",
           "position": 3,
           "type": "sata",
-          "topic": "Harder B 2",
+          "topic": "Harder A 1",
           "cj": "Recognize cues",
-          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
+          "stem": "On a later shift a different invented person shows signs linked to Harder A 1.",
           "ask": "Which findings need a report? Select all that apply.",
-          "rationale": "Invented twin rationale for Harder B 2.",
+          "rationale": "Invented twin rationale for Harder A 1.",
           "takeaway": "Report changes.",
           "body": {
-            "twinOf": "B02",
+            "twinOf": "A01",
             "options": [
               {
                 "t": "Heart rate of 124",

@@ -13,7 +13,7 @@
     "body": {
       "examId": "e0000000-0000-4000-8000-000000000702",
       "courseId": "c0000000-0000-4000-8000-000000000701",
-      "startedAt": "2026-12-01T00:06:17.857Z",
+      "startedAt": "2026-12-01T06:10:52.774Z",
       "finishedAt": null,
       "questionCount": 3,
       "answeredCount": 0,
@@ -51,7 +51,7 @@
         "body": "You answered none of its questions, so your progress stays as it is. You can undo this for 30 days."
       },
       "refusal": "This exam is still going. Finish or leave it, then delete it.",
-      "confirm": "42d0b545cf9417b2",
+      "confirm": "97938ecfa01e668f",
       "undoDays": 30
     }
   }

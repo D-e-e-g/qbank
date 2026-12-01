@@ -35,7 +35,9 @@ import Testing
     /// request, and what it is. Those steps replay now.
     static let waiting: [String: (step: Int, request: String)] = [
         // The pools a phone draws its own exam from, and the exam it sends afterwards, are asked of the server.
-        "offline": (13, "GET /api/courses/c0000000-0000-4000-8000-000000000801/exam-pools")
+        "offline": (13, "GET /api/courses/c0000000-0000-4000-8000-000000000801/exam-pools"),
+        // An exam taken on the phone and sent once it is over: the bank records one when Cloud hands it back.
+        "exams-sent": (6, "PUT /api/exams/e1000000-0000-4000-8000-000000000241"),
     ]
 
     /// Transcripts whose exam asks for sets the server's twin job filed, which the phone has no job to write: how many

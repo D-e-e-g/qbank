@@ -109,7 +109,7 @@
       "run": "midway",
       "sitting": {
         "id": "00000000-0000-4000-8018-000000000005",
-        "startedAt": "2026-12-01T00:06:14.285Z",
+        "startedAt": "2026-12-01T06:10:49.388Z",
         "answeredQuestionIds": [
           "00000000-0000-4000-8018-000000000002",
           "00000000-0000-4000-8018-000000000003"
@@ -122,7 +122,7 @@
             "points": 1,
             "maxPoints": 1,
             "guessed": false,
-            "answeredAt": "2026-12-01T00:06:14.262Z",
+            "answeredAt": "2026-12-01T06:10:49.367Z",
             "inReview": false,
             "label": "Correct",
             "pointsText": null,
@@ -147,7 +147,7 @@
             "points": 1,
             "maxPoints": 1,
             "guessed": false,
-            "answeredAt": "2026-12-01T00:06:14.285Z",
+            "answeredAt": "2026-12-01T06:10:49.388Z",
             "inReview": false,
             "label": "Correct",
             "pointsText": null,

@@ -5,7 +5,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.030Z",
+      "at": "2026-12-01T06:10:42.640Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T00:06:07.030Z"
+          "expiresAt": "2028-01-05T06:10:42.640Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.078Z",
+      "at": "2026-12-01T06:10:42.685Z",
       "request": {
         "method": "POST",
         "path": "/api/admin/sign-up-emails",
@@ -61,7 +61,7 @@
           "emails": [
             {
               "email": "new.user@example.com",
-              "addedAt": "2026-12-01T00:06:07.078Z",
+              "addedAt": "2026-12-01T06:10:42.685Z",
               "hasAccount": false
             }
           ]
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": "sign-up-short-password",
-      "at": "2026-12-01T00:06:07.081Z",
+      "at": "2026-12-01T06:10:42.688Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -94,7 +94,7 @@
     {
       "step": "request",
       "name": "sign-up-refused",
-      "at": "2026-12-01T00:06:07.081Z",
+      "at": "2026-12-01T06:10:42.688Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -117,7 +117,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.082Z",
+      "at": "2026-12-01T06:10:42.689Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -140,7 +140,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.083Z",
+      "at": "2026-12-01T06:10:42.690Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -163,7 +163,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.084Z",
+      "at": "2026-12-01T06:10:42.691Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -186,7 +186,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.085Z",
+      "at": "2026-12-01T06:10:42.692Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -209,7 +209,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T00:06:07.086Z",
+      "at": "2026-12-01T06:10:42.693Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -235,7 +235,7 @@
     {
       "step": "request",
       "name": "sign-up-locked",
-      "at": "2026-12-01T00:06:07.087Z",
+      "at": "2026-12-01T06:10:42.694Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -261,7 +261,7 @@
     {
       "step": "request",
       "name": "sign-up",
-      "at": "2026-12-01T00:06:07.087Z",
+      "at": "2026-12-01T06:10:42.695Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-up",
@@ -293,7 +293,7 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T00:06:07.087Z"
+          "expiresAt": "2028-01-05T06:10:42.695Z"
         }
       }
     }

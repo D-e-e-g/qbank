@@ -188,6 +188,18 @@ public struct PhoneExam: Codable, Sendable, Equatable, Identifiable {
         return try view.decode(Exam.self)
     }
 
+    /// The exam as `PUT /api/exams/{id}` takes it, once its end is recorded; nil before. One whose
+    /// time ran out while nothing ended it needs `settle(at:)` first, as `PhoneExams` reads it.
+    public var record: ExamRecord? {
+        guard let finishedAt, let endReason else { return nil }
+        return ExamRecord(
+            courseID: courseID, folderIDs: folderIDs, weeks: weeks, pool: pool, practiceWeeks: practiceWeeks, questionIDs: items.map(\.question.id),
+            startedAt: startedAt, finishedAt: finishedAt, endReason: endReason,
+            answers: answers.map {
+                ExamRecord.Answer(clientAttemptID: $0.clientAttemptID, questionID: $0.questionID, response: $0.response, guessed: $0.guessed, shuffle: $0.shuffle)
+            })
+    }
+
     /// Its result once it has ended, or once its time is up at `now`; nil while it is open.
     public func result(at now: Date) throws -> ExamResult? {
         var read = self

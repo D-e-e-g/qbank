@@ -16,13 +16,13 @@
           "id": "synthetic-user-2",
           "email": "student@example.com",
           "name": "Sam Student",
-          "createdAt": "2026-12-01T00:06:03.661Z"
+          "createdAt": "2026-12-01T06:10:39.321Z"
         },
         {
           "id": "synthetic-user-3",
           "email": "second.user@example.com",
           "name": "Second User",
-          "createdAt": "2026-12-01T00:06:03.748Z"
+          "createdAt": "2026-12-01T06:10:39.413Z"
         }
       ],
       "viewingId": "synthetic-user-2"

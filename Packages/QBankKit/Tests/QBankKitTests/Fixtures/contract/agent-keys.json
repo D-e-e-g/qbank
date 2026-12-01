@@ -18,9 +18,9 @@
           "scopes": [
             "import"
           ],
-          "createdAt": "2026-12-01T00:06:11.384Z",
+          "createdAt": "2026-12-01T06:10:46.836Z",
           "lastUsedAt": null,
-          "revokedAt": "2026-12-01T00:06:11.428Z"
+          "revokedAt": "2026-12-01T06:10:46.876Z"
         },
         {
           "id": "00000000-0000-4000-8009-000000000002",
@@ -29,7 +29,7 @@
             "import",
             "manage"
           ],
-          "createdAt": "2026-12-01T00:06:11.379Z",
+          "createdAt": "2026-12-01T06:10:46.832Z",
           "lastUsedAt": null,
           "revokedAt": null
         },
@@ -40,8 +40,8 @@
             "import",
             "read"
           ],
-          "createdAt": "2026-12-01T00:06:11.366Z",
-          "lastUsedAt": "2026-12-01T00:06:11.405Z",
+          "createdAt": "2026-12-01T06:10:46.819Z",
+          "lastUsedAt": "2026-12-01T06:10:46.855Z",
           "revokedAt": null
         }
       ]

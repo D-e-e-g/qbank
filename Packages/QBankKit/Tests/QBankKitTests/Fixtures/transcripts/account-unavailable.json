@@ -5,7 +5,7 @@
     {
       "step": "request",
       "name": "account-delete-unavailable",
-      "at": "2026-12-01T00:06:10.539Z",
+      "at": "2026-12-01T06:10:45.994Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",

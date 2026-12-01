@@ -1,0 +1,36 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "PUT",
+    "path": "/api/exams/e1000000-0000-4000-8000-000000000243",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000241",
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000241"
+      ],
+      "weeks": [
+        "Week 1"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "questionIds": [
+        "00000000-0000-4000-8024-000000000001",
+        "00000000-0000-4000-8024-000000000001"
+      ],
+      "startedAt": "2026-12-01T06:00:59.471Z",
+      "finishedAt": "2026-12-01T06:02:59.471Z",
+      "endReason": "finished",
+      "answers": []
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {},
+    "body": {
+      "error": "repeated_question",
+      "message": "A question is on this exam twice. Nothing was saved."
+    }
+  }
+}

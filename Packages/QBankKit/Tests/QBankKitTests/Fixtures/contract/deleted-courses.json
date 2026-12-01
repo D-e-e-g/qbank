@@ -20,8 +20,8 @@
           "title": "Pharmacology",
           "semester": null,
           "questionCount": 3,
-          "deletedAt": "2026-12-01T00:06:18.677Z",
-          "undoUntil": "2026-12-31T00:06:18.677Z",
+          "deletedAt": "2026-12-01T06:10:53.530Z",
+          "undoUntil": "2026-12-31T06:10:53.530Z",
           "undoRefusal": null,
           "deletedByAgent": null
         },
@@ -36,8 +36,8 @@
             "name": "Semester 2"
           },
           "questionCount": 5,
-          "deletedAt": "2026-12-01T00:06:18.653Z",
-          "undoUntil": "2026-12-31T00:06:18.653Z",
+          "deletedAt": "2026-12-01T06:10:53.507Z",
+          "undoUntil": "2026-12-31T06:10:53.507Z",
           "undoRefusal": "Semester 2 already has a course with the code NURS 220. Rename one of them, then bring this one back.",
           "deletedByAgent": null
         }
