@@ -5,6 +5,11 @@ import QBankKit
 /// One exam, as the web runs it (`apps/web/src/exam/ExamScreen.tsx`): questions in the order
 /// served, no feedback until the end, Skip for now and coming back to skipped ones, a timer
 /// counted from the server's clock, and the result once it ends.
+///
+/// The same runner serves an exam taken on the phone (`isOnPhone`): each answer is scored and
+/// written to the exam's file before it counts, the timer is the phone's clock from the exam's
+/// start, so a relaunch carries on with the time really left, and the end is recorded on the phone
+/// and joins what waits to be sent. Once QBank has it, the result shown is QBank's.
 @Observable
 final class ExamModel {
     /// Her work on one question.
@@ -56,12 +61,16 @@ final class ExamModel {
     private(set) var wrappedTo: Int?
     /// Seconds left, from the server's clock.
     private(set) var secondsLeft: TimeInterval = 0
+    /// The exam is taken on this phone: it is read from and written to its file there.
+    private(set) var isOnPhone = false
 
     private let app: AppModel
     private let clock: () -> ContinuousClock.Instant
     private let sleep: (Duration) async throws -> Void
     private let makeLayout: (QuestionBody) -> Layout
     private let newAttemptID: () -> String
+    /// The wall clock, which times an exam taken on the phone.
+    private let now: () -> Date
     /// When the time runs out, on this phone's steady clock: the server's time left added to the
     /// moment its answer arrived, so a wrong phone clock does not change her time.
     private var deadline: ContinuousClock.Instant?
@@ -76,7 +85,8 @@ final class ExamModel {
         clock: @escaping () -> ContinuousClock.Instant = { .now },
         sleep: @escaping (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         makeLayout: @escaping (QuestionBody) -> Layout = { Layout.make(for: $0) },
-        newAttemptID: @escaping () -> String = { AttemptSubmission.newID() }
+        newAttemptID: @escaping () -> String = { AttemptSubmission.newID() },
+        now: @escaping () -> Date = { .now }
     ) {
         self.app = app
         self.examID = examID
@@ -84,6 +94,23 @@ final class ExamModel {
         self.sleep = sleep
         self.makeLayout = makeLayout
         self.newAttemptID = newAttemptID
+        self.now = now
+    }
+
+    /// The exam is still kept on this phone, so QBank does not have it yet.
+    var isHeldOnPhone: Bool {
+        app.offline?.holds(examID: examID) ?? false
+    }
+
+    /// Its result was scored on the phone and waits to be sent: the result says so.
+    var isWaitingToSend: Bool {
+        isOnPhone && isEnded && app.offline?.isWaitingToSend(examID: examID) == true
+    }
+
+    /// Why QBank refused this exam taken on the phone, once it did.
+    var notSavedReason: String? {
+        guard isOnPhone, let refused = app.offline?.refusal(examID: examID) else { return nil }
+        return Wording.problem(refused.error) ?? "QBank refused it."
     }
 
     var questions: [Question] {
@@ -222,6 +249,11 @@ final class ExamModel {
     // MARK: Loading
 
     func load() async {
+        if let offline = app.offline, let phone = await offline.phoneExam(id: examID) {
+            isOnPhone = true
+            await show(phone)
+            return
+        }
         do {
             show(try await app.client.exam(id: examID))
         } catch {
@@ -240,6 +272,11 @@ final class ExamModel {
         case .answering, .saving, .endPending(_, _, isTrying: false): break
         case .ending, .endPending, nil: return
         }
+        if isOnPhone {
+            guard let phone = await app.offline?.phoneExam(id: examID), isRunning else { return }
+            await show(phone)
+            return
+        }
         guard let fresh = try? await app.client.exam(id: examID) else { return }
         guard isRunning else { return }
         if fresh.isRunning {
@@ -248,6 +285,29 @@ final class ExamModel {
         } else {
             show(fresh)
         }
+    }
+
+    /// The exam on the phone as it stands now. One that has ended joins what waits to be sent, also
+    /// when its time ran out while the app was closed.
+    private func show(_ phone: PhoneExam) async {
+        guard let read = try? phone.exam(at: now()) else {
+            phase = .failed("This exam on this \(Device.noun) cannot be read.")
+            return
+        }
+        if items.isEmpty || isRunning {
+            show(read)
+        }
+        if !read.isRunning {
+            await app.offline?.examsChanged()
+        }
+    }
+
+    /// Once QBank has the exam she took on the phone, the result shown is QBank's. While it cannot
+    /// be read, the phone's stays.
+    func readSent() async {
+        guard isOnPhone, isEnded, !isHeldOnPhone, let sent = try? await app.client.exam(id: examID), !sent.isRunning else { return }
+        isOnPhone = false
+        exam = sent
     }
 
     private func show(_ loaded: Exam) {
@@ -400,6 +460,10 @@ final class ExamModel {
         }
         phase = .running(.saving(retrying: false))
         let at = index
+        if isOnPhone {
+            await answerOnPhone(question.id, response: response, item: item, at: at)
+            return
+        }
         let submission = AttemptSubmission(
             clientAttemptID: item.clientAttemptID,
             questionID: question.id,
@@ -449,6 +513,29 @@ final class ExamModel {
             }
             if Task.isCancelled || !isSaving { return }
             delay = min(delay * 2, Self.longestRetryDelay)
+        }
+    }
+
+    /// Scores her answer on the phone and writes it to the exam's file before it counts. One the
+    /// exam already has counts as given; an exam whose time is over shows its result.
+    private func answerOnPhone(_ questionID: String, response: AnswerResponse, item: Item, at position: Int) async {
+        guard let offline = app.offline else { return }
+        do {
+            try await offline.answerExam(
+                examID: examID, questionID: questionID, response: response, shuffle: item.layout, guessed: item.guessed, clientAttemptID: item.clientAttemptID)
+            markSubmitted(position)
+        } catch {
+            guard isSaving else { return }
+            switch error {
+            case .refused(.alreadyAnswered):
+                markSubmitted(position)
+            case .refused(.examFinished):
+                if let phone = await offline.phoneExam(id: examID) {
+                    await show(phone)
+                }
+            default:
+                phase = .running(.answering(problem: ExamSetupModel.words(error)))
+            }
         }
     }
 
@@ -547,6 +634,18 @@ final class ExamModel {
     }
 
     private func finish(_ reason: ExamEndReason) async {
+        if isOnPhone, let offline = app.offline {
+            do {
+                let ended = try await offline.finishExam(examID: examID, reason: reason)
+                endRetryDelay = Self.firstRetryDelay
+                nextEndTry = nil
+                await show(ended)
+            } catch {
+                guard isRunning else { return }
+                pend(reason, problem: ExamSetupModel.words(error), retry: false)
+            }
+            return
+        }
         do {
             let ended = try await app.client.finishExam(id: examID, reason: reason)
             endRetryDelay = Self.firstRetryDelay

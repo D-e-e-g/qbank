@@ -233,6 +233,56 @@ import Testing
         #expect(try course.start(["Week 1"], sets: [course.sets[0]]).items.count == 3)
     }
 
+    @Test func thePreviewIsThePlanStartDrawsByInTheServersShape() throws {
+        var course = Course()
+        try course.add("Week 1", count: 22)
+        try course.add("Week 2", count: 27, wrong: 3, bank: 0)
+        try course.add("Week 3", count: 37, bank: 4)
+        let preview = PhoneExamDraw.preview(course.pools, folderIDs: [course.folder("Week 3"), course.folder("Week 1")], pool: .all)
+        #expect(preview.folders.map(\.name) == ["Week 1", "Week 3"], "in the course's order")
+        #expect(preview.folders.map(\.drawn) == [22, 4] && preview.questionCount == 26 && preview.timeLimitSeconds == 26 * 90)
+        #expect(preview.folders.map(\.source) == [.practice, .exam])
+        #expect(preview.practiceWeeks == ["Week 1"], "named once the course has an exam bank")
+        let exam = try course.start(["Week 3", "Week 1"])
+        #expect(exam.items.count == preview.questionCount && exam.timeLimitSeconds == preview.timeLimitSeconds)
+
+        let wrong = PhoneExamDraw.preview(course.pools, folderIDs: [course.folder("Week 1"), course.folder("Week 2")], pool: .wrong)
+        #expect(wrong.folders.map(\.name) == ["Week 2"], "a folder with nothing in the pool is left out, as the server's preview does")
+        #expect(wrong.questionCount == 3)
+    }
+
+    @Test func aFolderIsSavedWhenEveryQuestionOfItsPoolIsInASavedSet() throws {
+        var course = Course()
+        try course.add("Week 1", count: 3)
+        try course.add("Week 2", count: 3, wrong: 1)
+        try course.add("Week 3", count: 2, bank: 2)
+        #expect(PhoneExamDraw.savedFolders(course.pools, pool: .all, sets: course.sets) == Set(course.folders.map(\.id)))
+        // Week 3's exam bank is not saved: its practice set alone gives none of its exam questions.
+        let withoutBank = course.sets.filter { $0.kind != .exam }
+        #expect(PhoneExamDraw.savedFolders(course.pools, pool: .all, sets: withoutBank) == [course.folder("Week 1"), course.folder("Week 2")])
+        let withoutWeekTwo = course.sets.filter { $0.folderID != course.folder("Week 2") }
+        #expect(!PhoneExamDraw.savedFolders(course.pools, pool: .all, sets: withoutWeekTwo).contains(course.folder("Week 2")))
+        #expect(PhoneExamDraw.savedFolders(course.pools, pool: .wrong, sets: []).contains(course.folder("Week 1")), "nothing wrong, so nothing to save")
+    }
+
+    @Test func aPhoneExamReadsAsAPastExamRowWithItsScoreOnceItEnds() throws {
+        var exam = try oneFolderExam(3)
+        let running = try exam.summary(at: Self.start.addingTimeInterval(10))
+        #expect(running.status == .running && !running.hasEnded && running.fullyRight == nil && running.questionCount == 3)
+        try exam.answer(exam.items[0].question.id, response: right, shuffle: nil, guessed: false, at: Self.start.addingTimeInterval(20))
+        try exam.answer(exam.items[1].question.id, response: .single(choice: 1), shuffle: nil, guessed: true, at: Self.start.addingTimeInterval(30))
+        exam.finish(.finished, at: Self.start.addingTimeInterval(130))
+        let ended = try exam.summary(at: Self.start.addingTimeInterval(200))
+        #expect(ended.id == exam.id && ended.courseID == exam.courseID && ended.weeks == ["Week 1"] && ended.folderIDs == exam.folderIDs)
+        #expect(ended.hasEnded && ended.endReason == .finished && ended.finishedAt == Self.start.addingTimeInterval(130))
+        #expect(ended.answeredCount == 2 && ended.fullyRight == 1 && ended.points == 1 && ended.maxPoints == 3 && ended.minutesUsed == 2)
+
+        // Time ran out while the app was closed: the row reads as a timeout at its end.
+        let left = try oneFolderExam(3)
+        let timedOut = try left.summary(at: left.endsAt.addingTimeInterval(60))
+        #expect(timedOut.hasEnded && timedOut.endReason == .timeout && timedOut.finishedAt == left.endsAt && timedOut.fullyRight == 0)
+    }
+
     // MARK: The clock
 
     private func oneFolderExam(_ count: Int = 2) throws -> PhoneExam {

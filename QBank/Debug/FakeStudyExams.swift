@@ -264,8 +264,81 @@ nonisolated extension FakeStudy {
                 "questions": exam.questions.enumerated().map { Self.questionJSON($1.id, position: $0 + 1, week: $1.name) },
                 "answeredQuestionIds": exam.questions.map(\.id).filter { exam.answers[$0] != nil },
                 "result": result.map { $0 as Any } ?? NSNull(),
+                "receivedAt": Self.json(exam.receivedAt.map(QBankJSON.formatDate)),
             ]
         )
+    }
+
+    /// `PUT /api/exams/{id}`: records an exam taken on the phone, once it is over, with the real
+    /// route's rules (`exams/record.ts`): the same id again answers with the exam recorded and writes
+    /// nothing, an id another exam has is refused, every question must be one of the course's, the
+    /// time limit is the server's own, and every answer is scored again.
+    func record(_ id: String, body: [String: Any]) -> Reply {
+        settleExpired()
+        if let held = state.withLock({ $0.exams.first { $0.id == id } }) {
+            guard held.receivedAt != nil else { return Self.failure(409, "exam_id_taken", "That exam id belongs to another exam. Nothing was saved.") }
+            return Self.recorded(examView(id))
+        }
+        let courseID = body["courseId"] as? String ?? ""
+        let questionIDs = body["questionIds"] as? [String] ?? []
+        let course = state.withLock { (Self.ordered($0, courseID: courseID), $0.sizes) }
+        let served = questionIDs.compactMap { questionID -> (id: String, folder: String, name: String)? in
+            guard let folder = course.0.first(where: { Self.pool($0, sizes: course.1).contains(questionID) }) else { return nil }
+            return (questionID, folder.id, folder.name)
+        }
+        guard (1...ExamPlan.rules.maxQuestions).contains(questionIDs.count), Set(questionIDs).count == questionIDs.count, served.count == questionIDs.count,
+            let startedAt = (body["startedAt"] as? String).flatMap(QBankJSON.parseDate), let finishedAt = (body["finishedAt"] as? String).flatMap(QBankJSON.parseDate),
+            let endReason = (body["endReason"] as? String).flatMap(ExamEndReason.init(rawValue:))
+        else {
+            return Self.failure(400, "invalid_request", "A question on this exam is not in its course. Nothing was saved.")
+        }
+        let limit = ExamPlan([ExamPlan.Pool(id: "", name: "", questionCount: questionIDs.count)]).timeLimitSeconds
+        // The server's clock settles the times: a finish past the limit is a timeout at its end, and
+        // one in the server's future moves the exam back.
+        var finish = max(startedAt, finishedAt)
+        var reason = endReason
+        if finish > startedAt.addingTimeInterval(TimeInterval(limit)) {
+            finish = startedAt.addingTimeInterval(TimeInterval(limit))
+            reason = .timeout
+        }
+        let ahead = max(0, finish.timeIntervalSinceNow)
+        var exam = Exam(
+            id: id, courseID: courseID, folderIDs: body["folderIds"] as? [String] ?? [], names: body["weeks"] as? [String] ?? [],
+            pool: (body["pool"] as? String).flatMap(ExamPool.init(rawValue:)) ?? .all, practiceWeeks: body["practiceWeeks"] as? [String], questions: served,
+            timeLimitSeconds: limit, startedAt: startedAt.addingTimeInterval(-ahead), finishedAt: finish.addingTimeInterval(-ahead), endReason: reason)
+        exam.receivedAt = .now
+        state.withLock { state in
+            for sent in body["answers"] as? [[String: Any]] ?? [] {
+                guard let questionID = sent["questionId"] as? String, let clientAttemptID = sent["clientAttemptId"] as? String,
+                    let item = served.first(where: { $0.id == questionID }), exam.answers[questionID] == nil, let question = Self.question(questionID),
+                    let response = (try? JSONSerialization.data(withJSONObject: sent["response"] ?? NSNull())).flatMap({ try? QBankJSON.decoder.decode(AnswerResponse.self, from: $0) }),
+                    let score = try? Scoring.score(question.body, response: response)
+                else { continue }
+                let guessed = sent["guessed"] as? Bool ?? false
+                let shuffle = (sent["shuffle"]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? QBankJSON.decoder.decode(Layout.self, from: $0) }
+                exam.answers[questionID] = Answer(
+                    clientAttemptID: clientAttemptID, status: score.status, points: score.points, maxPoints: score.maxPoints, guessed: guessed, response: response,
+                    shuffle: shuffle)
+                state.latest[questionID] = score.status
+                if !Self.isBank(questionID), var entries = state.review[courseID] {
+                    entries.removeAll { $0.questionID == questionID }
+                    if score.staysInReview(guessed: guessed) {
+                        entries.insert(
+                            ReviewEntry(questionID: questionID, weekLabel: item.name, setTitle: "Exam", status: score.status, guessed: guessed, answeredAt: .now), at: 0)
+                    }
+                    state.review[courseID] = entries
+                }
+            }
+            state.exams.append(exam)
+        }
+        return Self.recorded(examView(id))
+    }
+
+    /// The exam as it reads, with no answer left out.
+    private static func recorded(_ view: Reply) -> Reply {
+        var body = view.1
+        if view.0 == 200 { body["leftOutAnswers"] = [] as [Any] }
+        return (view.0, body)
     }
 
     func finish(_ id: String, reason: ExamEndReason) -> Reply {

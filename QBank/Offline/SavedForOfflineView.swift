@@ -6,9 +6,19 @@ import SwiftUI
 /// Saved for offline, opened from Settings, from "3 waiting to send" on Home, or from the runner.
 struct SavedForOfflineRoute: Hashable {}
 
-/// What Saved for offline lists: the waiting answers by set, and the courses saved on the phone.
+/// A finished exam waiting on the phone, as Saved for offline lists it: "1 exam", "NURS 310 ·
+/// finished 8:42 PM".
+nonisolated struct WaitingExamRow: Identifiable, Equatable {
+    let id: String
+    /// Its course's code, or its topic's name.
+    let courseName: String
+    let finishedAt: Date
+}
+
+/// What Saved for offline lists: the waiting exams and answers, and the courses saved on the phone.
 @Observable
 final class SavedForOfflineModel {
+    private(set) var exams: [WaitingExamRow] = []
     private(set) var groups: [WaitingGroup] = []
     private(set) var courses: [SavedCourse]?
 
@@ -22,15 +32,27 @@ final class SavedForOfflineModel {
 
     func load() async {
         guard let offline else {
+            exams = []
             groups = []
             courses = []
             return
         }
+        exams = await rows(offline.waitingExams.map { ($0.id, $0.record.courseID, $0.record.finishedAt) })
         groups = await offline.waitingGroups()
         courses = await offline.savedCourses()
     }
 
-    /// Sends the waiting answers now rather than waiting for the next try.
+    /// An exam's course by its saved copy, or "Exam" when the course is not saved.
+    func rows(_ exams: [(id: String, courseID: String, finishedAt: Date)]) async -> [WaitingExamRow] {
+        var rows: [WaitingExamRow] = []
+        for exam in exams {
+            let course = await offline?.saved(.course(exam.courseID))?.value
+            rows.append(WaitingExamRow(id: exam.id, courseName: course.map(Wording.name) ?? "Exam", finishedAt: exam.finishedAt))
+        }
+        return rows
+    }
+
+    /// Sends the waiting answers and exams now rather than waiting for the next try.
     func sendNow() async {
         await offline?.send()
         await load()
@@ -54,8 +76,8 @@ struct SavedForOfflineView: View {
                         .padding(.horizontal, QBankSpacing.space5)
                 }
                 waiting
-                if let notSaved = model.offline?.notSaved, !notSaved.isEmpty {
-                    refused(notSaved)
+                if let offline = model.offline, !offline.notSaved.isEmpty || !offline.notSavedExams.isEmpty {
+                    refused(offline.notSaved, exams: offline.notSavedExams)
                 }
                 courses
             }
@@ -68,6 +90,7 @@ struct SavedForOfflineView: View {
         .screenColumnTitle()
         .refreshable { await model.load() }
         .task(id: model.offline?.waiting) { await model.load() }
+        .task(id: model.offline?.waitingExams) { await model.load() }
         .onChange(of: model.offline?.savedRevision) {
             Task { await model.load() }
         }
@@ -75,15 +98,19 @@ struct SavedForOfflineView: View {
 
     private var waiting: some View {
         let isSending = model.offline?.isSending ?? false
-        let isEmpty = model.offline?.waiting.isEmpty ?? true
+        let isEmpty = (model.offline?.waiting.isEmpty ?? true) && (model.offline?.waitingExams.isEmpty ?? true)
         return QBankListGroup(
             header: "Waiting to send",
             footer: isEmpty ? nil : "They also send by themselves as soon as the \(Device.noun) is online."
         ) {
             if isEmpty {
-                QBankListRow("Nothing waiting", detail: "Every answer you gave is saved on QBank.")
+                QBankListRow("Nothing waiting", detail: "Every answer and exam you finished is saved on QBank.")
                     .accessibilityIdentifier("savedForOffline.nothingWaiting")
             } else {
+                ForEach(model.exams) { exam in
+                    QBankListRow("1 exam", detail: "\(exam.courseName) · finished \(Wording.time(exam.finishedAt))")
+                        .accessibilityIdentifier("savedForOffline.exam.\(exam.courseName)")
+                }
                 ForEach(model.groups) { group in
                     QBankListRow(
                         Wording.count(group.count, "answer"),
@@ -107,16 +134,22 @@ struct SavedForOfflineView: View {
         }
     }
 
-    private func refused(_ notSaved: [RefusedAttempt]) -> some View {
+    private func refused(_ notSaved: [RefusedAttempt], exams: [RefusedExam]) -> some View {
         QBankListGroup(
             header: "Not saved",
-            footer: "QBank refused these answers, so they were not saved. Answer the questions again to save them."
+            footer: exams.isEmpty
+                ? "QBank refused these answers, so they were not saved. Answer the questions again to save them."
+                : "QBank refused these, so they were not saved. An exam’s result stays on this \(Device.noun) until you dismiss it."
         ) {
+            ForEach(exams, id: \.exam.id) { refused in
+                QBankListRow("1 exam", detail: Wording.problem(refused.error) ?? "QBank refused it.")
+                    .accessibilityIdentifier("savedForOffline.notSavedExam")
+            }
             ForEach(notSaved, id: \.attempt.id) { refused in
                 QBankListRow("1 answer", detail: Wording.problem(refused.error) ?? "QBank refused it.")
             }
             Button {
-                model.offline?.dismissNotSaved()
+                Task { await model.offline?.dismissNotSaved() }
             } label: {
                 QBankListRow("Dismiss")
             }

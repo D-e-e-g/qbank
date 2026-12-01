@@ -24,7 +24,7 @@ QBank on the App Store is a general study tool. The whole question bank is free 
 
 A **store account** is one made by Sign in with Apple. On the server it is a `user` row whose origin is `store`, with an `account` row for Apple; the `account` table already carries a provider and that provider's account id (`apps/api/src/db/schema.ts:43-58`). Every account that exists today becomes `invited` (S-02).
 
-One consequence to say plainly wherever the app or the listing describes Cloud: a paying Cloud user needs a connection for exams and for adding sets, and a free user does not. Exams start, take answers and end on the server (`QBank/Offline/OfflineStore.swift:56-57`).
+One consequence to say plainly wherever the app or the listing describes Cloud: a paying Cloud user needs a connection for exams and for adding sets, and a free user does not. For a Cloud account exams start, take answers and end on the server; only an invited account takes one on the phone without a connection so far (`Packages/QBankKit/Sources/QBankKit/Models/AccountKind.swift:38`).
 
 ## How the app knows which kind
 

@@ -57,6 +57,35 @@ public enum PhoneExamDraw {
     }
 }
 
+extension PhoneExamDraw {
+    /// The folders whose `pool` questions are all among the saved sets, so an exam drawn on the phone
+    /// can tick them (`start` refuses the others as not saved). A folder with no question in the pool
+    /// is complete.
+    public static func savedFolders(_ pools: CourseExamPools, pool: ExamPool, sets: [PracticeSet]) -> Set<String> {
+        var saved: Set<String> = []
+        for set in sets where set.courseID == pools.courseID {
+            for question in set.questions { saved.insert(question.id) }
+        }
+        return Set(pools.folders.filter { $0.questions(pool).allSatisfy(saved.contains) }.map(\.id))
+    }
+
+    /// What starting over these folders would give, as the server's preview plans it: the ticked
+    /// folders in the course's order, one with nothing in the pool left out, and the plan's
+    /// numbers. The same plan `start` draws by, so Exam setup shows what Start gives.
+    public static func preview(_ pools: CourseExamPools, folderIDs: [String], pool: ExamPool) -> ExamPreview {
+        let drawing = pools.folders.filter { folderIDs.contains($0.id) && !$0.questions(pool).isEmpty }
+        let plan = ExamPlanner.plan(drawing.map { ExamPlanner.Pool(label: $0.id, questionCount: $0.questions(pool).count) }, rules: pools.rules)
+        let banked = pools.folders.contains { $0.source == .exam }
+        var practiceWeeks: [String] = []
+        for folder in drawing where folder.source == .practice && !practiceWeeks.contains(folder.name) { practiceWeeks.append(folder.name) }
+        return ExamPreview(
+            folders: zip(drawing, plan.draws).map { folder, draw in
+                ExamPreview.Folder(id: folder.id, name: folder.name, questionCount: draw.questionCount, drawn: draw.drawn, source: folder.source)
+            },
+            questionCount: plan.questionCount, timeLimitSeconds: plan.timeLimitSeconds, practiceWeeks: banked ? practiceWeeks : nil)
+    }
+}
+
 /// The server's shuffle: from the last place to the second, each item swapped with one at or before
 /// it, `random(n)` giving a whole number below `n`. The on-phone bank and the phone's exam draw both use it.
 enum ServerShuffle {

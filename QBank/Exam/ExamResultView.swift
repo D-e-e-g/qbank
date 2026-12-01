@@ -5,17 +5,31 @@ import SwiftUI
 /// An ended exam, as the web shows it (`apps/web/src/exam/ExamResult.tsx`): how many fully right,
 /// points and minutes, partly right / missed / guessed / not answered, Open Review for the
 /// practice questions it sent there, the score by folder and by clinical judgment step, and every
-/// question with her answer and its explanation.
+/// question with her answer and its explanation. A result scored on the phone that QBank does not
+/// have yet says so on top, and leaves out Open Review: Review takes the exam when QBank does.
 struct ExamResultView: View {
     let exam: Exam
     let result: ExamResult
     var kind: CourseKind = .course
+    /// Scored on this phone, waiting to be sent.
+    var isWaitingToSend = false
+    /// Scored on this phone, and QBank refused it, for this reason.
+    var notSavedReason: String?
     let close: (ExamExit) -> Void
     @State private var expanded: Set<String> = []
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: QBankSpacing.space7) {
+                if isWaitingToSend {
+                    OfflineBanner.examWaiting(Wording.words(kind).container)
+                        .padding(.top, QBankSpacing.space3)
+                        .accessibilityIdentifier("examResult.waiting")
+                } else if let notSavedReason {
+                    OfflineBanner.examNotSaved(reason: notSavedReason)
+                        .padding(.top, QBankSpacing.space3)
+                        .accessibilityIdentifier("examResult.notSaved")
+                }
                 head
                 stats
                 review
@@ -136,9 +150,10 @@ struct ExamResultView: View {
     @ViewBuilder
     private var review: some View {
         let bankWrong = result.examBankWrong
-        if result.reviewCount > 0 || bankWrong > 0 {
+        let opensReview = result.reviewCount > 0 && !isWaitingToSend && notSavedReason == nil
+        if opensReview || bankWrong > 0 {
             VStack(alignment: .leading, spacing: QBankSpacing.space3) {
-                if result.reviewCount > 0 {
+                if opensReview {
                     Button {
                         close(.openReview)
                     } label: {

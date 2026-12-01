@@ -2,13 +2,15 @@ import Foundation
 import QBankKit
 import Synchronization
 
-/// Where each account's saved courses and unsent answers live on this phone. Every account has
-/// its own, so answers made by one are never sent as another.
+/// Where each account's saved courses, unsent answers and exams taken on the phone live. Every
+/// account has its own, so answers made by one are never sent as another.
 nonisolated struct PhoneStorage: Sendable {
-    /// One account's saved content and unsent answers.
+    /// One account's saved content, unsent answers, and exams taken on the phone.
     nonisolated struct Account: Sendable {
         let cache: any ContentCache
         let pending: any PendingAttemptStore
+        /// Exams taken on the phone, each kept whole until QBank has it.
+        var exams: any PhoneExamStore = InMemoryPhoneExamStore()
         /// Moves an unsent-answers file this version cannot read out of the way, keeping it, so
         /// new answers can be saved. False when nothing could be moved.
         var setAsideUnreadableAnswers: @Sendable () -> Bool = { false }
@@ -17,8 +19,8 @@ nonisolated struct PhoneStorage: Sendable {
     let open: @Sendable (_ accountID: String) -> Account
     let erase: @Sendable (_ accountID: String) -> Void
 
-    /// `<root>/Accounts/<account id>/`: `pending-attempts.json`, kept in backups, and `Content/`,
-    /// left out of them because the server has it all.
+    /// `<root>/Accounts/<account id>/`: `pending-attempts.json` and `Exams/`, kept in backups, and
+    /// `Content/`, left out of them because the server has it all.
     static func files(root: URL) -> PhoneStorage {
         let folder: @Sendable (String) -> URL = { accountID in
             root.appendingPathComponent("Accounts", isDirectory: true)
@@ -30,6 +32,7 @@ nonisolated struct PhoneStorage: Sendable {
                 return Account(
                     cache: FileContentCache(directory: folder(accountID).appendingPathComponent("Content", isDirectory: true)),
                     pending: FilePendingAttemptStore(fileURL: pending),
+                    exams: FilePhoneExamStore(directory: folder(accountID).appendingPathComponent("Exams", isDirectory: true)),
                     setAsideUnreadableAnswers: {
                         let aside = pending.deletingLastPathComponent()
                             .appendingPathComponent("pending-attempts.unreadable-\(Int(Date().timeIntervalSince1970)).json")
