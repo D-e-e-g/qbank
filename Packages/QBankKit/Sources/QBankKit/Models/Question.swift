@@ -34,7 +34,7 @@ public struct PracticeSet: Codable, Sendable, Equatable, Identifiable {
     public let folderID: String?
     public let kind: Kind
     /// In the order she practices them.
-    public let questions: [Question]
+    public internal(set) var questions: [Question]
     /// How far she has got through the set this time.
     public var sitting: Sitting?
     /// Where she stands in the set. Nil for a Review run or samples, and from a server or a saved
@@ -82,7 +82,7 @@ public struct Question: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     /// The id in the question file, such as `Q3`.
     public let publicID: String
-    public let position: Int
+    public internal(set) var position: Int
     /// The format as the server named it. `type` is nil for a format this version does not know.
     public let typeName: String
     public let topic: String

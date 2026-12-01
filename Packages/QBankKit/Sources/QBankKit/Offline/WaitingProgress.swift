@@ -19,6 +19,8 @@ import Foundation
 /// question now has an answer is Done; and one whose waiting answers begin or extend a sitting is
 /// Midway.
 ///
+/// A course's Review count drops by the questions the waiting answers take off its list.
+///
 /// Points stay as the server reported them.
 public struct WaitingProgress: Sendable, Equatable {
     /// The latest waiting answer to one question.
@@ -38,15 +40,19 @@ public struct WaitingProgress: Sendable, Equatable {
 
     /// The latest waiting answer to each question, by question id.
     public let answers: [String: Answer]
+    /// How many questions the waiting answers take off each course's Review list, by course id.
+    public let reviewLeaving: [String: Int]
 
-    public init(answers: [String: Answer]) {
+    public init(answers: [String: Answer], reviewLeaving: [String: Int] = [:]) {
         self.answers = answers
+        self.reviewLeaving = reviewLeaving
     }
 
     /// - Parameters:
     ///   - pending: The waiting answers, oldest first, as `AttemptQueue.pending` lists them.
+    ///   - reviewLeaving: How many questions they take off each course's Review list.
     ///   - status: Scores one on the phone, or nil when its question is not saved.
-    public init(pending: [PendingAttempt], status: (PendingAttempt) -> ScoreStatus?) {
+    public init(pending: [PendingAttempt], reviewLeaving: [String: Int] = [:], status: (PendingAttempt) -> ScoreStatus?) {
         var answers: [String: Answer] = [:]
         for attempt in pending {
             let earlier = answers[attempt.submission.questionID]
@@ -55,7 +61,7 @@ public struct WaitingProgress: Sendable, Equatable {
                 joinsASitting: attempt.submission.joinsASitting || earlier?.joinsASitting == true
             )
         }
-        self.init(answers: answers)
+        self.init(answers: answers, reviewLeaving: reviewLeaving)
     }
 
     public var isEmpty: Bool { answers.isEmpty }
@@ -110,7 +116,7 @@ public struct WaitingProgress: Sendable, Equatable {
         return CourseDetail(
             id: course.id, kind: course.kind, code: course.code, title: course.title, archivedAt: course.archivedAt,
             semester: course.semester, questionCount: course.questionCount, examQuestionCount: course.examQuestionCount,
-            weekCount: course.weekCount, termCount: course.termCount, reviewCount: course.reviewCount,
+            weekCount: course.weekCount, termCount: course.termCount, reviewCount: reviewCount(course.reviewCount, of: course.id),
             answeredCount: Self.clamp(course.answeredCount + answered, to: course.questionCount),
             fullyRightCount: Self.clamp(course.fullyRightCount + fullyRight, to: course.questionCount),
             points: course.points, maxPoints: course.maxPoints, weeks: weeks, exams: course.exams, folders: folders,
@@ -126,7 +132,7 @@ public struct WaitingProgress: Sendable, Equatable {
         return CourseSummary(
             id: course.id, kind: course.kind, code: course.code, title: course.title, sortOrder: course.sortOrder,
             archivedAt: course.archivedAt, questionCount: course.questionCount, weekCount: course.weekCount,
-            folderCount: course.folderCount, reviewCount: course.reviewCount,
+            folderCount: course.folderCount, reviewCount: reviewCount(course.reviewCount, of: course.id),
             answeredCount: Self.clamp(course.answeredCount + answered, to: course.questionCount),
             fullyRightCount: Self.clamp(course.fullyRightCount + fullyRight, to: course.questionCount),
             points: course.points, maxPoints: course.maxPoints
@@ -147,6 +153,10 @@ public struct WaitingProgress: Sendable, Equatable {
             total.0 += pair.1.answeredCount - pair.0.answeredCount
             total.1 += pair.1.fullyRightCount - pair.0.fullyRightCount
         }
+    }
+
+    private func reviewCount(_ count: Int, of courseID: String) -> Int {
+        max(0, count - (reviewLeaving[courseID] ?? 0))
     }
 
     private static func clamp(_ value: Int, to limit: Int) -> Int {

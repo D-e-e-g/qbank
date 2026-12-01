@@ -162,7 +162,99 @@ final class OfflineUITests: XCTestCase {
         attach(app, "1e-2 answer sent once back online")
     }
 
+    /// Review practice without a connection: the list and its questions come from the phone, a
+    /// question answered right leaves the list at once, still gone after a relaunch, and once the
+    /// answer is sent QBank's list agrees. A unit test cannot do this job: only the running app
+    /// shows the row leaving the screen, staying gone after a relaunch, and the list coming back from
+    /// QBank once the signal does.
+    @MainActor
+    func testReviewPracticeWithoutSignalThenQBanksListAgrees() throws {
+        let app = launch("signed-in")
+        XCTAssertTrue(app.navigationBars["NURS 310"].appears(timeout: 10))
+        // Online, the app saves both courses, each with its Review list and the sets it asks from.
+        app.tabBars.buttons["Settings"].tap()
+        let savedRow = app.buttons["settings.savedForOffline"]
+        reveal(savedRow, in: app)
+        waitForLabel(savedRow, containing: "2 courses · updated ")
+        app.tabBars.buttons["Home"].tap()
+
+        setNetwork(online: false)
+        XCTAssertTrue(app.descendants(matching: .any)["course.offline"].appears(timeout: 10))
+        openReview(app)
+        XCTAssertTrue(app.descendants(matching: .any)["review.offline"].appears(timeout: 5))
+        XCTAssertTrue(app.buttons["All 12"].appears(timeout: 5))
+        XCTAssertFalse(app.staticTexts["review.leftOut"].exists, "every question of the list is saved")
+        attach(app, "offline review, from the saved list")
+
+        // The whole list runs from the saved questions.
+        tapVisible(app.buttons["Practice these 12 (shuffled)"], in: app)
+        expectCount(app, "1 of 12")
+        attach(app, "offline review, the runner")
+        app.buttons["practice.close"].tap()
+
+        // One question, answered fully right without guessing, leaves the list at once.
+        let row = "review.question.rights-v1-q0"
+        tapVisible(app.buttons[row], in: app)
+        expectCount(app, "1 of 1")
+        tapVisible(app.buttons["practice.option.0"], in: app)
+        check(app)
+        XCTAssertTrue(feedback(app).label.hasPrefix("Correct"), feedback(app).label)
+        XCTAssertTrue(app.descendants(matching: .any)["practice.savedOnPhone"].exists)
+        attach(app, "offline review, answer saved on the phone")
+        next(app)
+        XCTAssertTrue(app.staticTexts["result.title"].appears(timeout: 5))
+        app.buttons["result.done"].tap()
+        XCTAssertTrue(app.buttons["All 11"].appears(timeout: 5))
+        XCTAssertTrue(app.buttons["Practice these 11 (shuffled)"].exists)
+        XCTAssertFalse(app.buttons[row].exists)
+        attach(app, "offline review, the row has left")
+        goBack(app, from: "Review")
+        waitForLabel(app.buttons["course.tile.review"], containing: "11")
+
+        // The app is closed and opened again, still without signal.
+        app.terminate()
+        let again = launch("signed-in", keepPhoneData: true, online: false)
+        let pill = again.buttons["home.waiting"]
+        XCTAssertTrue(pill.appears(timeout: 10))
+        XCTAssertEqual(pill.label, "1 waiting to send")
+        again.buttons["home.course.NURS 310"].tap()
+        waitForLabel(again.buttons["course.tile.review"], containing: "11")
+        attach(again, "offline review, the course after a relaunch")
+        openReview(again)
+        XCTAssertTrue(again.buttons["All 11"].appears(timeout: 5))
+        XCTAssertFalse(again.buttons[row].exists)
+
+        // Signal is back: the answer goes by itself. The fake server, started afresh at the
+        // relaunch with the question still on its list, takes it off too.
+        setNetwork(online: true)
+        XCTAssertTrue(again.descendants(matching: .any)["review.offline"].disappears(timeout: 10))
+        goBack(again, from: "Review")
+        again.navigationBars["NURS 310"].buttons["Home"].tap()
+        XCTAssertTrue(pill.disappears(timeout: 10))
+        again.buttons["home.course.NURS 310"].tap()
+        openReview(again)
+        XCTAssertTrue(again.buttons["All 11"].appears(timeout: 10))
+        XCTAssertFalse(again.descendants(matching: .any)["review.offline"].exists, "this list is QBank's")
+        XCTAssertFalse(again.buttons[row].exists)
+        attach(again, "offline review, QBank's list agrees")
+
+        // And the phone's copy agrees, without signal again.
+        setNetwork(online: false)
+        XCTAssertTrue(again.descendants(matching: .any)["review.offline"].appears(timeout: 10))
+        XCTAssertTrue(again.buttons["All 11"].exists)
+        XCTAssertFalse(again.buttons[row].exists)
+    }
+
     // MARK: Helpers
+
+    /// From the course screen to its Review list.
+    @MainActor
+    private func openReview(_ app: XCUIApplication) {
+        let tile = app.buttons["course.tile.review"]
+        XCTAssertTrue(tile.appears(timeout: 10))
+        tile.tap()
+        XCTAssertTrue(app.navigationBars["Review"].appears(timeout: 5))
+    }
 
     @MainActor
     private func expectCount(_ app: XCUIApplication, _ count: String) {

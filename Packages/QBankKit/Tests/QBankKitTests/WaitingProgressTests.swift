@@ -74,6 +74,19 @@ struct WaitingProgressTests {
         #expect(more.fullyRightCount == 1, "the server's count stays when the phone cannot know better")
     }
 
+    @Test func theReviewCountDropsByWhatLeavesTheList() {
+        let progress = WaitingProgress(
+            answers: Self.waiting([("a-q0", .correct, 10)]).answers, reviewLeaving: ["c1": 2, "other": 5])
+        let course = Self.course([Self.set("a", questions: 4)], answered: 0, right: 0)
+        #expect(progress.counting(course).reviewCount == 0, "never below none")
+        let listed = CourseDetail(
+            id: course.id, kind: course.kind, code: course.code, title: course.title, archivedAt: nil, semester: course.semester,
+            questionCount: 86, examQuestionCount: 0, weekCount: 1, termCount: 0, reviewCount: 12, answeredCount: 0,
+            fullyRightCount: 0, points: 0, maxPoints: 0, weeks: course.weeks, exams: course.exams, folders: course.folders
+        )
+        #expect(progress.counting(listed).reviewCount == 10)
+    }
+
     @Test func aSetWithoutWaitingAnswersIsUnchanged() {
         let set = Self.set("a", questions: 3, answered: 1, right: 1, lastAnsweredAt: Self.day)
         #expect(Self.waiting([("b-q0", .correct, 0)]).counting(set) == set)

@@ -18,13 +18,13 @@ QBank on the App Store is a general study tool. The whole question bank is free 
 | Gets in with | Sign in with Apple | Sign in with Apple | Email and password, as today. It can link Apple once (S-05, I-31). |
 | The bank's authority | The phone | The server | The server, as today |
 | The server holds | The account: an Apple user id, an email and its sessions. No study content. | The account and the whole bank | The account and the whole bank |
-| Practice, Review, Terms, exams | Yes, with no network | Practice works offline; exams and adding sets need a connection, as today | As today |
+| Practice, Review, Terms, exams | Yes, with no network | Practice and Review practice work offline; exams and adding sets need a connection, as today | As today |
 | Follows the person to another device | No | Yes | Yes |
 | Pays | Nothing | US$4.99 a month or US$29.99 a year | Nothing. The server grants it Cloud. |
 
 A **store account** is one made by Sign in with Apple. On the server it is a `user` row whose origin is `store`, with an `account` row for Apple; the `account` table already carries a provider and that provider's account id (`apps/api/src/db/schema.ts:43-58`). Every account that exists today becomes `invited` (S-02).
 
-One consequence to say plainly wherever the app or the listing describes Cloud: a paying Cloud user needs a connection for exams and for adding sets, and a free user does not. Exams start, take answers and end on the server (`QBank/Offline/OfflineStore.swift:55-56`).
+One consequence to say plainly wherever the app or the listing describes Cloud: a paying Cloud user needs a connection for exams and for adding sets, and a free user does not. Exams start, take answers and end on the server (`QBank/Offline/OfflineStore.swift:56-57`).
 
 ## How the app knows which kind
 

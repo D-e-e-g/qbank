@@ -34,10 +34,10 @@ public struct ReviewQuestion: Codable, Sendable, Equatable, Identifiable {
     public let folderName: String
     /// The format's display name, such as "Select all".
     public let format: String
-    public let status: ScoreStatus
-    public let guessed: Bool
-    public let answeredAt: Date
-    public let setTitle: String
+    public internal(set) var status: ScoreStatus
+    public internal(set) var guessed: Bool
+    public internal(set) var answeredAt: Date
+    public internal(set) var setTitle: String
 
     public var id: String { questionID }
 

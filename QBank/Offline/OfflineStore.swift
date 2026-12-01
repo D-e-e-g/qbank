@@ -52,8 +52,9 @@ nonisolated struct SavedCourse: Identifiable, Equatable, CourseNaming {
 /// Screens read from the server when they can and keep a copy; without a connection they show the
 /// copy saved last. Practice answers go through QBankKit's `AttemptQueue`: saved on the phone first,
 /// sent oldest first, and sent again until the server has them, which is safe because every answer
-/// carries its own `clientAttemptId`. Exams start, take answers and end on the server, so they need
-/// a connection.
+/// carries its own `clientAttemptId`. A Review list is shown with the waiting answers counted in,
+/// and without a connection a Review run is built here from that list and the saved sets. Exams
+/// start, take answers and end on the server, so they need a connection.
 @Observable
 final class OfflineStore {
     let accountID: String
@@ -84,6 +85,11 @@ final class OfflineStore {
     @ObservationIgnored private var retry: Task<Void, Never>?
     @ObservationIgnored private var retryDelay = OfflineStore.firstRetryDelay
     @ObservationIgnored private var saving: Task<Void, Never>?
+    /// The answers QBank took since this store opened, oldest first, so a Review list it wrote
+    /// before it had one of them still counts it.
+    @ObservationIgnored private var delivered: [ReviewAnswer] = []
+    /// The last change to a saved Review list, which the next one waits for.
+    @ObservationIgnored private var changingReview: Task<Void, Never>?
     @ObservationIgnored private var coursesSavedAt: Date?
     /// Set once she signs out or her session ends: nothing more is sent or saved.
     @ObservationIgnored private var isClosed = false
@@ -145,13 +151,24 @@ final class OfflineStore {
         _ key: CacheKey<Value>,
         from fetch: () async throws(QBankError) -> Value
     ) async throws(QBankError) -> Loaded<Value> {
+        try await load(key, from: fetch) { value in
+            // A copy that cannot be written only means less is saved for later; the screen goes on.
+            try? await cache.store(value, for: key, savedAt: now())
+            return value
+        }
+    }
+
+    /// - Parameter keep: Keeps the server's value on the phone, and returns what to show of it.
+    private func load<Value: Codable & Sendable>(
+        _ key: CacheKey<Value>,
+        from fetch: () async throws(QBankError) -> Value,
+        keeping keep: (Value) async -> Value
+    ) async throws(QBankError) -> Loaded<Value> {
         if !connection.isOnline, let saved = try? await cache.value(for: key) {
             return Loaded(value: saved.value, savedAt: saved.savedAt)
         }
         do {
-            let value = try await fetch()
-            // A copy that cannot be written only means less is saved for later; the screen goes on.
-            try? await cache.store(value, for: key, savedAt: now())
+            let value = await keep(try await fetch())
             sendIfWaiting()
             return Loaded(value: value, savedAt: nil)
         } catch  where Self.fallsBackToSaved(error) {
@@ -231,7 +248,9 @@ final class OfflineStore {
                 }
                 let pools = try await save(.examPools(courseID: id)) { () async throws(QBankError) in try await client.examPools(courseID: id) }
                 let setup = try await save(.examSetup(courseID: id)) { () async throws(QBankError) in try await client.examSetup(courseID: id) }
-                let review = try await save(.review(courseID: id)) { () async throws(QBankError) in try await client.review(courseID: id) }
+                let mark = delivered.count
+                let review = try await read { () async throws(QBankError) in try await client.review(courseID: id) }
+                if let review { _ = await keepReview(review, courseID: id, deliveredSince: mark) }
                 if pools == nil || setup == nil || review == nil { complete = false }
             }
         } catch {
@@ -258,6 +277,15 @@ final class OfflineStore {
         _ key: CacheKey<Value>,
         from fetch: () async throws(QBankError) -> Value
     ) async throws(SaveStopped) -> Value? {
+        guard let value = try await read(from: fetch) else { return nil }
+        try? await cache.store(value, for: key, savedAt: now())
+        return value
+    }
+
+    /// Reads one value from QBank for a save.
+    ///
+    /// - Returns: The value, or nil when QBank refused this read.
+    private func read<Value>(from fetch: () async throws(QBankError) -> Value) async throws(SaveStopped) -> Value? {
         guard !Task.isCancelled else { throw SaveStopped() }
         let value: Value
         do {
@@ -267,7 +295,6 @@ final class OfflineStore {
             return nil
         }
         guard !Task.isCancelled else { throw SaveStopped() }
-        try? await cache.store(value, for: key, savedAt: now())
         return value
     }
 
@@ -389,8 +416,10 @@ final class OfflineStore {
         isSending = true
         let task = Task {
             let report = await queue.flush()
-            waiting = await queue.pending
             let accepted = report.refused.filter { Self.wasAccepted($0.error) }
+            // Before they stop counting as waiting, so no screen reads a list without them.
+            await countInSavedReviews(sent: report.sent, accepted: accepted.map(\.attempt))
+            waiting = await queue.pending
             notSaved.append(contentsOf: report.refused.filter { !Self.wasAccepted($0.error) })
             if !report.sent.isEmpty || !accepted.isEmpty {
                 deliveries += 1
@@ -440,6 +469,7 @@ final class OfflineStore {
         stop()
         await saving?.value
         _ = await sending?.value
+        await changingReview?.value
     }
 
     /// While the phone is online but QBank cannot take the answers yet, such as a server restart,
@@ -464,14 +494,155 @@ final class OfflineStore {
         }
     }
 
+    // MARK: Review
+
+    /// The course's Review list with the answers waiting on this phone counted in: from QBank, or
+    /// without a connection the copy saved last.
+    func reviewList(courseID: String) async throws(QBankError) -> Loaded<ReviewList> {
+        // Read before asking QBank: an answer may reach it after its reply was written.
+        let waitingBefore = waiting
+        let mark = delivered.count
+        let loaded = try await load(.review(courseID: courseID)) { () async throws(QBankError) in
+            try await client.review(courseID: courseID)
+        } keeping: { list in
+            await keepReview(list, courseID: courseID, deliveredSince: mark)
+        }
+        let later = waiting.filter { attempt in !waitingBefore.contains { $0.id == attempt.id } }
+        let pending = (waitingBefore + later).filter { $0.courseID == courseID }
+        guard !pending.isEmpty else { return loaded }
+        let answers = Self.reviewAnswers(pending, questions: await savedQuestions(for: pending))
+        return Loaded(value: loaded.value.counting(answers), savedAt: loaded.savedAt)
+    }
+
+    /// A Review run: QBank's, in the order it shuffles, without the questions her waiting answers
+    /// take off the list. Without a connection, or when QBank cannot be reached, it is built here
+    /// from the saved list and sets, with the waiting answers counted in, in the order `shuffle`
+    /// gives.
+    ///
+    /// - Throws: QBank's failure when the phone has not saved what the run needs.
+    func reviewRun(
+        courseID: String, filter: ReviewFilter, questionID: String?, shuffle: ([Question]) -> [Question]
+    ) async throws(QBankError) -> PracticeSet {
+        if !connection.isOnline, let run = await savedReviewRun(courseID: courseID, filter: filter, questionID: questionID, shuffle: shuffle) {
+            return run
+        }
+        let waitingBefore = waiting
+        do {
+            let run = try await client.reviewPractice(courseID: courseID, filter: filter, questionID: questionID)
+            sendIfWaiting()
+            // One she named opens whatever she last answered, as QBank opens it.
+            return questionID == nil ? run.leavingOut(waiting: waitingBefore, under: filter) : run
+        } catch  where Self.fallsBackToSaved(error) {
+            guard let run = await savedReviewRun(courseID: courseID, filter: filter, questionID: questionID, shuffle: shuffle) else { throw error }
+            return run
+        }
+    }
+
+    /// The questions of a Review list that are not saved on this phone, which a run built here
+    /// leaves out.
+    func unsavedQuestionIDs(in list: ReviewList, courseID: String) async -> Set<String> {
+        let saved = await savedQuestions(ofCourse: courseID).filter { $0.value.question != nil }
+        return Set(list.questions.map(\.questionID)).subtracting(saved.keys)
+    }
+
+    private func savedReviewRun(
+        courseID: String, filter: ReviewFilter, questionID: String?, shuffle: ([Question]) -> [Question]
+    ) async -> PracticeSet? {
+        guard let list = await saved(.review(courseID: courseID))?.value else { return nil }
+        let questions = await savedQuestions(ofCourse: courseID)
+        return list.counting(Self.reviewAnswers(waiting, questions: questions)).practiceRun(
+            courseID: courseID, filter: filter, questionID: questionID, saved: questions.compactMapValues(\.question), shuffle: shuffle
+        )
+    }
+
+    /// Keeps the Review list QBank just sent. It may have written it before it had an answer
+    /// delivered meanwhile, so those are counted into the copy.
+    ///
+    /// - Returns: The list as kept.
+    private func keepReview(_ list: ReviewList, courseID: String, deliveredSince mark: Int) async -> ReviewList {
+        await changingSavedReview {
+            let counted = Self.counting(delivered: Array(self.delivered[mark...]), in: list)
+            if !self.isClosed {
+                try? await self.cache.store(counted, for: .review(courseID: courseID), savedAt: self.now())
+            }
+            return counted
+        }
+    }
+
+    /// Counts the answers QBank just took into the saved Review lists, so a question answered right
+    /// stays off the saved list once its answer no longer waits. Each copy keeps its age.
+    private func countInSavedReviews(sent: [SavedAttempt], accepted: [PendingAttempt]) async {
+        guard !sent.isEmpty || !accepted.isEmpty else { return }
+        var answers: [ReviewAnswer] = []
+        var courses: Set<String> = []
+        for (courseID, saved) in Dictionary(grouping: sent, by: \.courseID) {
+            let questions = await savedQuestions(ofCourse: courseID, only: Set(saved.map(\.questionID)))
+            answers += saved.map { ReviewAnswer(saved: $0, setTitle: questions[$0.questionID]?.set.title) }
+            courses.insert(courseID)
+        }
+        if !accepted.isEmpty {
+            // QBank has these too, but its reply could not be read: the phone's score stands.
+            answers += Self.reviewAnswers(accepted, questions: await savedQuestions(for: accepted))
+            courses.formUnion(accepted.compactMap(\.courseID))
+        }
+        delivered += answers
+        await changingSavedReview {
+            for courseID in courses {
+                guard let copy = await self.saved(.review(courseID: courseID)) else { continue }
+                let counted = Self.counting(delivered: answers, in: copy.value)
+                guard counted != copy.value else { continue }
+                try? await self.cache.store(counted, for: .review(courseID: courseID), savedAt: copy.savedAt)
+            }
+        }
+    }
+
+    /// A list QBank wrote, with answers it took counted in. One sent again may be older than what
+    /// the list already says of its question, and is passed over.
+    private static func counting(delivered: [ReviewAnswer], in list: ReviewList) -> ReviewList {
+        list.counting(
+            delivered.filter { answer in
+                !list.questions.contains { $0.questionID == answer.questionID && $0.answeredAt > answer.answeredAt }
+            })
+    }
+
+    /// Changes to the saved Review lists run one at a time, so a list just read and an answer just
+    /// delivered never overwrite each other.
+    private func changingSavedReview<Result: Sendable>(_ change: @escaping () async -> Result) async -> Result {
+        let earlier = changingReview
+        let task = Task {
+            await earlier?.value
+            return await change()
+        }
+        changingReview = Task { _ = await task.value }
+        return await task.value
+    }
+
+    /// Waiting answers as the Review list counts them, each scored on the phone with the server's
+    /// rules. One whose question is not saved on the phone cannot be scored, and is left out.
+    private static func reviewAnswers(_ pending: [PendingAttempt], questions: [String: SavedQuestion]) -> [ReviewAnswer] {
+        pending.compactMap { attempt in
+            guard let found = questions[attempt.submission.questionID], let question = found.question,
+                let score = try? Scoring.score(question.body, response: attempt.submission.response)
+            else { return nil }
+            return ReviewAnswer(waiting: attempt, score: score, setTitle: found.set.title)
+        }
+    }
+
     // MARK: Waiting answers on screen
 
     /// The waiting answers counted into the progress the server last reported, each scored on the
     /// phone with the server's rules from its saved question.
     func waitingProgress() async -> WaitingProgress {
-        guard !waiting.isEmpty else { return WaitingProgress(answers: [:]) }
-        let lookup = await savedQuestions(for: waiting)
-        return WaitingProgress(pending: waiting) { attempt in
+        let pending = waiting
+        guard !pending.isEmpty else { return WaitingProgress(answers: [:]) }
+        let lookup = await savedQuestions(for: pending)
+        let answers = Self.reviewAnswers(pending, questions: lookup)
+        var reviewLeaving: [String: Int] = [:]
+        for courseID in Set(pending.compactMap(\.courseID)) {
+            guard let list = await saved(.review(courseID: courseID))?.value else { continue }
+            reviewLeaving[courseID] = list.questions.count - list.counting(answers).questions.count
+        }
+        return WaitingProgress(pending: pending, reviewLeaving: reviewLeaving) { attempt in
             guard let question = lookup[attempt.submission.questionID]?.question else { return nil }
             return try? Scoring.score(question.body, response: attempt.submission.response).status
         }
@@ -506,22 +677,30 @@ final class OfflineStore {
         let question: Question?
     }
 
-    /// Each answer's question as saved on the phone: its set, from the saved course, and the
-    /// question itself, from the saved set.
+    /// Each answer's question as saved on the phone, by question id.
     private func savedQuestions(for attempts: [PendingAttempt]) async -> [String: SavedQuestion] {
         var found: [String: SavedQuestion] = [:]
-        var sets: [String: PracticeSet?] = [:]
         for courseID in Set(attempts.compactMap(\.courseID)) {
-            guard let course = await saved(.course(courseID))?.value else { continue }
-            let questionIDs = Set(attempts.filter { $0.courseID == courseID }.map(\.submission.questionID))
-            for set in course.folders.flatMap(\.sets) {
-                for questionID in set.questionIDs where questionIDs.contains(questionID) && found[questionID] == nil {
-                    if sets[set.id] == nil {
-                        sets[set.id] = .some(await saved(.practiceSet(set.id))?.value)
-                    }
-                    let question = sets[set.id]??.questions.first { $0.id == questionID }
-                    found[questionID] = SavedQuestion(set: set, courseName: Wording.name(course), question: question)
-                }
+            let ids = Set(attempts.filter { $0.courseID == courseID }.map(\.submission.questionID))
+            found.merge(await savedQuestions(ofCourse: courseID, only: ids)) { first, _ in first }
+        }
+        return found
+    }
+
+    /// A course's practice questions as saved on the phone, by question id: each one's set, from
+    /// the saved course, and the question itself, from the saved set.
+    ///
+    /// - Parameter ids: The questions wanted, or nil for all of them.
+    private func savedQuestions(ofCourse courseID: String, only ids: Set<String>? = nil) async -> [String: SavedQuestion] {
+        guard let course = await saved(.course(courseID))?.value else { return [:] }
+        var found: [String: SavedQuestion] = [:]
+        for set in course.folders.flatMap(\.sets) {
+            let wanted = set.questionIDs.filter { ids?.contains($0) != false && found[$0] == nil }
+            guard !wanted.isEmpty else { continue }
+            let questions = await saved(.practiceSet(set.id))?.value.questions ?? []
+            let byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
+            for id in wanted {
+                found[id] = SavedQuestion(set: set, courseName: Wording.name(course), question: byID[id])
             }
         }
         return found
