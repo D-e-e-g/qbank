@@ -65,7 +65,7 @@ Pull requests from this repository's own branches, pushes to `main`, `qbank-v*` 
 
 A `Change scope` job on GitHub's Linux runs first and `test/pr-suite.sh` reads the changed paths. When that script is unsure, it runs more, never less. A pull request from a fork never runs the Mac job; its `Mac build skipped` job says why (see below).
 
-A push to `main`, a `qbank-v*` tag, or a manual run runs the full suite: every unit test and every UI test, on iPhone and again on iPad, where the iPad layout's UI tests run and the iPhone layout's skip themselves. That is unchanged for `main`: a running build is never cancelled, one newer merge waits, and a still newer one replaces the waiting one, so `main` still runs the complete suite ahead of any TestFlight build. The full suite on `main` is meant to take about 80 minutes of work on mb14, about the length of a run today, watched as a weekly median, not as a limit that fails the job. The step limits further down stop a hung run; they are not that budget. A manual run is how to ask for the full suite on a branch. `suite` defaults to `full`:
+A push to `main`, a `qbank-v*` tag, or a manual run runs the full suite: every unit test and every UI test, on iPhone and again on iPad, where the iPad layout's UI tests run and the iPhone layout's skip themselves. A build of `main` that has started is never cancelled, and a newer merge replaces an older one that has not started (see [Older `main` builds](#older-main-builds)), so the newest `main` commit still runs the complete suite ahead of any TestFlight build. The full suite on `main` is meant to take about 80 minutes of work on mb14, about the length of a run today, watched as a weekly median, not as a limit that fails the job. The step limits further down stop a hung run; they are not that budget. A manual run is how to ask for the full suite on a branch. `suite` defaults to `full`:
 
 ```sh
 gh workflow run xcode.yml -R D-e-e-g/qbank --ref <branch>
@@ -94,6 +94,17 @@ A failed run uploads the result bundle of the device that failed, as the `test-r
 The `only_testing` input of a manual run runs only the tests it names, under a check named `Named tests`, so that a failed test can be retried in minutes. [testing.md](testing.md) has the retry rule, which workers and fix rounds follow, and how to use it. Its names reach the Mac only through `env`, and `test/only-testing.sh` refuses anything but a test name, on Linux before a Mac is asked for and again on the Mac. That job has a concurrency group per branch, so it never replaces a waiting full build, and it runs only on `MAC_RUNNER`.
 
 A pull request's new commit cancels the build of its previous one. Every other run shares the `xcode-mac` concurrency group, because a self-hosted Mac also serves other CI: a new run waits for the running one, and GitHub keeps only one waiting run, replacing it with a newer one, so a burst of pushes to `main` builds the newest commit. A replaced tag or manual run can be run again from its page. The self-hosted Mac has one QBank runner, so it runs one QBank job at a time. The job stops after 150 minutes. The iPhone test step stops after 90 minutes (it took 55 to 57 minutes before the highlight tests and about 4 minutes more with them) and the iPad test step after 45 minutes (it takes 16 to 29 minutes).
+
+### Older `main` builds
+
+The `xcode-mac` group replaces only a run that is waiting for the group. A build that holds the group while it waits for the runner would still take its turn, even after a newer commit of `main` had queued a suite that runs every one of its tests on a tree that contains it. So each push to `main` that builds also starts `Cancel stale main builds`, on GitHub's Linux, as its own `Build and test` job is queued. That job runs `test/cancel-stale-main.sh`, which cancels a run only when both of these are true:
+
+- it is a push to `main` that ran `xcode.yml`, older than the run doing the cancelling
+- its `Build and test` job is waiting, with no runner assigned and no step started
+
+Everything else is kept: a build that has a runner or a step, a tag build, a manual full-suite run, a named-tests run, a pull request, and a run that has not queued its `Build and test` job yet. Nothing is cancelled once the newer run's own build has completed, for example because another run replaced it in the group. A cancelled commit gets no result of its own: its tests run on the newer commit.
+
+GitHub has no call that cancels a run only while a job has not started, so the script reads each job right before it cancels that run. This job alone has `actions: write`, which cancelling a run needs; the rest of the workflow only reads the repository. A failed listing or a refused cancel fails this job, and so marks that run failed, while its `Build and test` result stands on its own. `test/cancel-stale-main-checks.sh`, run by `test/release-checks.sh`, drives the script against synthetic runs and a fake `gh`.
 
 ### Which Mac
 
