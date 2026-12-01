@@ -101,7 +101,7 @@ For an account whose bank is on the server (QBank Cloud, or an invited account),
 - **Settings on the device.** Your Look choice (light, dark, or match the device), the highlighter color you last used, whether the Face ID lock is on, and your choice about Anthropic are stored on the device. Your Color choice goes with your account and is kept on the server, so it is the same on every device.
 - **Sets you are writing.** A set you begin writing by hand in the Add tab and have not saved is kept as a draft on the device, under your account, and is not sent anywhere until you save it. Signing out keeps your drafts for when you sign back in, another account signed in on the device does not see them, and deleting your account deletes them.
 - **The Face ID lock.** When you turn it on, iOS checks your face, fingerprint, or passcode and tells the app only whether it matched. The app never receives or stores any biometric data, and nothing about the lock is sent to the server.
-- **Signing out** of an account whose bank is on the server removes the session token, the offline copy, and any answers still waiting to send, and keeps your drafts and any bank and safety copy on the device. The app warns you before it removes answers that have not been sent.
+- **Signing out** of an account whose bank is on the server removes the session token, the offline copy, and any answers and exams not yet sent, and keeps your drafts and any bank and safety copy on the device. The app warns you before it removes answers or exams that have not been sent.
 - Deleting the app removes everything it stored on that device, apart from what your device's own backup holds.
 
 ### 10. When QBank Cloud ends
@@ -132,7 +132,7 @@ While the app is tested through Apple's TestFlight, Apple may share with the own
 
 - **On the server:** your user account, and for a bank on the server your study content, answers, and progress, are kept until the account is deleted. That includes the bank of an account whose QBank Cloud ended (section 10). The subscription record and the purchase token are kept with the account. Expired sessions stop working; their records are removed with the account. Photos and files sent to make questions are deleted once the server has read them; the text of your material stays in the record of that set until the account is deleted. Deleting a course or study topic, a page, a set, a folder, or a past exam in the app hides it everywhere, and Undo can bring it back as it was for 30 days; it stays, with your answers to it, until the account is deleted, and nothing is ever deleted unless you confirm it. The same holds for a bank on the device.
 - **In backups of the server:** up to about 30 days after deletion from the live server.
-- **On your iPhone or iPad:** a bank on the device, its safety copies, and its records of combines stay until you delete your account or the app. The offline copy and answers waiting to send stay until you sign out, delete your account, or delete the app.
+- **On your iPhone or iPad:** a bank on the device, its safety copies, and its records of combines stay until you delete your account or the app. The offline copy and answers and exams waiting to send stay until you sign out, delete your account, or delete the app.
 
 ## Deleting your account and data
 
