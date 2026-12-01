@@ -721,6 +721,12 @@ public struct QBankClient: Sendable {
         try await send(Request(.post, "/api/exams/\(id)/finish", body: FinishExamRequest(reason: reason)))
     }
 
+    /// Records an exam taken on the phone, under the id the phone chose at its start. Sending the
+    /// same exam again answers with the one recorded and writes nothing.
+    public func recordExam(id: String, _ record: ExamRecord) async throws(QBankError) -> RecordedExam {
+        try await send(Request(.put, "/api/exams/\(id)", body: record))
+    }
+
     // MARK: Settings
 
     /// The course she used last, or nil.

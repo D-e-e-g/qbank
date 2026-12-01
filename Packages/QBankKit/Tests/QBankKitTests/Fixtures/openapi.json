@@ -4063,7 +4063,8 @@
             "format": "uuid"
           },
           "topic": {
-            "type": "string"
+            "type": "string",
+            "description": "What the row calls the question: its topic from the file, or without one its own text (the stem, else the ask) as one line of at most 200 characters. Never its publicId."
           },
           "weekLabel": {
             "type": "string",
@@ -4829,7 +4830,7 @@
         "properties": {
           "topic": {
             "type": "string",
-            "description": "The topic, exactly as the question files name it (ReviewQuestion.topic); not a study topic. Empty for questions whose file named none."
+            "description": "The topic, exactly as the question files name it; not a study topic. Empty for questions whose file named none, which a Review row calls by their own text (ReviewQuestion.topic)."
           },
           "questionCount": {
             "type": "integer",
@@ -6437,6 +6438,13 @@
               "integer",
               "null"
             ]
+          },
+          "receivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When QBank received it, for an exam taken on the phone without a connection and sent once it was over (PUT /api/exams/{id}). Null for an exam the server ran."
           }
         },
         "required": [
@@ -6458,7 +6466,8 @@
           "fullyRight",
           "points",
           "maxPoints",
-          "minutesUsed"
+          "minutesUsed",
+          "receivedAt"
         ]
       },
       "ExamStatus": {
@@ -6609,6 +6618,79 @@
           "message"
         ]
       },
+      "ExamPools": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "examPageId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "description": "Its page (CourseDetail.exams), or null when it is on none."
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "exam",
+                    "practice"
+                  ],
+                  "description": "`exam` when the folder has an exam bank, `practice` when its exams use its practice questions."
+                },
+                "questionIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "description": "Every question an exam over this folder can draw with pool `all`: its exam bank's questions when it has one, otherwise its practice questions. In no set order: the draw shuffles them."
+                },
+                "wrongQuestionIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "description": "Of those, the ones an exam with pool `wrong` draws: her last answer was not fully right, or, for an exam twin, her last answer to its practice twin was not fully right and she has not answered the twin fully right since."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "examPageId",
+                "source",
+                "questionIds",
+                "wrongQuestionIds"
+              ]
+            },
+            "description": "The folders ExamSetup.folders lists, in the same order: every folder with a current question."
+          },
+          "rules": {
+            "$ref": "#/components/schemas/ExamRules"
+          }
+        },
+        "required": [
+          "courseId",
+          "folders",
+          "rules"
+        ]
+      },
       "Exam": {
         "type": "object",
         "properties": {
@@ -6692,6 +6774,13 @@
               null
             ]
           },
+          "receivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When QBank received it, for an exam taken on the phone without a connection and sent once it was over (PUT /api/exams/{id}). Null for an exam the server ran."
+          },
           "serverNow": {
             "type": "string"
           },
@@ -6734,6 +6823,7 @@
           "status",
           "finishedAt",
           "endReason",
+          "receivedAt",
           "serverNow",
           "questions",
           "answeredQuestionIds",
@@ -7111,6 +7201,174 @@
             "description": "The running exam she confirmed ending (ExamSetup.inProgress.id), or null when the screen read that none is running. Either way, an exam running that she did not confirm is refused with 409 `exam_in_progress` and nothing changes. Leave it out only as an app from before it does: then the running exam ends unasked."
           }
         }
+      },
+      "RecordedExam": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Exam"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "leftOutAnswers": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LeftOutAnswer"
+                },
+                "description": "The answers sent that the exam does not count, each with why. Its question reads as Not answered, in `result` as everywhere. Empty when every answer counts."
+              }
+            },
+            "required": [
+              "leftOutAnswers"
+            ]
+          }
+        ]
+      },
+      "LeftOutAnswer": {
+        "type": "object",
+        "properties": {
+          "clientAttemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "questionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "string",
+            "description": "Why it does not count: `invalid_response`, the scorer's refusal, as POST /api/attempts gives it; `attempt_conflict`, the account already used that clientAttemptId for another answer; on a repeat of a recorded exam, `not_recorded` for an answer it was recorded without, and `question_not_in_exam`."
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientAttemptId",
+          "questionId",
+          "error",
+          "message"
+        ]
+      },
+      "RecordExam": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The course it was over: one of the account's, deleted or not."
+          },
+          "folderIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200,
+            "description": "The folders it was over (CourseDetail.folders), at least one, each the course's, deleted or not."
+          },
+          "weeks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "description": "The names of those folders as the phone saw them, as Exam.weeks keeps them."
+          },
+          "pool": {
+            "type": "string",
+            "enum": [
+              "all",
+              "wrong"
+            ]
+          },
+          "practiceWeeks": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the folders (weeks before folders) that had no exam bank, so the exam drew their practice questions. Null when the course had no exam bank at all (every folder used its practice questions), as on every exam from before exam banks."
+          },
+          "questionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200,
+            "description": "Its questions in exam order: 1 to 40 (ExamRules.maxQuestions), none twice, each from a set of the course, of any version, deleted or not."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it started, by the phone's clock."
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it ended, by the phone's clock."
+          },
+          "endReason": {
+            "type": "string",
+            "enum": [
+              "finished",
+              "left",
+              "timeout"
+            ]
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhoneExamAnswer"
+            },
+            "maxItems": 200,
+            "description": "The answers she gave, at most one per question. A question with none reads as Not answered."
+          }
+        },
+        "required": [
+          "courseId",
+          "folderIds",
+          "weeks",
+          "pool",
+          "practiceWeeks",
+          "questionIds",
+          "startedAt",
+          "finishedAt",
+          "endReason",
+          "answers"
+        ]
+      },
+      "PhoneExamAnswer": {
+        "type": "object",
+        "properties": {
+          "clientAttemptId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The answer's own id, as on POST /api/attempts: unique in the account."
+          },
+          "questionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A question of `questionIds`, answered once."
+          },
+          "response": {
+            "description": "Her answer: an Answer in the question's format, scored by the server as POST /api/attempts scores it. One the scorer refuses is left out (`leftOutAnswers`), and the rest of the exam is recorded."
+          },
+          "guessed": {
+            "type": "boolean",
+            "default": false
+          },
+          "shuffle": {
+            "description": "The order she saw, as on POST /api/attempts."
+          }
+        },
+        "required": [
+          "clientAttemptId",
+          "questionId"
+        ]
       },
       "FinishExam": {
         "type": "object",
@@ -16169,6 +16427,78 @@
         }
       }
     },
+    "/api/courses/{id}/exam-pools": {
+      "get": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "What an exam over each folder draws from, by question id",
+        "description": "For a device that starts exams on its own copy of the course: for every folder Exam setup lists, the question ids an exam over it draws from with pool `all` and with pool `wrong`, read exactly as POST /api/courses/{id}/exams reads them when it starts an exam, with `rules`. Draw as POST does: the plan in proportion to each folder's pool (ExamSetup.preview shows it worked out), then a shuffle within each folder and of the whole. It writes nothing. Exam setup does not carry the ids, so its frequent reads stay small.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Each folder's pools.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamPools"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The request was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Sign-in is not configured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/exams/{id}": {
       "get": {
         "tags": [
@@ -16234,6 +16564,116 @@
           },
           "404": {
             "description": "The exam is not the account's, or not in the app (`exam_not_found`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Sign-in is not configured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Record an exam taken on the phone",
+        "description": "For an exam taken without a connection and sent once it is over: the phone draws it by the rules of POST /api/courses/{id}/exams, times it on its own clock, and sends it whole, under the id (a UUID) it chose when the exam started. The server is the record. It checks that the exam is well formed: the course is the account's, deleted or not (else 404 `course_not_found`); 1 to 40 questions (`exam_size`), none twice, also not as two versions of one question (`repeated_question`); each question in a set of that course, of any version, deleted or not (`question_not_in_course`); at least one folder (`no_folders`), each the course's (`folder_not_found`); and each answer for a question on the exam (`question_not_in_exam`), one per question, each with a clientAttemptId of its own (`repeated_answer`). Any of these is a 400 and nothing is saved. It does not draw the exam again, so a pool that changed while the phone was offline never refuses it. The time limit is the server's own, 90 seconds a question (60 minutes for 40), never the phone's: a finish after the start plus the limit is recorded as a `timeout` at that moment, a finish before the start is the start, and a finish in the server's future moves the exam back, start and all, keeping the time used. Every answer is scored again by the scorer of POST /api/attempts. One it refuses, or whose clientAttemptId the account already used for another answer, is left out and named in `leftOutAnswers`, and its question reads as Not answered: one bad answer never loses the exam. The answers are dated when they arrive, as answers sent late from a device are, and `receivedAt` is when the exam arrived. The exam, its answers and the account's progress are stored in one transaction, under the same lock as every answer: Review, the course's numbers and Wrong questions count each answer as any answer counts (an exam-bank question never enters Review), and an answer to a set, folder or course deleted meanwhile counts once Undo brings it back, as any such answer does. The exam arrives ended, so it never ends, replaces or waits for an exam running on the server. The same id sent again answers 200 with the exam as it was recorded and writes nothing, also when the exam was deleted since (it stays deleted); an id that another exam has (one the server ran, or another account's) is refused with 409 `exam_id_taken`. The answer is the exam with its result, as GET /api/exams/{id} reads it, also when its course was deleted meanwhile, which hides the exam from that read until Undo. The admin's session is refused with 403 `admin_read_only`, a temporary password with 403 `must_change_password`, and a store account without Cloud with 403 `cloud_required`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordExam"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "This exam id was already recorded: the exam as it was, with nothing written.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordedExam"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The exam was recorded, ended, with the result the server scored.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordedExam"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "It is not well formed. Nothing was saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`course_not_found`: the course is not the account's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`exam_id_taken`: another exam has this id. Nothing was saved.",
             "content": {
               "application/json": {
                 "schema": {

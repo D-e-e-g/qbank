@@ -228,6 +228,8 @@ enum ExamViews {
             "status": .string(status), "finishedAt": .optional(exam.finishedAt), "endReason": .optional(readReason(exam.endReason)), "answeredCount": .int(answered),
             "fullyRight": score.map { .int($0.fullyRight) } ?? .null, "points": score.map { .int($0.points) } ?? .null,
             "maxPoints": score.map { .int($0.maxPoints) } ?? .null, "minutesUsed": score.map { .int($0.minutesUsed) } ?? .null,
+            // The bank runs its own exams; none is sent to it after it is over.
+            "receivedAt": .null,
         ])
         return Summary(json: json, status: status)
     }
@@ -283,6 +285,7 @@ enum ExamViews {
             "pool": .string(exam.pool), "practiceWeeks": exam.practiceWeeks.map { .array($0.map(JSONValue.string)) } ?? .null,
             "timeLimitSeconds": .int(exam.limitSeconds ?? 0), "startedAt": .string(exam.startedAt), "endsAt": .string(ExamClock.text(milliseconds: exam.endsAt)),
             "status": .string(exam.status(now).read), "finishedAt": .optional(exam.finishedAt), "endReason": .optional(readReason(exam.endReason)),
+            "receivedAt": .null,
             "serverNow": .string(QBankJSON.formatDate(now)), "questions": .array(questions),
             "answeredQuestionIds": .array(answers.map { .string($0.string("question_id")) }), "result": result,
         ])

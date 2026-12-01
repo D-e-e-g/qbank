@@ -6,13 +6,13 @@ import Synchronization
 import Testing
 @testable import QBankKit
 
-/// A stand-in server that dedupes by clientAttemptId, as the real one does, and can be told to
-/// drop the connection or refuse an answer.
+/// A stand-in server that dedupes answers by clientAttemptId and exams by their id, as the real one
+/// does, and can be told to drop the connection or refuse an answer or an exam.
 final class FakeServer: AttemptSender {
     enum Mode: Sendable {
         case online
         case offline
-        /// Saves the answer, then loses the reply on the way back.
+        /// Saves the answer or exam, then loses the reply on the way back.
         case loseReply
         case error(QBankError)
     }
@@ -21,12 +21,13 @@ final class FakeServer: AttemptSender {
         var mode: Mode = .online
         var refusals: [String: QBankError] = [:]
         var saved: [String: SavedAttempt] = [:]
+        var exams: [String: ExamRecord] = [:]
         var order: [String] = []
         var calls = 0
     }
 
     private let state = Mutex(State())
-    /// Called before each answer is handled, so a test can hold a send open.
+    /// Called before each answer or exam is handled, so a test can hold a send open.
     let gate: (@Sendable () async -> Void)?
 
     init(mode: Mode = .online, gate: (@Sendable () async -> Void)? = nil) {
@@ -42,7 +43,7 @@ final class FakeServer: AttemptSender {
         state.withLock { $0.refusals[id] = error }
     }
 
-    /// The answers the server saved, in the order it first saw them.
+    /// The answer and exam ids the server saved, in the order it first saw them.
     var savedOrder: [String] { state.withLock { $0.order } }
     var calls: Int { state.withLock { $0.calls } }
 
@@ -68,6 +69,43 @@ final class FakeServer: AttemptSender {
             }
         }
         return try result.get()
+    }
+
+    func recordExam(id: String, _ record: ExamRecord) async throws(QBankError) -> RecordedExam {
+        await gate?()
+        let result: Result<RecordedExam, QBankError> = state.withLock { state in
+            state.calls += 1
+            if let refusal = state.refusals[id] { return .failure(refusal) }
+            switch state.mode {
+            case .offline:
+                return .failure(.transport(.notConnectedToInternet))
+            case .error(let error):
+                return .failure(error)
+            case .online, .loseReply:
+                if state.exams[id] == nil {
+                    state.exams[id] = record
+                    state.order.append(id)
+                }
+                if case .loseReply = state.mode { return .failure(.transport(.networkConnectionLost)) }
+                return .success(RecordedExam.sample(id: id))
+            }
+        }
+        return try result.get()
+    }
+}
+
+extension RecordedExam {
+    /// A recorded exam read back from the record route's recording, under `id`.
+    static func sample(id: String) -> RecordedExam {
+        guard let fixture = try? Fixture.load("exam-record"), case .object(var body) = fixture.response.body else {
+            preconditionFailure("the exam-record recording is missing")
+        }
+        body["id"] = .string(id)
+        do {
+            return try JSONValue.object(body).decode(RecordedExam.self)
+        } catch {
+            preconditionFailure("the exam-record recording does not read: \(error)")
+        }
     }
 }
 
@@ -114,7 +152,7 @@ struct AttemptQueueTests {
         #expect(pending.courseID == "course-1")
         #expect(pending.queuedAt == Date(timeIntervalSince1970: 100))
         #expect(reason == .transport(.notConnectedToInternet))
-        #expect(try store.load().map(\.id) == ["a1"])
+        #expect(try store.load().compactMap(\.answer).map(\.id) == ["a1"])
         #expect(await queue.pendingCount(courseID: "course-1") == 1)
         #expect(await queue.pendingCount(courseID: "course-2") == 0)
     }
@@ -287,9 +325,9 @@ struct AttemptQueueTests {
 }
 
 struct BrokenPendingStore: PendingAttemptStore {
-    func load() throws(StorageError) -> [PendingAttempt] { [] }
+    func load() throws(StorageError) -> [WaitingItem] { [] }
 
-    func save(_ attempts: [PendingAttempt]) throws(StorageError) {
+    func save(_ items: [WaitingItem]) throws(StorageError) {
         throw StorageError(operation: "save unsent answers", reason: "disk full")
     }
 }

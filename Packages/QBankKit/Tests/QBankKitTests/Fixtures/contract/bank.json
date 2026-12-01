@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/me/bank",
@@ -13,7 +13,7 @@
     "body": {
       "format": "qbank-bank-archive",
       "version": 1,
-      "exportedAt": "2026-11-29T08:03:18.419Z",
+      "exportedAt": "2026-12-01T02:39:38.107Z",
       "writtenBy": "server",
       "complete": true,
       "counts": {
@@ -30,7 +30,7 @@
         "reviewClears": 0,
         "studyPlace": 1
       },
-      "stamp": "79bee60d6fb31ce696fad7dc9e447a0fe03db6317064fbc250864c92abdae016",
+      "stamp": "3d9e654952702c3971cf3ddbb975e5f410fbac156d8dc431cc247fc649c8660a",
       "semesters": [
         {
           "id": "5e000000-0000-4000-8000-000000000201",
@@ -39,7 +39,7 @@
           "startsOn": null,
           "endsOn": null,
           "archivedAt": null,
-          "createdAt": "2026-11-29T08:03:17.224Z"
+          "createdAt": "2026-12-01T02:39:37.836Z"
         }
       ],
       "courses": [
@@ -51,7 +51,7 @@
           "title": "Invented Nursing Basics",
           "sortOrder": 1,
           "archivedAt": null,
-          "createdAt": "2026-11-29T08:03:17.239Z",
+          "createdAt": "2026-12-01T02:39:37.842Z",
           "deletedAt": null,
           "deletionId": null
         }
@@ -59,22 +59,22 @@
       "courseExams": [],
       "folders": [
         {
-          "id": "f0000000-0000-4000-8000-000000000202",
-          "courseId": "c0000000-0000-4000-8000-000000000201",
-          "name": "Week 2",
-          "courseExamId": null,
-          "sortOrder": 2,
-          "createdAt": "2026-11-29T08:03:17.308Z",
-          "deletedAt": null,
-          "deletionId": null
-        },
-        {
           "id": "f0000000-0000-4000-8000-000000000201",
           "courseId": "c0000000-0000-4000-8000-000000000201",
           "name": "Week 1",
           "courseExamId": null,
           "sortOrder": 1,
-          "createdAt": "2026-11-29T08:03:17.259Z",
+          "createdAt": "2026-12-01T02:39:37.846Z",
+          "deletedAt": null,
+          "deletionId": null
+        },
+        {
+          "id": "f0000000-0000-4000-8000-000000000202",
+          "courseId": "c0000000-0000-4000-8000-000000000201",
+          "name": "Week 2",
+          "courseExamId": null,
+          "sortOrder": 2,
+          "createdAt": "2026-12-01T02:39:37.862Z",
           "deletedAt": null,
           "deletionId": null
         }
@@ -89,7 +89,7 @@
           "weekLabel": "Week 1",
           "folderId": "f0000000-0000-4000-8000-000000000201",
           "sortOrder": 2,
-          "importedAt": "2026-11-29T08:03:17.292Z",
+          "importedAt": "2026-12-01T02:39:37.856Z",
           "fileHash": "c40aa5ad26e9229e9bc80e7135aa64d77d7f0bf77478576e96bb547d120fff60",
           "stats": {
             "byCj": {
@@ -110,6 +110,35 @@
           "deletionId": null
         },
         {
+          "id": "5e700000-0000-4000-8000-000000000202",
+          "courseId": "c0000000-0000-4000-8000-000000000201",
+          "lineageId": "5e700000-0000-4000-8000-000000000202",
+          "title": "Week 2 - Set 1: Invented follow-up",
+          "description": "Two more invented questions.",
+          "weekLabel": "Week 2",
+          "folderId": "f0000000-0000-4000-8000-000000000202",
+          "sortOrder": 3,
+          "importedAt": "2026-12-01T02:39:37.862Z",
+          "fileHash": "8f6daa699fb28fa8e54ac7e1a3b023e47aa8de2cfdc2ba36aa911236893cb5eb",
+          "stats": {
+            "byCj": {
+              "Analyze cues": 2
+            },
+            "byNeed": {},
+            "byType": {
+              "single": 2
+            },
+            "termCount": 0,
+            "byDifficulty": {},
+            "questionCount": 2
+          },
+          "isCurrent": true,
+          "replacedAt": null,
+          "kind": "practice",
+          "deletedAt": null,
+          "deletionId": null
+        },
+        {
           "id": "5e700000-0000-4000-8000-000000000201",
           "courseId": "c0000000-0000-4000-8000-000000000201",
           "lineageId": "5e700000-0000-4000-8000-000000000201",
@@ -118,7 +147,7 @@
           "weekLabel": "Week 1",
           "folderId": "f0000000-0000-4000-8000-000000000201",
           "sortOrder": 1,
-          "importedAt": "2026-11-29T08:03:17.259Z",
+          "importedAt": "2026-12-01T02:39:37.846Z",
           "fileHash": "6f94417289cc68c3724c08c9faf204a887112f4d3c1c072c7b15d22c7f966c88",
           "stats": {
             "byCj": {
@@ -145,38 +174,53 @@
           "kind": "practice",
           "deletedAt": null,
           "deletionId": null
-        },
-        {
-          "id": "5e700000-0000-4000-8000-000000000202",
-          "courseId": "c0000000-0000-4000-8000-000000000201",
-          "lineageId": "5e700000-0000-4000-8000-000000000202",
-          "title": "Week 2 - Set 1: Invented follow-up",
-          "description": "Two more invented questions.",
-          "weekLabel": "Week 2",
-          "folderId": "f0000000-0000-4000-8000-000000000202",
-          "sortOrder": 3,
-          "importedAt": "2026-11-29T08:03:17.308Z",
-          "fileHash": "8f6daa699fb28fa8e54ac7e1a3b023e47aa8de2cfdc2ba36aa911236893cb5eb",
-          "stats": {
-            "byCj": {
-              "Analyze cues": 2
-            },
-            "byNeed": {},
-            "byType": {
-              "single": 2
-            },
-            "termCount": 0,
-            "byDifficulty": {},
-            "questionCount": 2
-          },
-          "isCurrent": true,
-          "replacedAt": null,
-          "kind": "practice",
-          "deletedAt": null,
-          "deletionId": null
         }
       ],
       "questions": [
+        {
+          "id": "00000000-0000-4000-8010-000000000005",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000018",
+          "publicId": "Q4",
+          "position": 4,
+          "type": "highlight",
+          "topic": "Invented highlight topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "An invented note.",
+          "ask": "Highlight the findings that need follow-up.",
+          "body": {
+            "segments": [
+              {
+                "t": "The client is alert.",
+                "why": "Expected."
+              },
+              {
+                "t": "Heart rate 128.",
+                "ok": true,
+                "why": "Too fast."
+              },
+              {
+                "t": "Skin is cool and clammy.",
+                "ok": true,
+                "why": "Poor perfusion."
+              },
+              {
+                "t": "Ate breakfast.",
+                "why": "Expected."
+              }
+            ]
+          },
+          "rationale": "Two findings need follow-up.",
+          "takeaway": "Look for change.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "0cf94667203aa1b71689ddfc7b3117d8d3e0a7a09fb8ac45c4f3bd735718effb",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
         {
           "id": "00000000-0000-4000-8010-000000000013",
           "setId": "00000000-0000-4000-8010-000000000001",
@@ -218,96 +262,6 @@
           "twinOfLineageId": null
         },
         {
-          "id": "00000000-0000-4000-8010-000000000004",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000017",
-          "publicId": "Q3",
-          "position": 3,
-          "type": "sata",
-          "topic": "Invented select-all topic",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "An invented finding.",
-          "ask": "Select all that apply.",
-          "body": {
-            "options": [
-              {
-                "t": "Right one",
-                "ok": true,
-                "why": "Yes."
-              },
-              {
-                "t": "Right two",
-                "ok": true,
-                "why": "Yes."
-              },
-              {
-                "t": "Wrong one",
-                "why": "No."
-              },
-              {
-                "t": "Right three",
-                "ok": true,
-                "why": "Yes."
-              }
-            ]
-          },
-          "rationale": "Three are right.",
-          "takeaway": "Count the right ones.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "766707bbb4642c2ef5fc1b0ae7d7e27c9f064636cf84759188136c28c1e92217",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000009",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000022",
-          "publicId": "Q8",
-          "position": 8,
-          "type": "cloze",
-          "topic": "Invented cloze topic",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "An invented client.",
-          "ask": "Complete the sentence.",
-          "body": {
-            "cloze": {
-              "text": "The client is most at risk for {0} because of {1}.",
-              "blanks": [
-                {
-                  "ans": 1,
-                  "why": "Invented reason.",
-                  "opts": [
-                    "bleeding",
-                    "infection",
-                    "falls"
-                  ]
-                },
-                {
-                  "ans": 0,
-                  "opts": [
-                    "the wound",
-                    "the diet"
-                  ]
-                }
-              ]
-            }
-          },
-          "rationale": "Infection because of the wound.",
-          "takeaway": "Link risk to cause.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "cb10c5e81bf8eccca36de28bf792ddfd989899e0da672a4fd056290dc4a81e47",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
           "id": "00000000-0000-4000-8010-000000000007",
           "setId": "5e700000-0000-4000-8000-000000000201",
           "lineageId": "00000000-0000-4000-8010-000000000020",
@@ -346,121 +300,6 @@
           "source": null,
           "contentHash": "d0ebd5aae02dc5f9a2abc55469c8510538265c95c42a001b93dd84979553c9b6",
           "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000006",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000019",
-          "publicId": "Q5",
-          "position": 5,
-          "type": "order",
-          "topic": "Invented order topic",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "An invented procedure.",
-          "ask": "Put the steps in order.",
-          "body": {
-            "items": [
-              {
-                "t": "Step one",
-                "why": "First."
-              },
-              {
-                "t": "Step two"
-              },
-              {
-                "t": "Step three"
-              }
-            ]
-          },
-          "rationale": "One, two, three.",
-          "takeaway": "Order matters.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "1fbcb382aa6d36d2b146f67ade09dac02623136ce53faddd3aa5e0a626dc117c",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000008",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000021",
-          "publicId": "Q7",
-          "position": 7,
-          "type": "matrix",
-          "topic": "Invented matrix topic",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "Invented orders.",
-          "ask": "Is each order indicated or not?",
-          "body": {
-            "rows": [
-              {
-                "t": "Order one",
-                "ans": "Indicated",
-                "why": "Helps."
-              },
-              {
-                "t": "Order two",
-                "ans": "Not indicated"
-              }
-            ],
-            "columns": [
-              "Indicated",
-              "Not indicated"
-            ]
-          },
-          "rationale": "One helps, one does not.",
-          "takeaway": "Think it through.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "5ed7f475c4e35f9c597a688d3e6b007cc31f642d4cb59635aa75c7e7f0599c86",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000014",
-          "setId": "00000000-0000-4000-8010-000000000001",
-          "lineageId": "00000000-0000-4000-8010-000000000024",
-          "publicId": "E1",
-          "position": 1,
-          "type": "single",
-          "topic": "Invented exam topic 1",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "An invented exam stem.",
-          "ask": "Which is right?",
-          "body": {
-            "twinOf": "Q1",
-            "options": [
-              {
-                "t": "Right",
-                "ok": true,
-                "why": "Yes."
-              },
-              {
-                "t": "Wrong",
-                "why": "No."
-              },
-              {
-                "t": "Also wrong",
-                "why": "No."
-              }
-            ]
-          },
-          "rationale": "Invented exam rationale.",
-          "takeaway": "Invented exam takeaway.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "4f13207dab83b3764a789acbc20e47189718b96799c2cd358b84c752f7a37be9",
-          "twinOf": "Q1",
           "twinOfLineageId": null
         },
         {
@@ -515,6 +354,51 @@
           "twinOfLineageId": null
         },
         {
+          "id": "00000000-0000-4000-8010-000000000004",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000017",
+          "publicId": "Q3",
+          "position": 3,
+          "type": "sata",
+          "topic": "Invented select-all topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "An invented finding.",
+          "ask": "Select all that apply.",
+          "body": {
+            "options": [
+              {
+                "t": "Right one",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Right two",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong one",
+                "why": "No."
+              },
+              {
+                "t": "Right three",
+                "ok": true,
+                "why": "Yes."
+              }
+            ]
+          },
+          "rationale": "Three are right.",
+          "takeaway": "Count the right ones.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "766707bbb4642c2ef5fc1b0ae7d7e27c9f064636cf84759188136c28c1e92217",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
           "id": "00000000-0000-4000-8010-000000000011",
           "setId": "5e700000-0000-4000-8000-000000000202",
           "lineageId": "00000000-0000-4000-8010-000000000026",
@@ -547,6 +431,221 @@
           "termKeys": [],
           "source": null,
           "contentHash": "96755365eab5536dff6072d92eb60a87ad43d83157eeae2b893839c526292792",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000012",
+          "setId": "5e700000-0000-4000-8000-000000000202",
+          "lineageId": "00000000-0000-4000-8010-000000000027",
+          "publicId": "R2",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented week 2 topic 2",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 2",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "7f65f7e17a15f30b72d34621028f806da04030df686704fa6161adaf0d25e873",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000006",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000019",
+          "publicId": "Q5",
+          "position": 5,
+          "type": "order",
+          "topic": "Invented order topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "An invented procedure.",
+          "ask": "Put the steps in order.",
+          "body": {
+            "items": [
+              {
+                "t": "Step one",
+                "why": "First."
+              },
+              {
+                "t": "Step two"
+              },
+              {
+                "t": "Step three"
+              }
+            ]
+          },
+          "rationale": "One, two, three.",
+          "takeaway": "Order matters.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "1fbcb382aa6d36d2b146f67ade09dac02623136ce53faddd3aa5e0a626dc117c",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000002",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000015",
+          "publicId": "Q1",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented single topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "An invented client has an invented finding.",
+          "ask": "Which action comes first?",
+          "body": {
+            "table": {
+              "head": [
+                "Time",
+                "HR"
+              ],
+              "rows": [
+                [
+                  "0900",
+                  82
+                ],
+                [
+                  "0915",
+                  "94",
+                  "extra"
+                ]
+              ],
+              "caption": "Invented readings"
+            },
+            "options": [
+              {
+                "t": "The useful action",
+                "ok": true,
+                "why": "It addresses the finding."
+              },
+              {
+                "t": "A distractor",
+                "why": "It does not change the finding."
+              },
+              {
+                "t": "Another distractor",
+                "why": "Neither does this."
+              }
+            ]
+          },
+          "rationale": "The useful action matches the finding.",
+          "takeaway": "Match the action to the finding.",
+          "termKeys": [
+            "tachy"
+          ],
+          "source": null,
+          "contentHash": "cc5b44c6ee83c616a31e8f5a754e0bdc35bba9509d2e0cb15dfb1ea825eb8e31",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000009",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000022",
+          "publicId": "Q8",
+          "position": 8,
+          "type": "cloze",
+          "topic": "Invented cloze topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "An invented client.",
+          "ask": "Complete the sentence.",
+          "body": {
+            "cloze": {
+              "text": "The client is most at risk for {0} because of {1}.",
+              "blanks": [
+                {
+                  "ans": 1,
+                  "why": "Invented reason.",
+                  "opts": [
+                    "bleeding",
+                    "infection",
+                    "falls"
+                  ]
+                },
+                {
+                  "ans": 0,
+                  "opts": [
+                    "the wound",
+                    "the diet"
+                  ]
+                }
+              ]
+            }
+          },
+          "rationale": "Infection because of the wound.",
+          "takeaway": "Link risk to cause.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "cb10c5e81bf8eccca36de28bf792ddfd989899e0da672a4fd056290dc4a81e47",
+          "twinOf": null,
+          "twinOfLineageId": null
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000008",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "lineageId": "00000000-0000-4000-8010-000000000021",
+          "publicId": "Q7",
+          "position": 7,
+          "type": "matrix",
+          "topic": "Invented matrix topic",
+          "cj": "Analyze cues",
+          "clientNeed": null,
+          "difficulty": null,
+          "weekLabel": "Week 1",
+          "stem": "Invented orders.",
+          "ask": "Is each order indicated or not?",
+          "body": {
+            "rows": [
+              {
+                "t": "Order one",
+                "ans": "Indicated",
+                "why": "Helps."
+              },
+              {
+                "t": "Order two",
+                "ans": "Not indicated"
+              }
+            ],
+            "columns": [
+              "Indicated",
+              "Not indicated"
+            ]
+          },
+          "rationale": "One helps, one does not.",
+          "takeaway": "Think it through.",
+          "termKeys": [],
+          "source": null,
+          "contentHash": "5ed7f475c4e35f9c597a688d3e6b007cc31f642d4cb59635aa75c7e7f0599c86",
           "twinOf": null,
           "twinOfLineageId": null
         },
@@ -624,142 +723,43 @@
           "twinOfLineageId": null
         },
         {
-          "id": "00000000-0000-4000-8010-000000000002",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000015",
-          "publicId": "Q1",
+          "id": "00000000-0000-4000-8010-000000000014",
+          "setId": "00000000-0000-4000-8010-000000000001",
+          "lineageId": "00000000-0000-4000-8010-000000000024",
+          "publicId": "E1",
           "position": 1,
           "type": "single",
-          "topic": "Invented single topic",
+          "topic": "Invented exam topic 1",
           "cj": "Analyze cues",
           "clientNeed": null,
           "difficulty": null,
           "weekLabel": "Week 1",
-          "stem": "An invented client has an invented finding.",
-          "ask": "Which action comes first?",
-          "body": {
-            "table": {
-              "head": [
-                "Time",
-                "HR"
-              ],
-              "rows": [
-                [
-                  "0900",
-                  82
-                ],
-                [
-                  "0915",
-                  "94",
-                  "extra"
-                ]
-              ],
-              "caption": "Invented readings"
-            },
-            "options": [
-              {
-                "t": "The useful action",
-                "ok": true,
-                "why": "It addresses the finding."
-              },
-              {
-                "t": "A distractor",
-                "why": "It does not change the finding."
-              },
-              {
-                "t": "Another distractor",
-                "why": "Neither does this."
-              }
-            ]
-          },
-          "rationale": "The useful action matches the finding.",
-          "takeaway": "Match the action to the finding.",
-          "termKeys": [
-            "tachy"
-          ],
-          "source": null,
-          "contentHash": "cc5b44c6ee83c616a31e8f5a754e0bdc35bba9509d2e0cb15dfb1ea825eb8e31",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000005",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "lineageId": "00000000-0000-4000-8010-000000000018",
-          "publicId": "Q4",
-          "position": 4,
-          "type": "highlight",
-          "topic": "Invented highlight topic",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 1",
-          "stem": "An invented note.",
-          "ask": "Highlight the findings that need follow-up.",
-          "body": {
-            "segments": [
-              {
-                "t": "The client is alert.",
-                "why": "Expected."
-              },
-              {
-                "t": "Heart rate 128.",
-                "ok": true,
-                "why": "Too fast."
-              },
-              {
-                "t": "Skin is cool and clammy.",
-                "ok": true,
-                "why": "Poor perfusion."
-              },
-              {
-                "t": "Ate breakfast.",
-                "why": "Expected."
-              }
-            ]
-          },
-          "rationale": "Two findings need follow-up.",
-          "takeaway": "Look for change.",
-          "termKeys": [],
-          "source": null,
-          "contentHash": "0cf94667203aa1b71689ddfc7b3117d8d3e0a7a09fb8ac45c4f3bd735718effb",
-          "twinOf": null,
-          "twinOfLineageId": null
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000012",
-          "setId": "5e700000-0000-4000-8000-000000000202",
-          "lineageId": "00000000-0000-4000-8010-000000000027",
-          "publicId": "R2",
-          "position": 2,
-          "type": "single",
-          "topic": "Invented week 2 topic 2",
-          "cj": "Analyze cues",
-          "clientNeed": null,
-          "difficulty": null,
-          "weekLabel": "Week 2",
-          "stem": "An invented stem.",
+          "stem": "An invented exam stem.",
           "ask": "Which is right?",
           "body": {
+            "twinOf": "Q1",
             "options": [
               {
                 "t": "Right",
-                "ok": true
+                "ok": true,
+                "why": "Yes."
               },
               {
-                "t": "Wrong"
+                "t": "Wrong",
+                "why": "No."
               },
               {
-                "t": "Also wrong"
+                "t": "Also wrong",
+                "why": "No."
               }
             ]
           },
-          "rationale": "Invented rationale.",
-          "takeaway": "Invented takeaway.",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
           "termKeys": [],
           "source": null,
-          "contentHash": "7f65f7e17a15f30b72d34621028f806da04030df686704fa6161adaf0d25e873",
-          "twinOf": null,
+          "contentHash": "4f13207dab83b3764a789acbc20e47189718b96799c2cd358b84c752f7a37be9",
+          "twinOf": "Q1",
           "twinOfLineageId": null
         }
       ],
@@ -774,69 +774,15 @@
       ],
       "studySessions": [
         {
-          "id": "00000000-0000-4000-8010-000000000028",
-          "courseId": "c0000000-0000-4000-8000-000000000201",
-          "mode": "practice",
-          "setId": "5e700000-0000-4000-8000-000000000201",
-          "questionIds": [],
-          "examWeeks": null,
-          "examFolderIds": null,
-          "timeLimitSeconds": null,
-          "startedAt": "2026-11-29T08:03:17.405Z",
-          "finishedAt": "2026-11-29T08:03:17.622Z",
-          "score": null,
-          "endReason": "finished",
-          "examPool": "all",
-          "examPracticeWeeks": null,
-          "seededQuestionIds": [],
-          "deletedAt": null,
-          "deletionId": null,
-          "updatedAt": "2026-11-29T08:03:17.622Z"
-        },
-        {
-          "id": "e0000000-0000-4000-8000-000000000202",
-          "courseId": "c0000000-0000-4000-8000-000000000201",
-          "mode": "exam",
-          "setId": null,
-          "questionIds": [
-            "00000000-0000-4000-8010-000000000014"
-          ],
-          "examWeeks": [
-            "Week 1"
-          ],
-          "examFolderIds": [
-            "f0000000-0000-4000-8000-000000000201"
-          ],
-          "timeLimitSeconds": 90,
-          "startedAt": "2026-11-29T07:59:48.251Z",
-          "finishedAt": "2026-11-29T08:01:18.251Z",
-          "score": {
-            "points": 0,
-            "answered": 0,
-            "maxPoints": 1,
-            "fullyRight": 0,
-            "minutesUsed": 2,
-            "reviewCount": 0,
-            "questionCount": 1
-          },
-          "endReason": "timeout",
-          "examPool": "wrong",
-          "examPracticeWeeks": [],
-          "seededQuestionIds": null,
-          "deletedAt": null,
-          "deletionId": null,
-          "updatedAt": "2026-11-29T08:03:18.254Z"
-        },
-        {
           "id": "e0000000-0000-4000-8000-000000000201",
           "courseId": "c0000000-0000-4000-8000-000000000201",
           "mode": "exam",
           "setId": null,
           "questionIds": [
-            "00000000-0000-4000-8010-000000000012",
             "00000000-0000-4000-8010-000000000013",
-            "00000000-0000-4000-8010-000000000014",
-            "00000000-0000-4000-8010-000000000011"
+            "00000000-0000-4000-8010-000000000011",
+            "00000000-0000-4000-8010-000000000012",
+            "00000000-0000-4000-8010-000000000014"
           ],
           "examWeeks": [
             "Week 1",
@@ -847,8 +793,8 @@
             "f0000000-0000-4000-8000-000000000202"
           ],
           "timeLimitSeconds": 360,
-          "startedAt": "2026-11-29T08:03:17.841Z",
-          "finishedAt": "2026-11-29T08:03:18.002Z",
+          "startedAt": "2026-12-01T02:39:38.003Z",
+          "finishedAt": "2026-12-01T02:39:38.030Z",
           "score": {
             "points": 1,
             "answered": 1,
@@ -866,62 +812,113 @@
           "seededQuestionIds": null,
           "deletedAt": null,
           "deletionId": null,
-          "updatedAt": "2026-11-29T08:03:18.002Z"
+          "updatedAt": "2026-12-01T02:39:38.030Z"
+        },
+        {
+          "id": "e0000000-0000-4000-8000-000000000202",
+          "courseId": "c0000000-0000-4000-8000-000000000201",
+          "mode": "exam",
+          "setId": null,
+          "questionIds": [
+            "00000000-0000-4000-8010-000000000014"
+          ],
+          "examWeeks": [
+            "Week 1"
+          ],
+          "examFolderIds": [
+            "f0000000-0000-4000-8000-000000000201"
+          ],
+          "timeLimitSeconds": 90,
+          "startedAt": "2026-12-01T02:36:08.078Z",
+          "finishedAt": "2026-12-01T02:37:38.078Z",
+          "score": {
+            "points": 0,
+            "answered": 0,
+            "maxPoints": 1,
+            "fullyRight": 0,
+            "minutesUsed": 2,
+            "reviewCount": 0,
+            "questionCount": 1
+          },
+          "endReason": "timeout",
+          "examPool": "wrong",
+          "examPracticeWeeks": [],
+          "seededQuestionIds": null,
+          "deletedAt": null,
+          "deletionId": null,
+          "updatedAt": "2026-12-01T02:39:38.078Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000028",
+          "courseId": "c0000000-0000-4000-8000-000000000201",
+          "mode": "practice",
+          "setId": "5e700000-0000-4000-8000-000000000201",
+          "questionIds": [],
+          "examWeeks": null,
+          "examFolderIds": null,
+          "timeLimitSeconds": null,
+          "startedAt": "2026-12-01T02:39:37.891Z",
+          "finishedAt": "2026-12-01T02:39:37.953Z",
+          "score": null,
+          "endReason": "finished",
+          "examPool": "all",
+          "examPracticeWeeks": null,
+          "seededQuestionIds": [],
+          "deletedAt": null,
+          "deletionId": null,
+          "updatedAt": "2026-12-01T02:39:37.953Z"
         }
       ],
       "attempts": [
         {
-          "id": "00000000-0000-4000-8010-000000000034",
-          "clientAttemptId": "66666666-6666-4666-8666-000000000002",
+          "id": "00000000-0000-4000-8010-000000000031",
+          "clientAttemptId": "55555555-5555-4555-8555-555555555555",
           "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000007",
+          "questionId": "00000000-0000-4000-8010-000000000003",
           "response": {
-            "type": "match",
-            "choices": [
-              "Class A",
-              null
+            "type": "priority",
+            "choice": 0
+          },
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              1,
+              2,
+              0
+            ]
+          },
+          "status": "correct",
+          "points": 1,
+          "maxPoints": 1,
+          "guessed": true,
+          "answeredAt": "2026-12-01T02:39:37.907Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000037",
+          "clientAttemptId": "66666666-6666-4666-8666-000000000005",
+          "studySessionId": "00000000-0000-4000-8010-000000000028",
+          "questionId": "00000000-0000-4000-8010-000000000010",
+          "response": {
+            "type": "hotspot",
+            "marks": [
+              [
+                0.25,
+                0.5
+              ],
+              [
+                0.5,
+                0.5
+              ]
             ]
           },
           "shuffle": {
-            "kind": "match",
-            "choices": [
-              "Class C",
-              "Class A",
-              "Class B"
-            ]
+            "kind": "plain"
           },
           "status": "partial",
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.563Z"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000030",
-          "clientAttemptId": "44444444-4444-4444-8444-444444444444",
-          "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000004",
-          "response": {
-            "type": "sata",
-            "picks": [
-              0,
-              2
-            ]
-          },
-          "shuffle": {
-            "kind": "options",
-            "order": [
-              3,
-              2,
-              1,
-              0
-            ]
-          },
-          "status": "incorrect",
-          "points": 0,
-          "maxPoints": 3,
-          "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.433Z"
+          "answeredAt": "2026-12-01T02:39:37.953Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000036",
@@ -953,7 +950,98 @@
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.609Z"
+          "answeredAt": "2026-12-01T02:39:37.946Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000034",
+          "clientAttemptId": "66666666-6666-4666-8666-000000000002",
+          "studySessionId": "00000000-0000-4000-8010-000000000028",
+          "questionId": "00000000-0000-4000-8010-000000000007",
+          "response": {
+            "type": "match",
+            "choices": [
+              "Class A",
+              null
+            ]
+          },
+          "shuffle": {
+            "kind": "match",
+            "choices": [
+              "Class C",
+              "Class A",
+              "Class B"
+            ]
+          },
+          "status": "partial",
+          "points": 1,
+          "maxPoints": 2,
+          "guessed": false,
+          "answeredAt": "2026-12-01T02:39:37.931Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000038",
+          "clientAttemptId": "77777777-7777-4777-8777-777777777777",
+          "studySessionId": "e0000000-0000-4000-8000-000000000201",
+          "questionId": "00000000-0000-4000-8010-000000000011",
+          "response": {
+            "type": "single",
+            "choice": 0
+          },
+          "shuffle": {
+            "kind": "options",
+            "order": [
+              0,
+              2,
+              1
+            ]
+          },
+          "status": "correct",
+          "points": 1,
+          "maxPoints": 1,
+          "guessed": false,
+          "answeredAt": "2026-12-01T02:39:38.016Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000032",
+          "clientAttemptId": "66666666-6666-4666-8666-000000000000",
+          "studySessionId": "00000000-0000-4000-8010-000000000028",
+          "questionId": "00000000-0000-4000-8010-000000000005",
+          "response": {
+            "type": "highlight",
+            "picks": [
+              1,
+              2
+            ]
+          },
+          "shuffle": {
+            "kind": "plain"
+          },
+          "status": "correct",
+          "points": 2,
+          "maxPoints": 2,
+          "guessed": false,
+          "answeredAt": "2026-12-01T02:39:37.916Z"
+        },
+        {
+          "id": "00000000-0000-4000-8010-000000000035",
+          "clientAttemptId": "66666666-6666-4666-8666-000000000003",
+          "studySessionId": "00000000-0000-4000-8010-000000000028",
+          "questionId": "00000000-0000-4000-8010-000000000008",
+          "response": {
+            "type": "matrix",
+            "choices": [
+              "Indicated",
+              "Indicated"
+            ]
+          },
+          "shuffle": {
+            "kind": "plain"
+          },
+          "status": "partial",
+          "points": 1,
+          "maxPoints": 2,
+          "guessed": false,
+          "answeredAt": "2026-12-01T02:39:37.939Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000029",
@@ -976,7 +1064,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.405Z"
+          "answeredAt": "2026-12-01T02:39:37.891Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000033",
@@ -1003,136 +1091,48 @@
           "points": 1,
           "maxPoints": 3,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.541Z"
+          "answeredAt": "2026-12-01T02:39:37.924Z"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000031",
-          "clientAttemptId": "55555555-5555-4555-8555-555555555555",
+          "id": "00000000-0000-4000-8010-000000000030",
+          "clientAttemptId": "44444444-4444-4444-8444-444444444444",
           "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000003",
+          "questionId": "00000000-0000-4000-8010-000000000004",
           "response": {
-            "type": "priority",
-            "choice": 0
-          },
-          "shuffle": {
-            "kind": "options",
-            "order": [
-              1,
-              2,
-              0
-            ]
-          },
-          "status": "correct",
-          "points": 1,
-          "maxPoints": 1,
-          "guessed": true,
-          "answeredAt": "2026-11-29T08:03:17.467Z"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000038",
-          "clientAttemptId": "77777777-7777-4777-8777-777777777777",
-          "studySessionId": "e0000000-0000-4000-8000-000000000201",
-          "questionId": "00000000-0000-4000-8010-000000000011",
-          "response": {
-            "type": "single",
-            "choice": 0
-          },
-          "shuffle": {
-            "kind": "options",
-            "order": [
-              0,
-              2,
-              1
-            ]
-          },
-          "status": "correct",
-          "points": 1,
-          "maxPoints": 1,
-          "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.888Z"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000037",
-          "clientAttemptId": "66666666-6666-4666-8666-000000000005",
-          "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000010",
-          "response": {
-            "type": "hotspot",
-            "marks": [
-              [
-                0.25,
-                0.5
-              ],
-              [
-                0.5,
-                0.5
-              ]
-            ]
-          },
-          "shuffle": {
-            "kind": "plain"
-          },
-          "status": "partial",
-          "points": 1,
-          "maxPoints": 2,
-          "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.622Z"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000032",
-          "clientAttemptId": "66666666-6666-4666-8666-000000000000",
-          "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000005",
-          "response": {
-            "type": "highlight",
+            "type": "sata",
             "picks": [
-              1,
+              0,
               2
             ]
           },
           "shuffle": {
-            "kind": "plain"
-          },
-          "status": "correct",
-          "points": 2,
-          "maxPoints": 2,
-          "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.488Z"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000035",
-          "clientAttemptId": "66666666-6666-4666-8666-000000000003",
-          "studySessionId": "00000000-0000-4000-8010-000000000028",
-          "questionId": "00000000-0000-4000-8010-000000000008",
-          "response": {
-            "type": "matrix",
-            "choices": [
-              "Indicated",
-              "Indicated"
+            "kind": "options",
+            "order": [
+              3,
+              2,
+              1,
+              0
             ]
           },
-          "shuffle": {
-            "kind": "plain"
-          },
-          "status": "partial",
-          "points": 1,
-          "maxPoints": 2,
+          "status": "incorrect",
+          "points": 0,
+          "maxPoints": 3,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.585Z"
+          "answeredAt": "2026-12-01T02:39:37.900Z"
         }
       ],
       "questionProgress": [
         {
-          "questionLineageId": "00000000-0000-4000-8010-000000000018",
+          "questionLineageId": "00000000-0000-4000-8010-000000000022",
           "attempts": 1,
-          "correctAttempts": 1,
-          "lastStatus": "correct",
+          "correctAttempts": 0,
+          "lastStatus": "partial",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.488Z",
-          "lastPoints": 2,
+          "lastAnsweredAt": "2026-12-01T02:39:37.946Z",
+          "lastPoints": 1,
           "lastMaxPoints": 2,
-          "inReview": false,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000032"
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000036"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000015",
@@ -1140,59 +1140,11 @@
           "correctAttempts": 0,
           "lastStatus": "incorrect",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.405Z",
+          "lastAnsweredAt": "2026-12-01T02:39:37.891Z",
           "lastPoints": 0,
           "lastMaxPoints": 1,
           "inReview": true,
           "lastAttemptId": "00000000-0000-4000-8010-000000000029"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000023",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.622Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000037"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000021",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.585Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000035"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000019",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.541Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 3,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000033"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000020",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.563Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000034"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000017",
@@ -1200,35 +1152,11 @@
           "correctAttempts": 0,
           "lastStatus": "incorrect",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.433Z",
+          "lastAnsweredAt": "2026-12-01T02:39:37.900Z",
           "lastPoints": 0,
           "lastMaxPoints": 3,
           "inReview": true,
           "lastAttemptId": "00000000-0000-4000-8010-000000000030"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000016",
-          "attempts": 1,
-          "correctAttempts": 1,
-          "lastStatus": "correct",
-          "lastGuessed": true,
-          "lastAnsweredAt": "2026-11-29T08:03:17.467Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 1,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000031"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000022",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.609Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000036"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000026",
@@ -1236,17 +1164,89 @@
           "correctAttempts": 1,
           "lastStatus": "correct",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.888Z",
+          "lastAnsweredAt": "2026-12-01T02:39:38.016Z",
           "lastPoints": 1,
           "lastMaxPoints": 1,
           "inReview": false,
           "lastAttemptId": "00000000-0000-4000-8010-000000000038"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000020",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T02:39:37.931Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000034"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000018",
+          "attempts": 1,
+          "correctAttempts": 1,
+          "lastStatus": "correct",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T02:39:37.916Z",
+          "lastPoints": 2,
+          "lastMaxPoints": 2,
+          "inReview": false,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000032"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000019",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T02:39:37.924Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 3,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000033"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000021",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T02:39:37.939Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000035"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000023",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T02:39:37.953Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000037"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000016",
+          "attempts": 1,
+          "correctAttempts": 1,
+          "lastStatus": "correct",
+          "lastGuessed": true,
+          "lastAnsweredAt": "2026-12-01T02:39:37.907Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 1,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000031"
         }
       ],
       "reviewClears": [],
       "studyPlace": {
         "courseId": "c0000000-0000-4000-8000-000000000201",
-        "updatedAt": "2026-11-29T08:03:18.332Z"
+        "updatedAt": "2026-12-01T02:39:38.089Z"
       }
     }
   }

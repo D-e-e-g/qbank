@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000101/exams",
@@ -92,16 +92,17 @@
           "practiceWeeks": null,
           "questionCount": 7,
           "timeLimitSeconds": 630,
-          "startedAt": "2026-11-29T08:03:24.585Z",
-          "endsAt": "2026-11-29T08:13:54.585Z",
+          "startedAt": "2026-12-01T02:39:41.254Z",
+          "endsAt": "2026-12-01T02:50:11.254Z",
           "status": "ended",
-          "finishedAt": "2026-11-29T08:03:24.595Z",
+          "finishedAt": "2026-12-01T02:39:41.261Z",
           "endReason": "finished",
           "answeredCount": 0,
           "fullyRight": 0,
           "points": 0,
           "maxPoints": 7,
-          "minutesUsed": 1
+          "minutesUsed": 1,
+          "receivedAt": null
         },
         {
           "id": "e0000000-0000-4000-8000-000000000001",
@@ -119,16 +120,17 @@
           "practiceWeeks": null,
           "questionCount": 5,
           "timeLimitSeconds": 450,
-          "startedAt": "2026-11-29T08:03:24.565Z",
-          "endsAt": "2026-11-29T08:10:54.565Z",
+          "startedAt": "2026-12-01T02:39:41.240Z",
+          "endsAt": "2026-12-01T02:47:11.240Z",
           "status": "ended",
-          "finishedAt": "2026-11-29T08:03:24.577Z",
+          "finishedAt": "2026-12-01T02:39:41.248Z",
           "endReason": "finished",
           "answeredCount": 0,
           "fullyRight": 0,
           "points": 0,
           "maxPoints": 5,
-          "minutesUsed": 1
+          "minutesUsed": 1,
+          "receivedAt": null
         }
       ],
       "rules": {

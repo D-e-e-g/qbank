@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "world": "session",
   "steps": [
     {
       "step": "request",
       "name": "health",
-      "at": "2026-11-29T08:03:01.113Z",
+      "at": "2026-12-01T02:39:29.931Z",
       "request": {
         "method": "GET",
         "path": "/health",
@@ -25,7 +25,7 @@
     {
       "step": "request",
       "name": "session-signed-out",
-      "at": "2026-11-29T08:03:01.123Z",
+      "at": "2026-12-01T02:39:29.934Z",
       "request": {
         "method": "GET",
         "path": "/api/session",
@@ -45,7 +45,7 @@
     {
       "step": "request",
       "name": "semesters-signed-out",
-      "at": "2026-11-29T08:03:01.129Z",
+      "at": "2026-12-01T02:39:29.936Z",
       "request": {
         "method": "GET",
         "path": "/api/semesters",
@@ -65,7 +65,7 @@
     {
       "step": "request",
       "name": "sign-in",
-      "at": "2026-11-29T08:03:01.202Z",
+      "at": "2026-12-01T02:39:30.004Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -97,14 +97,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:01.202Z"
+          "expiresAt": "2028-01-05T02:39:30.004Z"
         }
       }
     },
     {
       "step": "request",
       "name": "sign-in-wrong-password",
-      "at": "2026-11-29T08:03:01.269Z",
+      "at": "2026-12-01T02:39:30.068Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -127,7 +127,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:01.331Z",
+      "at": "2026-12-01T02:39:30.127Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -150,7 +150,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:01.383Z",
+      "at": "2026-12-01T02:39:30.177Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -173,7 +173,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:01.432Z",
+      "at": "2026-12-01T02:39:30.227Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -196,7 +196,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:01.480Z",
+      "at": "2026-12-01T02:39:30.277Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -219,7 +219,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:01.531Z",
+      "at": "2026-12-01T02:39:30.326Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -245,7 +245,7 @@
     {
       "step": "request",
       "name": "sign-in-locked",
-      "at": "2026-11-29T08:03:01.580Z",
+      "at": "2026-12-01T02:39:30.374Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -271,7 +271,7 @@
     {
       "step": "request",
       "name": "session",
-      "at": "2026-11-29T08:03:01.581Z",
+      "at": "2026-12-01T02:39:30.374Z",
       "request": {
         "method": "GET",
         "path": "/api/session",
@@ -299,14 +299,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:01.202Z"
+          "expiresAt": "2028-01-05T02:39:30.004Z"
         }
       }
     },
     {
       "step": "request",
       "name": "change-password-wrong",
-      "at": "2026-11-29T08:03:01.585Z",
+      "at": "2026-12-01T02:39:30.377Z",
       "request": {
         "method": "POST",
         "path": "/api/account/password",
@@ -329,7 +329,7 @@
     {
       "step": "request",
       "name": "change-password-short",
-      "at": "2026-11-29T08:03:01.687Z",
+      "at": "2026-12-01T02:39:30.470Z",
       "request": {
         "method": "POST",
         "path": "/api/account/password",
@@ -352,7 +352,7 @@
     {
       "step": "request",
       "name": "change-password-same",
-      "at": "2026-11-29T08:03:01.688Z",
+      "at": "2026-12-01T02:39:30.471Z",
       "request": {
         "method": "POST",
         "path": "/api/account/password",
@@ -375,7 +375,7 @@
     {
       "step": "request",
       "name": "change-password",
-      "at": "2026-11-29T08:03:01.692Z",
+      "at": "2026-12-01T02:39:30.473Z",
       "request": {
         "method": "POST",
         "path": "/api/account/password",
@@ -407,14 +407,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:01.692Z"
+          "expiresAt": "2028-01-05T02:39:30.473Z"
         }
       }
     },
     {
       "step": "request",
       "name": "sign-out",
-      "at": "2026-11-29T08:03:01.811Z",
+      "at": "2026-12-01T02:39:30.572Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-out",
@@ -433,7 +433,7 @@
     {
       "step": "request",
       "name": "session-after-sign-out",
-      "at": "2026-11-29T08:03:01.817Z",
+      "at": "2026-12-01T02:39:30.576Z",
       "request": {
         "method": "GET",
         "path": "/api/session",

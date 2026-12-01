@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "POST",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000501/exams",
@@ -30,12 +30,13 @@
       "pool": "wrong",
       "practiceWeeks": [],
       "timeLimitSeconds": 270,
-      "startedAt": "2026-11-29T08:03:37.620Z",
-      "endsAt": "2026-11-29T08:08:07.620Z",
+      "startedAt": "2026-12-01T02:39:48.587Z",
+      "endsAt": "2026-12-01T02:44:18.587Z",
       "status": "running",
       "finishedAt": null,
       "endReason": null,
-      "serverNow": "2026-11-29T08:03:37.620Z",
+      "receivedAt": null,
+      "serverNow": "2026-12-01T02:39:48.587Z",
       "questions": [
         {
           "id": "00000000-0000-4000-8021-000000000009",
@@ -82,17 +83,17 @@
         },
         {
           "id": "00000000-0000-4000-8021-000000000010",
-          "publicId": "XA03",
+          "publicId": "XB02",
           "position": 2,
           "type": "sata",
-          "topic": "Harder A 3",
+          "topic": "Harder B 2",
           "cj": "Recognize cues",
-          "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
+          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
           "ask": "Which findings need a report? Select all that apply.",
-          "rationale": "Invented twin rationale for Harder A 3.",
+          "rationale": "Invented twin rationale for Harder B 2.",
           "takeaway": "Report changes.",
           "body": {
-            "twinOf": "A03",
+            "twinOf": "B02",
             "options": [
               {
                 "t": "Heart rate of 124",
@@ -125,17 +126,17 @@
         },
         {
           "id": "00000000-0000-4000-8021-000000000011",
-          "publicId": "XB02",
+          "publicId": "XA03",
           "position": 3,
           "type": "sata",
-          "topic": "Harder B 2",
+          "topic": "Harder A 3",
           "cj": "Recognize cues",
-          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
+          "stem": "On a later shift a different invented person shows signs linked to Harder A 3.",
           "ask": "Which findings need a report? Select all that apply.",
-          "rationale": "Invented twin rationale for Harder B 2.",
+          "rationale": "Invented twin rationale for Harder A 3.",
           "takeaway": "Report changes.",
           "body": {
-            "twinOf": "B02",
+            "twinOf": "A03",
             "options": [
               {
                 "t": "Heart rate of 124",

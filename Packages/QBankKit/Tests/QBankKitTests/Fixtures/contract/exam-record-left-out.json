@@ -1,0 +1,154 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "PUT",
+    "path": "/api/exams/e1000000-0000-4000-8000-000000000242",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000241",
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000241"
+      ],
+      "weeks": [
+        "Week 1"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "questionIds": [
+        "00000000-0000-4000-8024-000000000001"
+      ],
+      "startedAt": "2026-12-01T02:29:49.421Z",
+      "finishedAt": "2026-12-01T02:31:49.421Z",
+      "endReason": "finished",
+      "answers": [
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000003",
+          "questionId": "00000000-0000-4000-8024-000000000001",
+          "response": {
+            "type": "sata",
+            "picks": [
+              0
+            ]
+          },
+          "guessed": false
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "id": "e1000000-0000-4000-8000-000000000242",
+      "courseId": "c0000000-0000-4000-8000-000000000241",
+      "courseCode": "NURS 101",
+      "courseTitle": "Invented Nursing Basics",
+      "weeks": [
+        "Week 1"
+      ],
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000241"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "timeLimitSeconds": 90,
+      "startedAt": "2026-12-01T02:29:49.421Z",
+      "endsAt": "2026-12-01T02:31:19.421Z",
+      "status": "ended",
+      "finishedAt": "2026-12-01T02:31:19.421Z",
+      "endReason": "timeout",
+      "receivedAt": "2026-12-01T02:39:49.438Z",
+      "serverNow": "2026-12-01T02:39:49.438Z",
+      "questions": [
+        {
+          "id": "00000000-0000-4000-8024-000000000001",
+          "publicId": "P1",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        }
+      ],
+      "answeredQuestionIds": [],
+      "result": {
+        "questionCount": 1,
+        "answered": 0,
+        "unanswered": 1,
+        "fullyRight": 0,
+        "partial": 0,
+        "missed": 0,
+        "guessed": 0,
+        "points": 0,
+        "maxPoints": 1,
+        "minutesUsed": 2,
+        "reviewCount": 0,
+        "examBankWrong": 0,
+        "byFolder": [
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000241",
+            "label": "Week 1",
+            "right": 0,
+            "total": 1
+          }
+        ],
+        "byWeek": [
+          {
+            "label": "Week 1",
+            "right": 0,
+            "total": 1
+          }
+        ],
+        "byStep": [
+          {
+            "label": "Analyze cues",
+            "right": 0,
+            "total": 1
+          }
+        ],
+        "items": [
+          {
+            "questionId": "00000000-0000-4000-8024-000000000001",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          }
+        ]
+      },
+      "leftOutAnswers": [
+        {
+          "clientAttemptId": "c1000000-0000-4000-8000-000000000003",
+          "questionId": "00000000-0000-4000-8024-000000000001",
+          "error": "invalid_response",
+          "message": "Cannot score a single question with a sata answer."
+        }
+      ]
+    }
+  }
+}

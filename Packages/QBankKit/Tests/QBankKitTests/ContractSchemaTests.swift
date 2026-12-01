@@ -81,6 +81,8 @@ struct ContractSchemaTests {
             ("exam-setup-time-up", ExamSetup.self),
             ("exam-setup-course-exams", ExamSetup.self),
             ("exam-start", Exam.self),
+            ("exam-record", RecordedExam.self),
+            ("exam-record-left-out", RecordedExam.self),
             ("practice-set", PracticeSet.self),
             ("practice-set-sitting", PracticeSet.self),
             ("practice-set-sitting-day-one", PracticeSet.self),

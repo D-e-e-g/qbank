@@ -33,7 +33,10 @@ import Testing
 
     /// Transcripts that hold a request of a later slice: how many steps come before the first such
     /// request, and what it is. Those steps replay now.
-    static let waiting: [String: (step: Int, request: String)] = [:]
+    static let waiting: [String: (step: Int, request: String)] = [
+        // An exam taken on the phone and sent once it is over: the bank records one when Cloud hands it back.
+        "exams-sent": (6, "PUT /api/exams/e1000000-0000-4000-8000-000000000241")
+    ]
 
     /// Transcripts whose exam asks for sets the server's twin job filed, which the phone has no job to write: how many
     /// steps come before it and what it is. Those steps replay now.

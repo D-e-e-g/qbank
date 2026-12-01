@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702/delete-preview",
@@ -53,7 +53,7 @@
         "body": "Its 3 questions go with it. You have answered 1 of them: those answers stop counting toward your progress, and 1 question leaves your Review list. You can undo this for 30 days."
       },
       "refusal": null,
-      "confirm": "61ad4d0e885cb981",
+      "confirm": "476a5bf58ed1d497",
       "undoDays": 30
     }
   }

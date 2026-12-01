@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "world": "practice-continuing",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:21.828Z",
+      "at": "2026-12-01T02:39:39.483Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-03T08:03:21.828Z"
+          "expiresAt": "2028-01-05T02:39:39.483Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:21.888Z",
+      "at": "2026-12-01T02:39:39.532Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:21.898Z",
+      "at": "2026-12-01T02:39:39.538Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:21.903Z",
+      "at": "2026-12-01T02:39:39.543Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -144,7 +144,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:21.913Z",
+      "at": "2026-12-01T02:39:39.550Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -259,7 +259,7 @@
     {
       "step": "request",
       "name": "attempt-from-review",
-      "at": "2026-11-29T08:03:21.921Z",
+      "at": "2026-12-01T02:39:39.556Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -295,7 +295,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:21.921Z",
+          "answeredAt": "2026-12-01T02:39:39.556Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -307,7 +307,7 @@
     {
       "step": "request",
       "name": "practice-set-sitting-day-one",
-      "at": "2026-11-29T08:03:21.932Z",
+      "at": "2026-12-01T02:39:39.562Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -429,7 +429,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:21.921Z",
+                "answeredAt": "2026-12-01T02:39:39.556Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -455,7 +455,7 @@
     {
       "step": "request",
       "name": "course-sitting-day-one",
-      "at": "2026-11-29T08:03:21.942Z",
+      "at": "2026-12-01T02:39:39.567Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301",
@@ -497,13 +497,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 1,
                   "fullyRightCount": 1,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.921Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.556Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 1
@@ -531,13 +531,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 1,
                   "fullyRightCount": 1,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.921Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.556Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 1
@@ -561,7 +561,7 @@
     {
       "step": "request",
       "name": "attempt-opens-sitting",
-      "at": "2026-11-29T08:03:21.957Z",
+      "at": "2026-12-01T02:39:39.576Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -596,7 +596,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:21.957Z",
+          "answeredAt": "2026-12-01T02:39:39.576Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -608,7 +608,7 @@
     {
       "step": "request",
       "name": "practice-set-sitting",
-      "at": "2026-11-29T08:03:21.967Z",
+      "at": "2026-12-01T02:39:39.583Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -718,7 +718,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8018-000000000005",
-            "startedAt": "2026-11-29T08:03:21.957Z",
+            "startedAt": "2026-12-01T02:39:39.576Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8018-000000000002",
               "00000000-0000-4000-8018-000000000003"
@@ -731,7 +731,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:21.921Z",
+                "answeredAt": "2026-12-01T02:39:39.556Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -756,7 +756,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-11-29T08:03:21.957Z",
+                "answeredAt": "2026-12-01T02:39:39.576Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -782,7 +782,7 @@
     {
       "step": "request",
       "name": "course-sitting",
-      "at": "2026-11-29T08:03:21.975Z",
+      "at": "2026-12-01T02:39:39.590Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301",
@@ -824,13 +824,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 2,
                   "fullyRightCount": 2,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.957Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.576Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 2
@@ -858,13 +858,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 2,
                   "fullyRightCount": 2,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.957Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.576Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 2
@@ -888,7 +888,7 @@
     {
       "step": "request",
       "name": "practice-set-start-over",
-      "at": "2026-11-29T08:03:21.994Z",
+      "at": "2026-12-01T02:39:39.598Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301/start-over",
@@ -907,7 +907,7 @@
     {
       "step": "request",
       "name": "practice-set-start-over-nothing",
-      "at": "2026-11-29T08:03:22.003Z",
+      "at": "2026-12-01T02:39:39.605Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301/start-over",
@@ -926,7 +926,7 @@
     {
       "step": "request",
       "name": "practice-set-start-over-not-found",
-      "at": "2026-11-29T08:03:22.011Z",
+      "at": "2026-12-01T02:39:39.611Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/00000000-0000-4000-8000-000000000000/start-over",
@@ -946,7 +946,7 @@
     {
       "step": "request",
       "name": "practice-set-after-start-over",
-      "at": "2026-11-29T08:03:22.015Z",
+      "at": "2026-12-01T02:39:39.614Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -1061,7 +1061,7 @@
     {
       "step": "request",
       "name": "course-after-start-over",
-      "at": "2026-11-29T08:03:22.029Z",
+      "at": "2026-12-01T02:39:39.618Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301",
@@ -1103,13 +1103,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 2,
                   "fullyRightCount": 2,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.957Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.576Z",
                   "run": "restarted",
                   "sitting": null,
                   "questionIds": [
@@ -1135,13 +1135,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 2,
                   "fullyRightCount": 2,
-                  "lastAnsweredAt": "2026-11-29T08:03:21.957Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.576Z",
                   "run": "restarted",
                   "sitting": null,
                   "questionIds": [
@@ -1163,7 +1163,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:22.045Z",
+      "at": "2026-12-01T02:39:39.625Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1198,7 +1198,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:22.045Z",
+          "answeredAt": "2026-12-01T02:39:39.625Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -1210,7 +1210,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:22.060Z",
+      "at": "2026-12-01T02:39:39.633Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1245,7 +1245,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:22.060Z",
+          "answeredAt": "2026-12-01T02:39:39.633Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -1257,7 +1257,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:22.070Z",
+      "at": "2026-12-01T02:39:39.640Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1292,7 +1292,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:22.070Z",
+          "answeredAt": "2026-12-01T02:39:39.640Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -1304,7 +1304,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-11-29T08:03:22.078Z",
+      "at": "2026-12-01T02:39:39.647Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1339,7 +1339,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:22.078Z",
+          "answeredAt": "2026-12-01T02:39:39.647Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -1351,7 +1351,7 @@
     {
       "step": "request",
       "name": "practice-set-done-retake",
-      "at": "2026-11-29T08:03:22.088Z",
+      "at": "2026-12-01T02:39:39.655Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -1466,7 +1466,7 @@
     {
       "step": "request",
       "name": "course-done-retake",
-      "at": "2026-11-29T08:03:22.094Z",
+      "at": "2026-12-01T02:39:39.660Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301",
@@ -1508,13 +1508,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 3,
                   "fullyRightCount": 3,
-                  "lastAnsweredAt": "2026-11-29T08:03:22.078Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.647Z",
                   "run": "done",
                   "sitting": null,
                   "questionIds": [
@@ -1540,13 +1540,13 @@
                   "title": "Week 1 - Set 1: Invented basics",
                   "description": "Invented practice questions.",
                   "questionCount": 3,
-                  "importedAt": "2026-11-29T08:03:21.903Z",
-                  "activeSince": "2026-11-29T08:03:21.903Z",
+                  "importedAt": "2026-12-01T02:39:39.543Z",
+                  "activeSince": "2026-12-01T02:39:39.543Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 3,
                   "fullyRightCount": 3,
-                  "lastAnsweredAt": "2026-11-29T08:03:22.078Z",
+                  "lastAnsweredAt": "2026-12-01T02:39:39.647Z",
                   "run": "done",
                   "sitting": null,
                   "questionIds": [
