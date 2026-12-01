@@ -5,7 +5,7 @@
 # drives functions of the upload script against fake tools in a temporary
 # directory. They never touch Apple credentials, App Store Connect, or the
 # network, and they run the same on a Linux CI machine and on a developer Mac.
-# They need bash, git, grep, and ruby (for YAML).
+# They need bash, git, grep, jq, and ruby (for YAML).
 # shellcheck disable=SC2016 # the Ruby programs are single-quoted on purpose
 set -u
 
@@ -66,6 +66,9 @@ export MAC_NAMED_TESTS_IF="needs.scope.outputs.mac == 'true' && github.event_nam
 export MAC_SKIP_IF="github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'D-e-e-g/qbank' || vars.MAC_RUNNER == '' && (github.event_name == 'pull_request' || github.event_name == 'push' && github.ref == 'refs/heads/main') || needs.scope.outputs.mac == 'false'"
 export MAC_CONCURRENCY_GROUP="\${{ github.event_name == 'pull_request' && format('xcode-pr-{0}', github.event.pull_request.number) || 'xcode-mac' }}"
 export MAC_CANCEL_IN_PROGRESS="\${{ github.event_name == 'pull_request' }}"
+# The Linux job that cancels older main builds that have not started, and the
+# one job with a write permission: only a push to main that builds may start it.
+export CANCEL_STALE_IF="github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.scope.outputs.mac == 'true' && vars.MAC_RUNNER != ''"
 
 if ! command -v ruby >/dev/null 2>&1; then
   echo "FAIL: ruby is required to parse the workflows" >&2
@@ -226,8 +229,29 @@ ruby_check ".swift-format is 4-space indentation with every rule off" .swift-for
 
 # --- xcode.yml: trusted code only, pull requests on the MacBook Pro 14 -------
 
-require_grep '^  contents: read$' "$XCODE" "xcode.yml permissions are contents: read"
-forbid_grep ':[[:space:]]*write' "$XCODE" "xcode.yml grants no write permission"
+ruby_check "xcode.yml grants one write permission, actions: write on cancel-stale-main alone" "$XCODE" '
+  wf = YAML.load_file(ARGV[0])
+  abort "top-level permissions are #{wf["permissions"].inspect}" unless wf["permissions"] == { "contents" => "read" }
+  granted = wf["jobs"].select { |_, job| job.key?("permissions") }.map { |name, job| [name, job["permissions"]] }
+  expected = [["cancel-stale-main", { "actions" => "write", "contents" => "read" }]]
+  abort "job permissions are #{granted.inspect}, expected #{expected.inspect}" unless granted == expected
+'
+ruby_check "xcode.yml cancels older main builds from Linux, only for a push to main that builds" "$XCODE" '
+  jobs = YAML.load_file(ARGV[0])["jobs"] || {}
+  job = jobs["cancel-stale-main"] or abort "no cancel-stale-main job"
+  abort "it runs on #{job["runs-on"].inspect}" unless job["runs-on"] == "ubuntu-latest"
+  abort "if: is #{job["if"].inspect}, expected #{ENV["CANCEL_STALE_IF"].inspect}" unless job["if"] == ENV["CANCEL_STALE_IF"]
+  abort "it must need the scope job alone, so it never waits for the Mac" unless job["needs"] == "scope"
+  abort "a concurrency group could hold it back or drop it" if job.key?("concurrency")
+  abort "it does not run test/cancel-stale-main.sh" unless job["steps"].any? { |s| s["run"] == "./test/cancel-stale-main.sh" }
+  name = jobs["build-and-test"]["name"]
+  abort "the script looks for Build and test, the build is named #{name.inspect}" unless name == "Build and test"
+'
+if ./test/cancel-stale-main-checks.sh; then
+  pass "cancel-stale-main.sh cancels only what docs/ci.md says"
+else
+  fail "cancel-stale-main.sh cancels only what docs/ci.md says"
+fi
 ruby_check "xcode.yml triggers only on plain pull requests, pushes to main, qbank-v* tags, and manual runs" "$XCODE" '
   wf = YAML.load_file(ARGV[0])
   on = wf[true] || wf["on"]
@@ -268,7 +292,7 @@ ruby_check "xcode.yml builds a pull request only from this repository, only on q
   end
   other_jobs.each do |name, job|
     abort "job #{name} runs on #{job["runs-on"].inspect}" unless job["runs-on"].to_s.start_with?("ubuntu-")
-    next if name == "scope"
+    next if name == "scope" || name == "cancel-stale-main"
     abort "job #{name} if: is #{job["if"].inspect}, expected #{ENV["MAC_SKIP_IF"].inspect}" unless job["if"] == ENV["MAC_SKIP_IF"]
   end
   scope = jobs["scope"] or abort "no scope job"

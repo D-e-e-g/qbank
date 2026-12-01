@@ -6,9 +6,11 @@ name: Xcode
 # A pull request that changes only documentation, public pages, or CI files
 # skips the Mac. Any other runs the quick check, or the full suite when
 # test/pr-suite.sh says so (see docs/ci.md). Pushes to main, tags, and manual
-# runs run the full suite. The full suite on main is meant to take about 80
-# minutes of work, watched as a weekly median, not as a limit that fails the job
-# (see docs/ci.md). A manual run can ask for the quick check with suite=quick.
+# runs run the full suite. A push to main also cancels older pushes to main
+# whose Mac build has not started (see docs/ci.md). The full suite on main is
+# meant to take about 80 minutes of work, watched as a weekly median, not as a
+# limit that fails the job (see docs/ci.md). A manual run can ask for the quick
+# check with suite=quick.
 # After a test fails, retry only that test with the only_testing input before
 # spending the suite again (see docs/testing.md).
 on:
@@ -155,6 +157,35 @@ jobs:
           echo "::notice title=Mac build skipped::$message"
           echo "$message" >> "$GITHUB_STEP_SUMMARY"
 
+  # When a push to main queues its Mac build, an older push to main whose build
+  # still waits for the runner or for its turn is redundant: the newer commit's
+  # full suite covers it. This cancels those runs, from Linux:
+  # test/cancel-stale-main.sh keeps a build with a runner or a step, tag builds,
+  # manual runs and pull requests. It is the only job that may write anything,
+  # and it needs only the scope job, like the build, so it starts as the build
+  # is queued.
+  cancel-stale-main:
+    name: Cancel stale main builds
+    needs: scope
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.scope.outputs.mac == 'true' && vars.MAC_RUNNER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cancel older main builds that have not started
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./test/cancel-stale-main.sh
+
   # A pull request builds only when it comes from a branch of this repository,
   # never a fork, and only on the MacBook Pro 14's runner, whose job-started
   # hook checks the same thing again; never on a GitHub-hosted Mac.
@@ -173,7 +204,9 @@ jobs:
     # shares one group, because a self-hosted MAC_RUNNER shares its Mac with
     # other CI: a new run waits for the running one, and GitHub keeps one
     # waiting run and replaces it with a newer one, so a burst of pushes to
-    # main builds the latest. The one runner on the Mac runs one job at a time.
+    # main builds the latest. A build waiting for the runner holds the group
+    # like a running one, so cancel-stale-main above removes an older main one.
+    # The one runner on the Mac runs one job at a time.
     concurrency:
       group: ${{ github.event_name == 'pull_request' && format('xcode-pr-{0}', github.event.pull_request.number) || 'xcode-mac' }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
