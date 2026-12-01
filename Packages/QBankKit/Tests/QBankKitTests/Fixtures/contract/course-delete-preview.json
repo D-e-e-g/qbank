@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000801/delete-preview",
@@ -34,7 +34,7 @@
         "body": "You can bring it back for 30 days."
       },
       "refusal": null,
-      "confirm": "93f33462af30dc36",
+      "confirm": "8e79050da7ac2902",
       "undoDays": 30
     }
   }

@@ -21,6 +21,9 @@ struct ContentCacheTests {
             let set = try Fixture.load("practice-set").decodeBody(PracticeSet.self)
             let terms = try Fixture.load("terms").decodeBody(TermsResponse.self).terms
             let review = try Fixture.load("review").decodeBody(ReviewList.self)
+            let examSet = try Fixture.load("practice-set-exam").decodeBody(PracticeSet.self)
+            let setup = try Fixture.load("exam-setup-after").decodeBody(ExamSetup.self)
+            let pools = try Fixture.load("exam-pools").decodeBody(CourseExamPools.self)
             let savedAt = Date(timeIntervalSince1970: 1_790_000_000.25)
 
             #expect(try await cache.value(for: .catalog) == nil, "\(kind)")
@@ -29,15 +32,21 @@ struct ContentCacheTests {
             try await cache.store(set, for: .practiceSet(set.id), savedAt: savedAt)
             try await cache.store(terms, for: .terms(courseID: course.id), savedAt: savedAt)
             try await cache.store(review, for: .review(courseID: course.id), savedAt: savedAt)
+            try await cache.store(examSet, for: .practiceSet(examSet.id), savedAt: savedAt)
+            try await cache.store(setup, for: .examSetup(courseID: course.id), savedAt: savedAt)
+            try await cache.store(pools, for: .examPools(courseID: course.id), savedAt: savedAt)
 
             #expect(try await cache.value(for: .catalog) == Cached(value: catalog, savedAt: savedAt), "\(kind)")
             #expect(try await cache.value(for: .course(course.id)) == Cached(value: course, savedAt: savedAt), "\(kind)")
             #expect(try await cache.value(for: .practiceSet(set.id))?.value == set, "\(kind)")
             #expect(try await cache.value(for: .terms(courseID: course.id))?.value == terms, "\(kind)")
             #expect(try await cache.value(for: .review(courseID: course.id))?.value == review, "\(kind)")
+            #expect(try await cache.value(for: .practiceSet(examSet.id))?.value == examSet, "\(kind)")
+            #expect(try await cache.value(for: .examSetup(courseID: course.id))?.value == setup, "\(kind)")
+            #expect(try await cache.value(for: .examPools(courseID: course.id))?.value == pools, "\(kind)")
 
             let entries = try await cache.entries()
-            #expect(entries.count == 5, "\(kind)")
+            #expect(entries.count == 8, "\(kind)")
             #expect(entries.allSatisfy { $0.savedAt == savedAt && $0.byteCount > 0 }, "\(kind)")
             #expect(entries.map(\.name).contains("practice-set-\(set.id)"), "\(kind)")
         }

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "POST",
     "path": "/api/practice-sets/00000000-0000-4000-8011-000000000005/restore",
@@ -15,8 +15,8 @@
       "title": "Week 1 - Set 1: Invented basics",
       "description": "Invented practice questions.",
       "questionCount": 2,
-      "importedAt": "2026-11-29T08:03:20.554Z",
-      "activeSince": "2026-11-29T08:03:20.602Z",
+      "importedAt": "2026-12-01T00:06:13.484Z",
+      "activeSince": "2026-12-01T00:06:13.499Z",
       "status": "restored",
       "canRestore": true,
       "answeredCount": 0,

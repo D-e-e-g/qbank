@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/me/export",
@@ -13,7 +13,7 @@
     "body": {
       "format": "nclex-qbank-progress",
       "version": 1,
-      "exportedAt": "2026-11-29T08:03:18.362Z",
+      "exportedAt": "2026-12-01T00:06:12.581Z",
       "account": {
         "id": "synthetic-user-1",
         "name": "Sam Student",
@@ -48,7 +48,7 @@
               "format": "Hot spot",
               "status": "partial",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.622Z",
+              "answeredAt": "2026-12-01T00:06:12.427Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -60,7 +60,7 @@
               "format": "Drop-down cloze",
               "status": "partial",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.609Z",
+              "answeredAt": "2026-12-01T00:06:12.419Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -72,7 +72,7 @@
               "format": "Matrix",
               "status": "partial",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.585Z",
+              "answeredAt": "2026-12-01T00:06:12.412Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -84,7 +84,7 @@
               "format": "Matching",
               "status": "partial",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.563Z",
+              "answeredAt": "2026-12-01T00:06:12.403Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -96,7 +96,7 @@
               "format": "Ordered response",
               "status": "partial",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.541Z",
+              "answeredAt": "2026-12-01T00:06:12.395Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -108,7 +108,7 @@
               "format": "Priority / first action",
               "status": "correct",
               "guessed": true,
-              "answeredAt": "2026-11-29T08:03:17.467Z",
+              "answeredAt": "2026-12-01T00:06:12.378Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -120,7 +120,7 @@
               "format": "Select all that apply",
               "status": "incorrect",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.433Z",
+              "answeredAt": "2026-12-01T00:06:12.370Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             },
             {
@@ -132,7 +132,7 @@
               "format": "Single answer",
               "status": "incorrect",
               "guessed": false,
-              "answeredAt": "2026-11-29T08:03:17.405Z",
+              "answeredAt": "2026-12-01T00:06:12.360Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             }
           ]
@@ -293,7 +293,7 @@
           "topic": "Invented hot spot topic"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000014",
+          "id": "00000000-0000-4000-8010-000000000013",
           "lineageId": "00000000-0000-4000-8010-000000000024",
           "publicId": "E1",
           "courseId": "c0000000-0000-4000-8000-000000000201",
@@ -310,7 +310,7 @@
           "topic": "Invented exam topic 1"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000013",
+          "id": "00000000-0000-4000-8010-000000000014",
           "lineageId": "00000000-0000-4000-8010-000000000025",
           "publicId": "E2",
           "courseId": "c0000000-0000-4000-8000-000000000201",
@@ -368,7 +368,7 @@
           "mode": "exam",
           "setId": null,
           "questionIds": [
-            "00000000-0000-4000-8010-000000000014"
+            "00000000-0000-4000-8010-000000000013"
           ],
           "examWeeks": [
             "Week 1"
@@ -380,8 +380,8 @@
           "examPracticeWeeks": [],
           "seededQuestionIds": null,
           "timeLimitSeconds": 90,
-          "startedAt": "2026-11-29T07:59:48.251Z",
-          "finishedAt": "2026-11-29T08:01:18.251Z",
+          "startedAt": "2026-12-01T00:02:42.562Z",
+          "finishedAt": "2026-12-01T00:04:12.562Z",
           "score": {
             "points": 0,
             "answered": 0,
@@ -406,8 +406,8 @@
           "examPracticeWeeks": null,
           "seededQuestionIds": [],
           "timeLimitSeconds": null,
-          "startedAt": "2026-11-29T08:03:17.405Z",
-          "finishedAt": "2026-11-29T08:03:17.622Z",
+          "startedAt": "2026-12-01T00:06:12.360Z",
+          "finishedAt": "2026-12-01T00:06:12.427Z",
           "score": null,
           "endReason": "finished",
           "deletedAt": null
@@ -418,9 +418,9 @@
           "mode": "exam",
           "setId": null,
           "questionIds": [
-            "00000000-0000-4000-8010-000000000012",
             "00000000-0000-4000-8010-000000000013",
             "00000000-0000-4000-8010-000000000014",
+            "00000000-0000-4000-8010-000000000012",
             "00000000-0000-4000-8010-000000000011"
           ],
           "examWeeks": [
@@ -437,8 +437,8 @@
           ],
           "seededQuestionIds": null,
           "timeLimitSeconds": 360,
-          "startedAt": "2026-11-29T08:03:17.841Z",
-          "finishedAt": "2026-11-29T08:03:18.002Z",
+          "startedAt": "2026-12-01T00:06:12.481Z",
+          "finishedAt": "2026-12-01T00:06:12.510Z",
           "score": {
             "points": 1,
             "answered": 1,
@@ -474,7 +474,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.405Z"
+          "answeredAt": "2026-12-01T00:06:12.360Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000030",
@@ -501,7 +501,7 @@
           "points": 0,
           "maxPoints": 3,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.433Z"
+          "answeredAt": "2026-12-01T00:06:12.370Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000031",
@@ -524,7 +524,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": true,
-          "answeredAt": "2026-11-29T08:03:17.467Z"
+          "answeredAt": "2026-12-01T00:06:12.378Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000032",
@@ -545,7 +545,7 @@
           "points": 2,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.488Z"
+          "answeredAt": "2026-12-01T00:06:12.387Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000033",
@@ -572,7 +572,7 @@
           "points": 1,
           "maxPoints": 3,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.541Z"
+          "answeredAt": "2026-12-01T00:06:12.395Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000034",
@@ -598,7 +598,7 @@
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.563Z"
+          "answeredAt": "2026-12-01T00:06:12.403Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000035",
@@ -619,7 +619,7 @@
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.585Z"
+          "answeredAt": "2026-12-01T00:06:12.412Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000036",
@@ -651,7 +651,7 @@
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.609Z"
+          "answeredAt": "2026-12-01T00:06:12.419Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000037",
@@ -678,7 +678,7 @@
           "points": 1,
           "maxPoints": 2,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.622Z"
+          "answeredAt": "2026-12-01T00:06:12.427Z"
         },
         {
           "id": "00000000-0000-4000-8010-000000000038",
@@ -701,7 +701,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-11-29T08:03:17.888Z"
+          "answeredAt": "2026-12-01T00:06:12.496Z"
         }
       ],
       "questionProgress": [
@@ -711,71 +711,11 @@
           "correctAttempts": 1,
           "lastStatus": "correct",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.488Z",
+          "lastAnsweredAt": "2026-12-01T00:06:12.387Z",
           "lastPoints": 2,
           "lastMaxPoints": 2,
           "inReview": false,
           "lastAttemptId": "00000000-0000-4000-8010-000000000032"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000015",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "incorrect",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.405Z",
-          "lastPoints": 0,
-          "lastMaxPoints": 1,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000029"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000023",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.622Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000037"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000021",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.585Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000035"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000019",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.541Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 3,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000033"
-        },
-        {
-          "questionLineageId": "00000000-0000-4000-8010-000000000020",
-          "attempts": 1,
-          "correctAttempts": 0,
-          "lastStatus": "partial",
-          "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.563Z",
-          "lastPoints": 1,
-          "lastMaxPoints": 2,
-          "inReview": true,
-          "lastAttemptId": "00000000-0000-4000-8010-000000000034"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000017",
@@ -783,11 +723,23 @@
           "correctAttempts": 0,
           "lastStatus": "incorrect",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.433Z",
+          "lastAnsweredAt": "2026-12-01T00:06:12.370Z",
           "lastPoints": 0,
           "lastMaxPoints": 3,
           "inReview": true,
           "lastAttemptId": "00000000-0000-4000-8010-000000000030"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000023",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T00:06:12.427Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000037"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000016",
@@ -795,7 +747,7 @@
           "correctAttempts": 1,
           "lastStatus": "correct",
           "lastGuessed": true,
-          "lastAnsweredAt": "2026-11-29T08:03:17.467Z",
+          "lastAnsweredAt": "2026-12-01T00:06:12.378Z",
           "lastPoints": 1,
           "lastMaxPoints": 1,
           "inReview": true,
@@ -807,11 +759,59 @@
           "correctAttempts": 0,
           "lastStatus": "partial",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.609Z",
+          "lastAnsweredAt": "2026-12-01T00:06:12.419Z",
           "lastPoints": 1,
           "lastMaxPoints": 2,
           "inReview": true,
           "lastAttemptId": "00000000-0000-4000-8010-000000000036"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000020",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T00:06:12.403Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000034"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000015",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "incorrect",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T00:06:12.360Z",
+          "lastPoints": 0,
+          "lastMaxPoints": 1,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000029"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000021",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T00:06:12.412Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 2,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000035"
+        },
+        {
+          "questionLineageId": "00000000-0000-4000-8010-000000000019",
+          "attempts": 1,
+          "correctAttempts": 0,
+          "lastStatus": "partial",
+          "lastGuessed": false,
+          "lastAnsweredAt": "2026-12-01T00:06:12.395Z",
+          "lastPoints": 1,
+          "lastMaxPoints": 3,
+          "inReview": true,
+          "lastAttemptId": "00000000-0000-4000-8010-000000000033"
         },
         {
           "questionLineageId": "00000000-0000-4000-8010-000000000026",
@@ -819,7 +819,7 @@
           "correctAttempts": 1,
           "lastStatus": "correct",
           "lastGuessed": false,
-          "lastAnsweredAt": "2026-11-29T08:03:17.888Z",
+          "lastAnsweredAt": "2026-12-01T00:06:12.496Z",
           "lastPoints": 1,
           "lastMaxPoints": 1,
           "inReview": false,

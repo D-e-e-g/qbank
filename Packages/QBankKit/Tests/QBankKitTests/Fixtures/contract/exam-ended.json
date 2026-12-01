@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/exams/e0000000-0000-4000-8000-000000000201",
@@ -28,45 +28,50 @@
         "Week 2"
       ],
       "timeLimitSeconds": 360,
-      "startedAt": "2026-11-29T08:03:17.841Z",
-      "endsAt": "2026-11-29T08:09:17.841Z",
+      "startedAt": "2026-12-01T00:06:12.481Z",
+      "endsAt": "2026-12-01T00:12:12.481Z",
       "status": "ended",
-      "finishedAt": "2026-11-29T08:03:18.002Z",
+      "finishedAt": "2026-12-01T00:06:12.510Z",
       "endReason": "finished",
-      "serverNow": "2026-11-29T08:03:18.048Z",
+      "receivedAt": null,
+      "serverNow": "2026-12-01T00:06:12.519Z",
       "questions": [
         {
-          "id": "00000000-0000-4000-8010-000000000012",
-          "publicId": "R2",
+          "id": "00000000-0000-4000-8010-000000000013",
+          "publicId": "E1",
           "position": 1,
           "type": "single",
-          "topic": "Invented week 2 topic 2",
+          "topic": "Invented exam topic 1",
           "cj": "Analyze cues",
-          "stem": "An invented stem.",
+          "stem": "An invented exam stem.",
           "ask": "Which is right?",
-          "rationale": "Invented rationale.",
-          "takeaway": "Invented takeaway.",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
           "body": {
+            "twinOf": "Q1",
             "options": [
               {
                 "t": "Right",
-                "ok": true
+                "ok": true,
+                "why": "Yes."
               },
               {
-                "t": "Wrong"
+                "t": "Wrong",
+                "why": "No."
               },
               {
-                "t": "Also wrong"
+                "t": "Also wrong",
+                "why": "No."
               }
             ]
           },
           "table": null,
           "images": [],
           "terms": [],
-          "weekLabel": "Week 2"
+          "weekLabel": "Week 1"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000013",
+          "id": "00000000-0000-4000-8010-000000000014",
           "publicId": "E2",
           "position": 2,
           "type": "single",
@@ -100,38 +105,34 @@
           "weekLabel": "Week 1"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000014",
-          "publicId": "E1",
+          "id": "00000000-0000-4000-8010-000000000012",
+          "publicId": "R2",
           "position": 3,
           "type": "single",
-          "topic": "Invented exam topic 1",
+          "topic": "Invented week 2 topic 2",
           "cj": "Analyze cues",
-          "stem": "An invented exam stem.",
+          "stem": "An invented stem.",
           "ask": "Which is right?",
-          "rationale": "Invented exam rationale.",
-          "takeaway": "Invented exam takeaway.",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
           "body": {
-            "twinOf": "Q1",
             "options": [
               {
                 "t": "Right",
-                "ok": true,
-                "why": "Yes."
+                "ok": true
               },
               {
-                "t": "Wrong",
-                "why": "No."
+                "t": "Wrong"
               },
               {
-                "t": "Also wrong",
-                "why": "No."
+                "t": "Also wrong"
               }
             ]
           },
           "table": null,
           "images": [],
           "terms": [],
-          "weekLabel": "Week 1"
+          "weekLabel": "Week 2"
         },
         {
           "id": "00000000-0000-4000-8010-000000000011",
@@ -215,16 +216,6 @@
         ],
         "items": [
           {
-            "questionId": "00000000-0000-4000-8010-000000000012",
-            "status": "unanswered",
-            "label": "Not answered",
-            "points": 0,
-            "maxPoints": 1,
-            "guessed": false,
-            "response": null,
-            "shuffle": null
-          },
-          {
             "questionId": "00000000-0000-4000-8010-000000000013",
             "status": "unanswered",
             "label": "Not answered",
@@ -236,6 +227,16 @@
           },
           {
             "questionId": "00000000-0000-4000-8010-000000000014",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8010-000000000012",
             "status": "unanswered",
             "label": "Not answered",
             "points": 0,

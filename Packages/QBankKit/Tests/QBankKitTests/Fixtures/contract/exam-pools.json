@@ -1,0 +1,50 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "GET",
+    "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exam-pools",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000801",
+      "folders": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000801",
+          "name": "Week 1",
+          "examPageId": null,
+          "source": "exam",
+          "questionIds": [
+            "00000000-0000-4000-8023-000000000005",
+            "00000000-0000-4000-8023-000000000006"
+          ],
+          "wrongQuestionIds": [
+            "00000000-0000-4000-8023-000000000005"
+          ]
+        },
+        {
+          "id": "f0000000-0000-4000-8000-000000000802",
+          "name": "Week 2",
+          "examPageId": null,
+          "source": "practice",
+          "questionIds": [
+            "00000000-0000-4000-8023-000000000003",
+            "00000000-0000-4000-8023-000000000004"
+          ],
+          "wrongQuestionIds": [
+            "00000000-0000-4000-8023-000000000003"
+          ]
+        }
+      ],
+      "rules": {
+        "maxQuestions": 40,
+        "fullTimeSeconds": 3600,
+        "secondsPerQuestion": 90
+      }
+    }
+  }
+}

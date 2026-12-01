@@ -1,0 +1,89 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "GET",
+    "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exams",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000801",
+      "folders": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000801",
+          "name": "Week 1",
+          "examPageId": null,
+          "questionCount": 2,
+          "wrongCount": 1,
+          "source": "exam"
+        },
+        {
+          "id": "f0000000-0000-4000-8000-000000000802",
+          "name": "Week 2",
+          "examPageId": null,
+          "questionCount": 2,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "weeks": [
+        {
+          "label": "Week 1",
+          "questionCount": 2,
+          "wrongCount": 1,
+          "source": "exam"
+        },
+        {
+          "label": "Week 2",
+          "questionCount": 2,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "inProgress": null,
+      "exams": [
+        {
+          "id": "c1000000-0000-4000-8000-000000000003",
+          "courseId": "c0000000-0000-4000-8000-000000000801",
+          "weeks": [
+            "Week 1",
+            "Week 2"
+          ],
+          "folderIds": [
+            "f0000000-0000-4000-8000-000000000801",
+            "f0000000-0000-4000-8000-000000000802"
+          ],
+          "courseExamId": null,
+          "pool": "all",
+          "practiceWeeks": [
+            "Week 2"
+          ],
+          "questionCount": 4,
+          "timeLimitSeconds": 360,
+          "startedAt": "2026-11-30T23:56:24.646Z",
+          "endsAt": "2026-12-01T00:02:24.646Z",
+          "status": "ended",
+          "finishedAt": "2026-12-01T00:00:24.646Z",
+          "endReason": "finished",
+          "answeredCount": 2,
+          "fullyRight": 1,
+          "points": 1,
+          "maxPoints": 4,
+          "minutesUsed": 4,
+          "receivedAt": "2026-12-01T00:06:24.646Z"
+        }
+      ],
+      "rules": {
+        "maxQuestions": 40,
+        "fullTimeSeconds": 3600,
+        "secondsPerQuestion": 90
+      },
+      "preview": null,
+      "courseExams": []
+    }
+  }
+}

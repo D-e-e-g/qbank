@@ -57,18 +57,39 @@ nonisolated extension FakeStudy {
             let all = { (folder: Folder) in Self.pool(folder, sizes: sizes) }
             let draw = pool == .wrong ? { (folder: Folder) in Self.wrongPool(folder, sizes: sizes, latest: latest, twinOf: twinOf) } : all
             let pages = state.courseExams.filter { $0.courseID == courseID }.sorted { $0.sortOrder < $1.sortOrder }
-            let rules = ExamPlan.rules
             return [
                 "courseId": courseID, "weeks": weeks, "folders": pools,
                 "inProgress": exams.firstIndex { $0.isOpen(at: .now) }.map { summaries[$0] } ?? NSNull(),
                 "exams": exams.indices.filter { !exams[$0].isOpen(at: .now) }.map { summaries[$0] },
-                "rules": ["maxQuestions": rules.maxQuestions, "fullTimeSeconds": rules.fullTimeSeconds, "secondsPerQuestion": rules.secondsPerQuestion],
+                "rules": Self.rulesJSON,
                 "preview": folderIDs.isEmpty ? NSNull() : Self.preview(course.filter { folderIDs.contains($0.id) }, in: course, draw: draw),
                 "courseExams": pages.map { page in
                     ["courseExamId": page.id, "preview": Self.preview(course.filter { $0.examPageID == page.id }, in: course, draw: all)]
                 },
             ]
         }
+    }
+
+    /// The questions an exam over each folder draws from, by id, as the setup counts them.
+    func examPools(_ courseID: String) -> [String: Any] {
+        settleExpired()
+        return state.withLock { state in
+            let folders = Self.ordered(state, courseID: courseID).compactMap { folder -> [String: Any]? in
+                let all = Self.pool(folder, sizes: state.sizes)
+                guard !all.isEmpty else { return nil }
+                return [
+                    "id": folder.id, "name": folder.name, "examPageId": Self.json(folder.examPageID),
+                    "source": folder.bank.isEmpty ? "practice" : "exam", "questionIds": all,
+                    "wrongQuestionIds": Self.wrongPool(folder, sizes: state.sizes, latest: state.latest, twinOf: state.twinOf),
+                ]
+            }
+            return ["courseId": courseID, "folders": folders, "rules": Self.rulesJSON]
+        }
+    }
+
+    private static var rulesJSON: [String: Any] {
+        let rules = ExamPlan.rules
+        return ["maxQuestions": rules.maxQuestions, "fullTimeSeconds": rules.fullTimeSeconds, "secondsPerQuestion": rules.secondsPerQuestion]
     }
 
     /// The exam that starting over these folders would give, as the server's preview plans it: a

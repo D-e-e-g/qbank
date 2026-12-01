@@ -38,21 +38,22 @@ nonisolated struct SavedCourse: Identifiable, Equatable, CourseNaming {
     let title: String
     /// The course's practice questions.
     let questionCount: Int
-    /// The questions of its sets saved on the phone.
+    /// The questions of its practice sets saved on the phone.
     let savedQuestionCount: Int
-    /// Whether every one of its sets is saved.
+    /// Whether every one of its practice sets is saved.
     let isComplete: Bool
     let savedAt: Date
 }
 
 /// What this phone keeps for one signed-in account, so she can study without signal: the courses,
-/// sets and questions she has loaded, and her answers until QBank has them.
+/// sets and questions she has loaded, what each course's exams and Review list are made of, and her
+/// answers until QBank has them.
 ///
 /// Screens read from the server when they can and keep a copy; without a connection they show the
 /// copy saved last. Practice answers go through QBankKit's `AttemptQueue`: saved on the phone first,
 /// sent oldest first, and sent again until the server has them, which is safe because every answer
-/// carries its own `clientAttemptId`. Exams never use this: they start, take answers and end on
-/// the server, so they need a connection.
+/// carries its own `clientAttemptId`. Exams start, take answers and end on the server, so they need
+/// a connection.
 @Observable
 final class OfflineStore {
     let accountID: String
@@ -171,11 +172,15 @@ final class OfflineStore {
     }
 
     /// Saves every course and topic she studies on Home with its sets and questions, so any set can
-    /// be practiced without signal, not only the ones she opened. Runs in the background, at most
-    /// every few minutes unless `force`. Sets already saved are not loaded again: a set's questions
-    /// never change, a new version of a set is a new set. One is only when its row says she has got
-    /// further, or begun again, elsewhere, so without signal it opens at the place the row promises.
-    /// While answers wait, the copy stays: it counts them, and the server does not have them yet.
+    /// be practiced without signal, not only the ones she opened. With each it saves what its exams
+    /// and Review need: its exam banks' sets, its exam pools, its Exam setup and its Review list.
+    ///
+    /// Runs in the background, at most every few minutes unless `force`. The pools, the setup and
+    /// the list change as she studies, so each save reads them again. A saved set is not loaded
+    /// again, since its questions never change (a new version of a set is a new set), unless it moved
+    /// to another folder, or it is a practice set whose row says she has got further, or begun again,
+    /// elsewhere, so without signal it opens at the place the row promises. While answers wait, a
+    /// practice set's copy stays: it counts them, and the server does not have them yet.
     func saveCourses(in catalog: Catalog, force: Bool = false) {
         guard !isClosed, saving == nil, connection.isOnline else { return }
         if !force, let coursesSavedAt, now().timeIntervalSince(coursesSavedAt) < Self.saveInterval { return }
@@ -197,66 +202,107 @@ final class OfflineStore {
         await saving?.value
     }
 
-    /// - Returns: Whether every course was saved.
+    /// - Returns: Whether every course was saved, with everything of it.
     private func saveAll(_ ids: [String]) async -> Bool {
         var listedSets: Set<String> = []
         var complete = true
-        for id in ids {
-            guard !Task.isCancelled else { return false }
-            let detail: CourseDetail
-            do {
-                detail = try await client.course(id: id)
-            } catch {
-                if Self.fallsBackToSaved(error) || error.needsSignIn { return false }
-                complete = false
-                continue
-            }
-            guard !Task.isCancelled else { return false }
-            try? await cache.store(detail, for: .course(id), savedAt: now())
-            for set in detail.folders.flatMap(\.sets) {
-                guard !Task.isCancelled else { return false }
-                listedSets.insert(set.id)
-                if let saved = try? await cache.value(for: .practiceSet(set.id)), saved.savedAt >= set.importedAt,
-                    !waiting.isEmpty || Self.copy(saved.value, matches: set)
-                {
+        do {
+            for id in ids {
+                let course = try await save(.course(id)) { () async throws(QBankError) in try await client.course(id: id) }
+                guard let course else {
+                    complete = false
                     continue
                 }
-                do {
-                    let practice = try await client.practiceSet(id: set.id)
-                    guard !Task.isCancelled else { return false }
-                    try? await cache.store(practice, for: .practiceSet(set.id), savedAt: now())
-                } catch {
-                    if Self.fallsBackToSaved(error) || error.needsSignIn { return false }
-                    complete = false
+                for folder in course.folders {
+                    for row in folder.sets {
+                        listedSets.insert(row.id)
+                        if let saved = await saved(.practiceSet(row.id)), saved.savedAt >= row.importedAt,
+                            !waiting.isEmpty || Self.copy(saved.value, matches: row, in: folder)
+                        {
+                            continue
+                        }
+                        if try await saveSet(row.id) == nil { complete = false }
+                    }
+                    for row in folder.examSets {
+                        listedSets.insert(row.id)
+                        if let saved = await saved(.practiceSet(row.id)), Self.copy(saved.value, isFiledIn: folder) { continue }
+                        if try await saveSet(row.id) == nil { complete = false }
+                    }
                 }
+                let pools = try await save(.examPools(courseID: id)) { () async throws(QBankError) in try await client.examPools(courseID: id) }
+                let setup = try await save(.examSetup(courseID: id)) { () async throws(QBankError) in try await client.examSetup(courseID: id) }
+                let review = try await save(.review(courseID: id)) { () async throws(QBankError) in try await client.review(courseID: id) }
+                if pools == nil || setup == nil || review == nil { complete = false }
             }
+        } catch {
+            return false
         }
         if complete {
-            await removeUnlisted(courses: Set(ids), sets: listedSets)
+            await removeUnlisted(courses: ids, sets: listedSets)
         }
         return complete
     }
 
-    /// Whether the copy of a set saved on the phone still says what its row says: the same sitting,
-    /// and the same run when the copy has one.
-    private static func copy(_ copy: PracticeSet, matches row: PracticeSetSummary) -> Bool {
-        copy.sitting?.answeredQuestionIDs.count == row.sitting?.answeredCount && (copy.run == nil || copy.run == row.run)
+    /// Nothing more can be saved now: there is no signal, QBank cannot answer, her session ended, or
+    /// the save was cancelled.
+    private struct SaveStopped: Error {}
+
+    private func saveSet(_ id: String) async throws(SaveStopped) -> PracticeSet? {
+        try await save(.practiceSet(id)) { () async throws(QBankError) in try await client.practiceSet(id: id) }
     }
 
-    /// Forgets courses no longer on Home and sets no longer in a course. While answers wait, their
-    /// sets stay: they name the answers and score them on the phone.
-    private func removeUnlisted(courses: Set<String>, sets: Set<String>) async {
-        guard waiting.isEmpty, let entries = try? await cache.entries() else { return }
-        let coursePrefix = CacheKey<CourseDetail>.course("").name
-        let setPrefix = CacheKey<PracticeSet>.practiceSet("").name
-        for entry in entries {
-            let stale =
-                entry.name.hasPrefix(coursePrefix) && !courses.contains(String(entry.name.dropFirst(coursePrefix.count)))
-                || entry.name.hasPrefix(setPrefix) && !sets.contains(String(entry.name.dropFirst(setPrefix.count)))
-            if stale {
-                try? await cache.remove(named: entry.name)
-            }
+    /// Reads one value from QBank and keeps its copy.
+    ///
+    /// - Returns: The value, or nil when QBank refused this read, so the save goes on without it.
+    private func save<Value: Codable & Sendable>(
+        _ key: CacheKey<Value>,
+        from fetch: () async throws(QBankError) -> Value
+    ) async throws(SaveStopped) -> Value? {
+        guard !Task.isCancelled else { throw SaveStopped() }
+        let value: Value
+        do {
+            value = try await fetch()
+        } catch {
+            if Self.fallsBackToSaved(error) || error.needsSignIn { throw SaveStopped() }
+            return nil
         }
+        guard !Task.isCancelled else { throw SaveStopped() }
+        try? await cache.store(value, for: key, savedAt: now())
+        return value
+    }
+
+    /// Whether the copy of a practice set saved on the phone still says what its folder and row say:
+    /// the same folder, the same sitting, and the same run when the copy has one.
+    private static func copy(_ copy: PracticeSet, matches row: PracticeSetSummary, in folder: Folder) -> Bool {
+        Self.copy(copy, isFiledIn: folder) && copy.sitting?.answeredQuestionIDs.count == row.sitting?.answeredCount
+            && (copy.run == nil || copy.run == row.run)
+    }
+
+    /// Whether the saved copy of a set names the folder that lists it now, or, saved from a server
+    /// older than folders, none.
+    private static func copy(_ copy: PracticeSet, isFiledIn folder: Folder) -> Bool {
+        copy.folderID == nil || copy.folderID == folder.id
+    }
+
+    /// Forgets courses no longer on Home, with their exam pools, Exam setup and Review lists, and
+    /// sets no longer in a course. While anything waits, it all stays: the sets name the waiting
+    /// answers and score them on the phone.
+    private func removeUnlisted(courses: [String], sets: Set<String>) async {
+        guard waiting.isEmpty, let entries = try? await cache.entries() else { return }
+        let listed = Set(courses.flatMap(Self.names(ofCourse:)) + sets.map { CacheKey<PracticeSet>.practiceSet($0).name })
+        // Every name that is one course's or one set's starts as these do, with its id after.
+        let prefixes = Self.names(ofCourse: "") + [CacheKey<PracticeSet>.practiceSet("").name]
+        for entry in entries where !listed.contains(entry.name) && prefixes.contains(where: entry.name.hasPrefix) {
+            try? await cache.remove(named: entry.name)
+        }
+    }
+
+    /// The names a save keeps one course under.
+    private static func names(ofCourse id: String) -> [String] {
+        [
+            CacheKey<CourseDetail>.course(id).name, CacheKey<CourseExamPools>.examPools(courseID: id).name,
+            CacheKey<ExamSetup>.examSetup(courseID: id).name, CacheKey<ReviewList>.review(courseID: id).name,
+        ]
     }
 
     /// The courses saved on the phone, in Home's order.

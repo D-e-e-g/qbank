@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000501",
@@ -89,9 +89,9 @@
         ],
         "pool": "wrong"
       },
-      "createdAt": "2026-11-29 03:03:37.577-05",
-      "updatedAt": "2026-11-29 03:03:37.615-05",
-      "finishedAt": "2026-11-29 03:03:37.615-05",
+      "createdAt": "2026-11-30 19:06:23.677-05",
+      "updatedAt": "2026-11-30 19:06:23.709-05",
+      "finishedAt": "2026-11-30 19:06:23.709-05",
       "failure": null,
       "warnings": [],
       "usage": {

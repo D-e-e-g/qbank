@@ -1,0 +1,92 @@
+{
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "request": {
+    "method": "GET",
+    "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000802",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "id": "5e700000-0000-4000-8000-000000000802",
+      "courseId": "c0000000-0000-4000-8000-000000000801",
+      "title": "Week 1 exam bank",
+      "weekLabel": "Week 1",
+      "folderId": "f0000000-0000-4000-8000-000000000801",
+      "kind": "exam",
+      "questions": [
+        {
+          "id": "00000000-0000-4000-8023-000000000005",
+          "publicId": "E1",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented exam topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented exam stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
+          "body": {
+            "twinOf": "Q1",
+            "options": [
+              {
+                "t": "Right",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong",
+                "why": "No."
+              },
+              {
+                "t": "Also wrong",
+                "why": "No."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": []
+        },
+        {
+          "id": "00000000-0000-4000-8023-000000000006",
+          "publicId": "E2",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented exam topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented exam stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
+          "body": {
+            "twinOf": "Q2",
+            "options": [
+              {
+                "t": "Right",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong",
+                "why": "No."
+              },
+              {
+                "t": "Also wrong",
+                "why": "No."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": []
+        }
+      ],
+      "run": "new",
+      "sitting": null
+    }
+  }
+}

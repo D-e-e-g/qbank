@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "0c1df0051099818db12920f7b1d22a035a495dc5",
+  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
   "request": {
     "method": "GET",
     "path": "/api/session",
@@ -27,7 +27,7 @@
           "password"
         ]
       },
-      "expiresAt": "2028-01-03T08:03:04.656Z"
+      "expiresAt": "2028-01-05T00:06:06.346Z"
     }
   }
 }

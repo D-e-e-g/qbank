@@ -32,6 +32,15 @@ extension CacheKey where Value == ReviewList {
     public static func review(courseID: String) -> CacheKey { CacheKey("review-\(courseID)") }
 }
 
+extension CacheKey where Value == ExamSetup {
+    /// A course's Exam setup as read with no folder ticked, so it holds no `preview`.
+    public static func examSetup(courseID: String) -> CacheKey { CacheKey("exam-setup-\(courseID)") }
+}
+
+extension CacheKey where Value == CourseExamPools {
+    public static func examPools(courseID: String) -> CacheKey { CacheKey("exam-pools-\(courseID)") }
+}
+
 /// A cached value and when it was saved, for the "Saved 7:40" badge.
 public struct Cached<Value: Sendable>: Sendable {
     public let value: Value
