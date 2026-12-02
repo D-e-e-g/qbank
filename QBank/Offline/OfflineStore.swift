@@ -53,8 +53,10 @@ nonisolated struct SavedCourse: Identifiable, Equatable, CourseNaming {
 /// copy saved last. Practice answers go through QBankKit's `AttemptQueue`: saved on the phone first,
 /// sent oldest first, and sent again until the server has them, which is safe because every answer
 /// carries its own `clientAttemptId`. A Review list is shown with the waiting answers counted in,
-/// and without a connection a Review run is built here from that list and the saved sets. Exams
-/// start, take answers and end on the server, so they need a connection.
+/// and without a connection a Review run is built here from that list and the saved sets. An exam
+/// taken on the phone (`PhoneExams`) is written to its file at Start and after every answer, joins
+/// the same queue when it ends, and goes up whole under the id it got at Start; its file stays until
+/// QBank has it.
 @Observable
 final class OfflineStore {
     let accountID: String
@@ -64,6 +66,14 @@ final class OfflineStore {
     /// Answers QBank refused while they were being sent, so they were not saved. Kept until she
     /// dismisses them or the app closes.
     private(set) var notSaved: [RefusedAttempt] = []
+    /// Every exam taken on this phone that QBank does not have yet, oldest first: open, waiting to
+    /// send, or refused. Each reads as it stands now, so one whose time ran out reads as a timeout.
+    private(set) var phoneExams: [PhoneExam] = []
+    /// Finished exams waiting to be sent, oldest first.
+    private(set) var waitingExams: [PendingExam]
+    /// Exams QBank refused while they were being sent. Each stays readable on the phone until she
+    /// dismisses it.
+    private(set) var notSavedExams: [RefusedExam] = []
     /// Goes up each time a send delivers answers, so screens reload the server's counts.
     private(set) var deliveries = 0
     /// Goes up each time the saved courses change.
@@ -74,6 +84,8 @@ final class OfflineStore {
     let problem: String?
     /// False when the phone cannot keep answers in a file: they wait only until the app closes.
     let keepsAnswers: Bool
+    /// The exams taken on this phone, each in its own file.
+    let exams: PhoneExams
 
     private let client: QBankClient
     private let connection: Connection
@@ -91,6 +103,8 @@ final class OfflineStore {
     /// The last change to a saved Review list, which the next one waits for.
     @ObservationIgnored private var changingReview: Task<Void, Never>?
     @ObservationIgnored private var coursesSavedAt: Date?
+    /// Exams QBank refused since the app opened, so they are not sent again until the next launch.
+    @ObservationIgnored private var refusedExamIDs: Set<String> = []
     /// Set once she signs out or her session ends: nothing more is sent or saved.
     @ObservationIgnored private var isClosed = false
 
@@ -113,26 +127,38 @@ final class OfflineStore {
         self.cache = storage.cache
         self.now = now
         self.sleep = sleep
+        exams = PhoneExams(store: storage.exams, now: now)
         let queue: AttemptQueue
         if let opened = try? AttemptQueue(store: storage.pending, sender: client, now: now) {
             queue = opened
-            waiting = (try? storage.pending.load())?.compactMap(\.answer) ?? []
+            let items = (try? storage.pending.load()) ?? []
+            waiting = items.compactMap(\.answer)
+            waitingExams = items.compactMap(\.exam)
             problem = nil
             keepsAnswers = true
         } else if storage.setAsideUnreadableAnswers(), let fresh = try? AttemptQueue(store: storage.pending, sender: client, now: now) {
             // Written by a version that saved answers differently: kept aside rather than deleted.
+            // An exam taken on the phone still has its own file, so it joins the new queue again.
             queue = fresh
             waiting = []
+            waitingExams = []
             problem = "Some answers waiting on this \(Device.model) could not be read, so they cannot be sent. New answers are saved as usual."
             keepsAnswers = true
         } else {
             // Answers she makes now still wait, in memory until the app closes.
             queue = Self.queueInMemory(sender: client, now: now)
             waiting = []
+            waitingExams = []
             problem = "This \(Device.model) cannot save answers right now. Answers you give without a connection wait only until the app closes."
             keepsAnswers = false
         }
         self.queue = queue
+        let at = now()
+        phoneExams = ((try? storage.exams.exams()) ?? []).map { exam in
+            var read = exam
+            read.settle(at: at)
+            return read
+        }
     }
 
     private static func queueInMemory(sender: QBankClient, now: @escaping @Sendable () -> Date) -> AttemptQueue {
@@ -415,13 +441,24 @@ final class OfflineStore {
         retry = nil
         isSending = true
         let task = Task {
+            await queueEndedExams()
             let report = await queue.flush()
             let accepted = report.refused.filter { Self.wasAccepted($0.error) }
             // Before they stop counting as waiting, so no screen reads a list without them.
             await countInSavedReviews(sent: report.sent, accepted: accepted.map(\.attempt))
             waiting = await queue.pending
             notSaved.append(contentsOf: report.refused.filter { !Self.wasAccepted($0.error) })
-            if !report.sent.isEmpty || !accepted.isEmpty {
+            // QBank has these exams now, or took one with a reply the app cannot read: the phone's
+            // copy goes. One it refused stays readable until she dismisses it.
+            let deliveredExams = report.sentExams.map(\.exam.id) + report.refusedExams.filter { Self.wasAccepted($0.error) }.map(\.exam.id)
+            for id in deliveredExams {
+                try? await exams.remove(examID: id)
+            }
+            let refusedExams = report.refusedExams.filter { !Self.wasAccepted($0.error) }
+            refusedExamIDs.formUnion(refusedExams.map(\.exam.id))
+            notSavedExams.append(contentsOf: refusedExams)
+            await readExams()
+            if !report.sent.isEmpty || !accepted.isEmpty || !deliveredExams.isEmpty {
                 deliveries += 1
             }
             isSending = false
@@ -433,16 +470,117 @@ final class OfflineStore {
         return await task.value
     }
 
-    /// Clears the list of answers QBank refused, once she has seen it.
-    func dismissNotSaved() {
+    /// Clears the list of answers and exams QBank refused, once she has seen it. A refused exam
+    /// leaves the phone with it.
+    func dismissNotSaved() async {
+        let refused = notSavedExams
         notSaved.removeAll()
+        notSavedExams.removeAll()
+        for exam in refused {
+            try? await exams.remove(examID: exam.exam.id)
+        }
+        await readExams()
     }
 
-    /// Sends in the background when answers wait and the phone is online, such as at launch or
-    /// when the app comes back to the front.
+    /// Sends in the background when answers or exams wait and the phone is online, such as at
+    /// launch or when the app comes back to the front.
     func sendIfWaiting() {
-        guard !isClosed, !waiting.isEmpty, sending == nil, connection.isOnline else { return }
+        guard !isClosed, sending == nil, connection.isOnline else { return }
+        guard !waiting.isEmpty || !waitingExams.isEmpty || phoneExams.contains(where: isUnqueuedEnded) else { return }
         Task { await send() }
+    }
+
+    // MARK: Exams on the phone
+
+    /// The exam taken on this phone with this id, as it stands now, or nil when there is none.
+    func phoneExam(id: String) async -> PhoneExam? {
+        try? await exams.exam(id: id)
+    }
+
+    /// Whether an exam with this id is taken on this phone and QBank does not have it yet.
+    func holds(examID: String) -> Bool {
+        phoneExams.contains { $0.id == examID }
+    }
+
+    /// Whether this exam waits on the phone to be sent: it ended, and QBank neither has it nor refused it.
+    func isWaitingToSend(examID: String) -> Bool {
+        !refusedExamIDs.contains(examID) && phoneExams.contains { $0.id == examID && $0.finishedAt != nil }
+    }
+
+    /// Why QBank refused this exam, when it did since the app opened.
+    func refusal(examID: String) -> RefusedExam? {
+        notSavedExams.first { $0.exam.id == examID }
+    }
+
+    /// Draws an exam from the saved copy and writes it before it starts (`PhoneExams.start`). An
+    /// open exam on the phone it `replaces` ends as left, and joins the queue.
+    func startExam(
+        courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool, sets: [PracticeSet], replaces: Bool
+    ) async throws(PhoneExamError) -> PhoneExam {
+        guard !isClosed else { throw .storage(StorageError(operation: "save the exam", reason: "signed out")) }
+        let started: Result<PhoneExam, PhoneExamError>
+        do {
+            started = .success(
+                try await exams.start(courseCode: courseCode, courseTitle: courseTitle, pools: pools, folderIDs: folderIDs, pool: pool, sets: sets, replaces: replaces))
+        } catch {
+            started = .failure(error)
+        }
+        // Also after a failed start: one that replaced an open exam may have ended it.
+        await examsChanged()
+        return try started.get()
+    }
+
+    /// Scores her answer and writes the exam with it before it counts (`PhoneExams.answer`).
+    @discardableResult
+    func answerExam(
+        examID: String, questionID: String, response: AnswerResponse, shuffle: Layout?, guessed: Bool, clientAttemptID: String
+    ) async throws(PhoneExamError) -> Score {
+        guard !isClosed else { throw .storage(StorageError(operation: "save the exam", reason: "signed out")) }
+        let score = try await exams.answer(
+            examID: examID, questionID: questionID, response: response, shuffle: shuffle, guessed: guessed, clientAttemptID: clientAttemptID)
+        await readExams()
+        return score
+    }
+
+    /// Ends the exam, writes its end, and puts it in the queue to send, behind what already waits.
+    func finishExam(examID: String, reason: ExamEndReason) async throws(PhoneExamError) -> PhoneExam {
+        guard !isClosed else { throw .storage(StorageError(operation: "save the exam", reason: "signed out")) }
+        let ended = try await exams.finish(examID: examID, reason: reason)
+        await examsChanged()
+        return ended
+    }
+
+    /// An exam started, ended or ran out of time: the ended ones join the queue, the lists are read
+    /// again, and what waits goes when QBank can be reached.
+    func examsChanged() async {
+        guard !isClosed else { return }
+        await queueEndedExams()
+        await readExams()
+        sendIfWaiting()
+    }
+
+    /// Puts in the queue every exam on the phone that has ended but is not in it: one that ended
+    /// while the app was closed (its time ran out), or whose place in the queue could not be
+    /// written. One QBank refused since the app opened is left out until she dismisses it.
+    private func queueEndedExams() async {
+        guard let kept = try? await exams.exams() else { return }
+        let queued = Set(await queue.pendingExams.map(\.id))
+        for exam in kept where !queued.contains(exam.id) && !refusedExamIDs.contains(exam.id) {
+            guard let record = exam.record else { continue }
+            _ = try? await queue.enqueue(examID: exam.id, record)
+        }
+        waitingExams = await queue.pendingExams
+    }
+
+    private func readExams() async {
+        if let kept = try? await exams.exams() {
+            phoneExams = kept
+        }
+        waitingExams = await queue.pendingExams
+    }
+
+    private func isUnqueuedEnded(_ exam: PhoneExam) -> Bool {
+        exam.finishedAt != nil && !refusedExamIDs.contains(exam.id) && !waitingExams.contains { $0.id == exam.id }
     }
 
     /// The phone's network came or went.

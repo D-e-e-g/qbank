@@ -1083,7 +1083,7 @@ final class AppModel {
         offline?.stop()
         let store = OfflineStore(accountID: account.id, client: client, connection: connection, storage: storage.open(account.id))
         offline = store
-        store.sendIfWaiting()
+        Task { await store.examsChanged() }
     }
 
     /// The model the app starts with, taking the App Store's Cloud updates from launch on. Debug builds

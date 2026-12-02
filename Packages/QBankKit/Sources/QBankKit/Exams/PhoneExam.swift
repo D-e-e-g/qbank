@@ -188,6 +188,25 @@ public struct PhoneExam: Codable, Sendable, Equatable, Identifiable {
         return try view.decode(Exam.self)
     }
 
+    /// Its row in her exam history at `now`, in the server's shape, with its score once it has ended.
+    public func summary(at now: Date) throws -> ExamSummary {
+        var read = self
+        read.settle(at: now)
+        let result = try read.resultJSON()?.decode(ExamResult.self)
+        let view: JSONValue = .object([
+            "id": .string(id), "courseId": .string(courseID), "weeks": .array(weeks.map(JSONValue.string)),
+            "folderIds": .array(folderIDs.map(JSONValue.string)), "courseExamId": .null, "pool": .string(pool.rawValue),
+            "practiceWeeks": practiceWeeks.map { .array($0.map(JSONValue.string)) } ?? .null, "questionCount": .int(items.count),
+            "timeLimitSeconds": .int(timeLimitSeconds), "startedAt": .string(QBankJSON.formatDate(startedAt)),
+            "endsAt": .string(QBankJSON.formatDate(endsAt)), "status": .string(read.status(at: now).rawValue),
+            "finishedAt": read.finishedAt.map { .string(QBankJSON.formatDate($0)) } ?? .null, "endReason": read.endReason.map { .string($0.rawValue) } ?? .null,
+            "answeredCount": .int(answers.count), "fullyRight": result.map { .int($0.fullyRight) } ?? .null,
+            "points": result.map { .int($0.points) } ?? .null, "maxPoints": result.map { .int($0.maxPoints) } ?? .null,
+            "minutesUsed": result.map { .int($0.minutesUsed) } ?? .null,
+        ])
+        return try view.decode(ExamSummary.self)
+    }
+
     /// The exam as `PUT /api/exams/{id}` takes it, once its end is recorded; nil before. One whose
     /// time ran out while nothing ended it needs `settle(at:)` first, as `PhoneExams` reads it.
     public var record: ExamRecord? {

@@ -3,7 +3,7 @@ import QBankKit
 import SwiftUI
 
 /// A notice that a screen works from what is saved on the phone: "No connection", "Saved on this
-/// phone", "Exams need a connection". A dashed card, the way the design draws something that is
+/// phone", "Waiting to send". A dashed card, the way the design draws something that is
 /// not there yet.
 struct OfflineBanner: View {
     let title: String
@@ -72,11 +72,45 @@ extension OfflineBanner {
         message: "Bringing back what you deleted happens on the server. Try again when you are back online."
     )
 
-    /// Exams start and end on the server, so they need a connection.
+    /// For an account whose exams start and end on the server only.
     static let examsNeedConnection = OfflineBanner(
         title: "Exams need a connection",
-        message: "An exam starts and ends on the server, so the timer is fair and the questions stay unseen. Practice works offline."
+        message: "An exam starts and ends on QBank. Practice works offline."
     )
+
+    /// Exam setup working from the copy saved on the phone: the exam runs here and is sent later.
+    static func examOnPhone(phoneIsOnline: Bool) -> OfflineBanner {
+        OfflineBanner(
+            title: phoneIsOnline ? "QBank cannot be reached" : "No connection",
+            message: "This exam runs on this \(Device.noun) and sends when you are back online."
+        )
+    }
+
+    /// Without a connection, for a course whose exams were never saved on the phone.
+    static func examNotSaved(_ container: String) -> OfflineBanner {
+        OfflineBanner(
+            title: "Exams need a connection",
+            message: "This \(container)’s exams are not saved on this \(Device.noun) yet. Open it once with a connection, and its exams run here too."
+        )
+    }
+
+    /// An exam result scored on the phone that QBank does not have yet.
+    static func examWaiting(_ container: String) -> OfflineBanner {
+        OfflineBanner(
+            title: "Waiting to send",
+            message: "Scored on this \(Device.noun). QBank checks it and adds it to your account when you are back online. Review and your \(container) numbers update then.",
+            systemImage: "arrow.up.circle"
+        )
+    }
+
+    /// An exam result scored on the phone that QBank refused.
+    static func examNotSaved(reason: String) -> OfflineBanner {
+        OfflineBanner(
+            title: "Not saved",
+            message: "QBank refused this exam: \(reason) The result stays on this \(Device.noun) until you dismiss it in Saved for offline.",
+            systemImage: "exclamationmark.triangle"
+        )
+    }
 }
 
 /// How old the copy on the phone is: "Saved 7:40 AM", on a course shown without a connection.
@@ -88,14 +122,16 @@ struct SavedBadge: View {
     }
 }
 
-/// "3 waiting to send": answers on the phone that QBank does not have yet. One text with the
-/// arrow inside it, so a toolbar shows the words and not only the icon.
+/// "3 waiting to send", "1 exam and 3 answers waiting to send": what is on the phone that QBank
+/// does not have yet. One text with the arrow inside it, so a toolbar shows the words and not only
+/// the icon.
 struct WaitingLabel: View {
-    let count: Int
+    let answers: Int
+    var exams = 0
 
     var body: some View {
-        Text("\(Image(systemName: "arrow.up.circle")) \(Wording.waitingToSend(count))")
-            .accessibilityLabel(Wording.waitingToSend(count))
+        Text("\(Image(systemName: "arrow.up.circle")) \(Wording.waitingToSend(answers, exams: exams))")
+            .accessibilityLabel(Wording.waitingToSend(answers, exams: exams))
     }
 }
 

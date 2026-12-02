@@ -26,8 +26,10 @@ struct ExamView: View {
     var body: some View {
         Group {
             if model.isEnded, let exam = model.exam, let result = exam.result {
-                ExamResultView(exam: exam, result: result, kind: kind, close: close)
-                    .transition(.opacity)
+                ExamResultView(
+                    exam: exam, result: result, kind: kind, isWaitingToSend: model.isWaitingToSend, notSavedReason: model.notSavedReason, close: close
+                )
+                .transition(.opacity)
             } else {
                 runner
             }
@@ -43,6 +45,10 @@ struct ExamView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await model.resync() }
+        }
+        .onChange(of: model.isHeldOnPhone) {
+            // Sent: QBank's result takes the place of the phone's.
+            if !model.isHeldOnPhone { Task { await model.readSent() } }
         }
         .onChange(of: model.canEnd) {
             // Time ran out or the exam ended elsewhere while she was asked: nothing is left to end.

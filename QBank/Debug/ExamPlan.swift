@@ -4,8 +4,8 @@ import QBankKit
 
 /// The fake server's `planExam`: how many questions an exam over the ticked folders takes from each,
 /// and its time. It is QBankKit's own `ExamPlanner`, the port of the server's rules that the on-phone
-/// bank answers with, so a UI test sees the exams the server would give. The app shows the plan the
-/// server sends; only the fake, playing the server, works it out.
+/// bank answers with, so a UI test sees the exams the server would give. Online, the app shows the
+/// plan the server sends; it works one out itself only for an exam it draws on the phone.
 nonisolated struct ExamPlan: Equatable {
     /// A ticked folder with the questions it holds.
     struct Pool: Equatable {

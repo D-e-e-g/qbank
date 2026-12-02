@@ -95,6 +95,14 @@ public struct ExamPreview: Codable, Sendable, Equatable {
         /// How many of them the exam takes.
         public let drawn: Int
         public let source: ExamSetup.Week.Source
+
+        public init(id: String, name: String, questionCount: Int, drawn: Int, source: ExamSetup.Week.Source) {
+            self.id = id
+            self.name = name
+            self.questionCount = questionCount
+            self.drawn = drawn
+            self.source = source
+        }
     }
 
     /// In the course's order. A folder that holds no question in the pool is left out.
@@ -105,6 +113,13 @@ public struct ExamPreview: Codable, Sendable, Equatable {
     /// The folders without an exam bank, so the exam draws their practice questions. Nil when the
     /// course has no exam bank at all.
     public let practiceWeeks: [String]?
+
+    public init(folders: [Folder], questionCount: Int, timeLimitSeconds: Int, practiceWeeks: [String]?) {
+        self.folders = folders
+        self.questionCount = questionCount
+        self.timeLimitSeconds = timeLimitSeconds
+        self.practiceWeeks = practiceWeeks
+    }
 }
 
 /// `GET /api/courses/{id}/exams`: the folder picker, her running exam, and her ended exams.

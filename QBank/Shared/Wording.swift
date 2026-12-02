@@ -47,9 +47,23 @@ nonisolated enum Wording {
         "Saved \(time(date, now: now))"
     }
 
-    /// Answers on the phone that QBank does not have yet: "3 waiting to send".
-    static func waitingToSend(_ count: Int) -> String {
-        "\(count) waiting to send"
+    /// Answers on the phone that QBank does not have yet: "3 waiting to send". With finished exams
+    /// among them, each kind is named: "1 exam and 3 answers waiting to send".
+    static func waitingToSend(_ answers: Int, exams: Int = 0) -> String {
+        guard exams > 0 else { return "\(answers) waiting to send" }
+        return "\(unsent(answers: answers, exams: exams)) waiting to send"
+    }
+
+    /// "1 exam and 3 answers", "2 exams", "3 answers": what is on the phone that QBank does not have.
+    static func unsent(answers: Int, exams: Int) -> String {
+        [exams > 0 ? count(exams, "exam") : nil, answers > 0 || exams == 0 ? count(answers, "answer") : nil].compactMap(\.self).joined(separator: " and ")
+    }
+
+    /// What signing out deletes from this phone: "1 exam and 3 answers have not reached QBank yet.
+    /// Signing out deletes them from this iPhone."
+    @MainActor static func signOutDeletes(answers: Int, exams: Int) -> String {
+        let one = answers + exams == 1
+        return "\(unsent(answers: answers, exams: exams)) \(one ? "has" : "have") not reached QBank yet. Signing out deletes \(one ? "it" : "them") from this \(Device.noun)."
     }
 
     /// When a group of waiting answers was given: "answered 8:02 AM", "answered 8:02 to 8:06 AM".

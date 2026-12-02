@@ -43,7 +43,13 @@ struct ExamSetupView: View {
                     Text(Wording.line(model.course))
                         .qbankFont(.subheadline)
                         .foregroundStyle(.qbank(.text2))
-                    if model.needsConnection {
+                    if let onPhone = model.onPhone {
+                        OfflineBanner.examOnPhone(phoneIsOnline: onPhone.reason == .unreachable)
+                            .accessibilityIdentifier("exam.onPhone")
+                    } else if model.isNotSaved, model.needsConnection {
+                        OfflineBanner.examNotSaved(model.words.container)
+                            .accessibilityIdentifier("exam.needsConnection")
+                    } else if model.needsConnection {
                         OfflineBanner.examsNeedConnection
                             .accessibilityIdentifier("exam.needsConnection")
                     }
@@ -96,6 +102,16 @@ struct ExamSetupView: View {
         ) {
             open { await model.startReplacing() }
         }
+        .confirmSheet(
+            isPresented: $model.asksToStartOnPhone,
+            title: "QBank cannot be reached",
+            message: model.startOnPhoneMessage,
+            confirm: "Start on this \(Device.noun)",
+            isDestructive: false,
+            identifier: "exam.startOnPhoneSheet"
+        ) {
+            open { await model.startOnPhoneInstead() }
+        }
         .fullScreenCover(item: $running, onDismiss: closed) { route in
             ExamView(app: app, examID: route.id, kind: model.course.kind) { how in
                 exit = how
@@ -118,7 +134,7 @@ struct ExamSetupView: View {
                 twinJobs(jobs)
             }
             if !setup.folders.isEmpty {
-                pastExams(setup.exams)
+                pastExams
             }
         } else if model.problem == nil, !model.needsConnection {
             Loading(title: "Loading the exam setup")
@@ -311,17 +327,30 @@ struct ExamSetupView: View {
         }
     }
 
-    private func pastExams(_ exams: [ExamSummary]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    /// Her exams on this phone that QBank does not have yet first, with their tag, then those QBank has.
+    private var pastExams: some View {
+        let onPhone = model.phonePastExams
+        let exams = model.serverPastExams
+        let deletes = !model.needsConnection && !model.isOnPhone && !exams.isEmpty
+        return VStack(alignment: .leading, spacing: 6) {
             QBankSectionHeader("Past exams")
                 .padding(.horizontal, QBankSpacing.space5)
-            if exams.isEmpty {
+            if exams.isEmpty && onPhone.isEmpty {
                 EmptyCard(
                     message: "Exams you finish show up here with their scores.",
                     systemImage: "timer"
                 )
             } else {
-                QBankListGroup(footer: !model.needsConnection ? "Touch and hold an exam to delete it." : nil) {
+                QBankListGroup(footer: deletes ? "Touch and hold an exam to delete it." : nil) {
+                    ForEach(onPhone, id: \.exam.id) { row in
+                        Button {
+                            running = ExamRoute(id: row.exam.id)
+                        } label: {
+                            PastExamRow(exam: row.exam, tag: row.tag)
+                        }
+                        .buttonStyle(.qbankRow)
+                        .accessibilityIdentifier("exam.past.\(row.exam.id)")
+                    }
                     ForEach(exams) { exam in
                         Button {
                             running = ExamRoute(id: exam.id)
@@ -329,7 +358,7 @@ struct ExamSetupView: View {
                             PastExamRow(exam: exam)
                         }
                         .buttonStyle(.qbankRow)
-                        .deletable("exam", isEnabled: !model.needsConnection) {
+                        .deletable("exam", isEnabled: deletes) {
                             app.frozen.perform { deleting = DeleteRequest(target: .exam(id: exam.id)) }
                         }
                         .accessibilityIdentifier("exam.past.\(exam.id)")
@@ -458,9 +487,11 @@ private struct TwinJobRow: View {
     }
 }
 
-/// A past exam: its folders and date, its minutes and kind, and how many were fully right.
+/// A past exam: its folders and date, its minutes and kind, and how many were fully right. One
+/// still on this phone says so: "Waiting to send".
 struct PastExamRow: View {
     let exam: ExamSummary
+    var tag: String?
 
     var body: some View {
         HStack(spacing: QBankSpacing.space4) {
@@ -471,6 +502,10 @@ struct PastExamRow: View {
                 Text(exam.hasEnded ? exam.pastLine : "\(exam.answeredCount) of \(exam.questionCount) answered")
                     .qbankFont(.footnote)
                     .foregroundStyle(.qbank(.text3))
+                if let tag {
+                    QBankTintedLabel(tag, systemImage: tag == "Not saved" ? "exclamationmark.triangle" : "arrow.up.circle", tone: tag == "Not saved" ? .neutral : .tint, size: .small)
+                        .padding(.top, QBankSpacing.space1)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(exam.hasEnded ? exam.scoreText : "Resume")

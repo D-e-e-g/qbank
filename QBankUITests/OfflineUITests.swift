@@ -1,9 +1,9 @@
 import XCTest
 
 /// Slice 1e end to end: the app loses its connection, keeps working from what it saved, keeps the
-/// answers on the phone through a relaunch, and sends them when the connection is back. The fake
-/// server of the Debug launch seam stands in for QBank, and the test turns its network off and on.
-/// Invented courses and accounts only.
+/// answers on the phone through a relaunch, and sends them when the connection is back. An exam
+/// runs on the phone the same way and is sent whole. The fake server of the Debug launch seam
+/// stands in for QBank, and the test turns its network off and on. Invented courses and accounts only.
 final class OfflineUITests: XCTestCase {
     private static let set = "Anxiety, Panic, and Anxiolytics"
 
@@ -88,12 +88,13 @@ final class OfflineUITests: XCTestCase {
         waitForLabel(week3, containing: "3 of 31 answered")
         goBack(app, from: "Exam 2")
 
-        // Exams start and end on the server.
+        // An exam can start on the phone, from what is saved.
         XCTAssertTrue(app.navigationBars["NURS 310"].appears(timeout: 5))
         tapVisible(app.buttons["course.tile.exam"], in: app)
-        XCTAssertTrue(app.descendants(matching: .any)["exam.needsConnection"].appears(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Exams need a connection"].exists)
-        attach(app, "1e-3 exams need a connection")
+        XCTAssertTrue(app.descendants(matching: .any)["exam.onPhone"].appears(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No connection"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["exam.needsConnection"].exists)
+        attach(app, "1e-3 exam setup, on this phone")
         goBack(app, from: "Exam")
 
         // Home says what it shows and what waits.
@@ -245,6 +246,105 @@ final class OfflineUITests: XCTestCase {
         XCTAssertFalse(again.buttons[row].exists)
     }
 
+    /// Without signal, an exam starts on the phone from the saved copy, keeps her answer through a
+    /// force-quit, resumes with the time that is left, and ends with its result waiting to send.
+    /// Back online it goes by itself, and the result is then QBank's.
+    @MainActor
+    func testAnExamWithoutSignalRunsOnThePhoneThroughARelaunchAndSendsWhenBackOnline() throws {
+        let app = launch("signed-in")
+        XCTAssertTrue(app.navigationBars["NURS 310"].appears(timeout: 10))
+        app.tabBars.buttons["Settings"].tap()
+        let savedRow = app.buttons["settings.savedForOffline"]
+        reveal(savedRow, in: app)
+        waitForLabel(savedRow, containing: "2 courses · updated ")
+        app.tabBars.buttons["Home"].tap()
+
+        setNetwork(online: false)
+        XCTAssertTrue(app.descendants(matching: .any)["course.offline"].appears(timeout: 10))
+        tapVisible(app.buttons["course.tile.exam"], in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["exam.onPhone"].appears(timeout: 5))
+        // Week 1 draws from its exam bank, which the phone saved too.
+        let week1 = app.buttons["exam.folder.Week 1"]
+        tapVisible(week1, in: app)
+        let count = app.descendants(matching: .any)["exam.summary.count"]
+        XCTAssertTrue(count.appears(timeout: 5))
+        XCTAssertTrue(count.label.hasPrefix("17 questions"), count.label)
+        attach(app, "exam setup without signal, the plan worked out on the phone")
+        let start = app.buttons["exam.start"]
+        reveal(start, in: app)
+        XCTAssertTrue(start.isEnabled)
+        start.tap()
+
+        XCTAssertTrue(app.buttons["exam.end"].appears(timeout: 10), "the exam runs on the phone")
+        XCTAssertTrue(app.descendants(matching: .any)["exam.timer"].exists)
+        answerOne(app)
+        XCTAssertFalse(app.descendants(matching: .any)["practice.waiting"].exists, "no No connection wait on the phone")
+        attach(app, "exam on the phone, one answered")
+
+        // Force-quit and opened again, still without signal: Exam setup offers Resume.
+        app.terminate()
+        let again = launch("signed-in", keepPhoneData: true, online: false)
+        let card = again.buttons["home.course.NURS 310"]
+        if card.waitForExistence(timeout: 10) { card.tap() }
+        XCTAssertTrue(again.navigationBars["NURS 310"].appears(timeout: 10))
+        tapVisible(again.buttons["course.tile.exam"], in: again)
+        let resume = again.buttons["exam.resume"]
+        XCTAssertTrue(resume.appears(timeout: 10))
+        XCTAssertTrue(resume.label.contains("1 of 17 answered"), resume.label)
+        attach(again, "exam setup after a relaunch, resume")
+        resume.tap()
+        let end = again.buttons["exam.end"]
+        XCTAssertTrue(end.appears(timeout: 10))
+        end.tap()
+        let sure = again.buttons["exam.endSheet.confirm"]
+        XCTAssertTrue(sure.appears(timeout: 5))
+        sure.tap()
+
+        // The result is the phone's, waiting to send.
+        XCTAssertTrue(again.staticTexts["examResult.title"].appears(timeout: 10))
+        XCTAssertTrue(again.descendants(matching: .any)["examResult.waiting"].exists)
+        XCTAssertTrue(again.staticTexts["Waiting to send"].exists)
+        XCTAssertTrue(again.staticTexts["examResult.points"].label.contains("Ended early"))
+        attach(again, "exam result, waiting to send")
+        again.buttons["examResult.done"].tap()
+        let waitingRow = again.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'exam.past.' AND label CONTAINS 'Waiting to send'")).firstMatch
+        XCTAssertTrue(waitingRow.appears(timeout: 5))
+        XCTAssertFalse(resume.exists)
+        reveal(waitingRow, in: again)
+        attach(again, "past exams, waiting to send first")
+
+        // Home and Saved for offline count it.
+        goBack(again, from: "Exam")
+        again.navigationBars["NURS 310"].buttons["Home"].tap()
+        let pill = again.buttons["home.waiting"]
+        XCTAssertTrue(pill.appears(timeout: 5))
+        XCTAssertEqual(pill.label, "1 exam waiting to send")
+        pill.tap()
+        let examRow = again.descendants(matching: .any)["savedForOffline.exam.NURS 310"]
+        XCTAssertTrue(examRow.appears(timeout: 5))
+        XCTAssertTrue(examRow.label.hasPrefix("1 exam, NURS 310 · finished "), examRow.label)
+        attach(again, "saved for offline, an exam waiting to send")
+
+        // Back online, it goes by itself.
+        setNetwork(online: true)
+        XCTAssertTrue(again.descendants(matching: .any)["savedForOffline.nothingWaiting"].appears(timeout: 15))
+        attach(again, "saved for offline, the exam sent")
+        again.navigationBars.buttons["Home"].tap()
+        XCTAssertTrue(pill.disappears(timeout: 10))
+
+        // QBank has it: the fake server, started afresh at the relaunch, lists it and gives its result.
+        again.buttons["home.course.NURS 310"].tap()
+        tapVisible(again.buttons["course.tile.exam"], in: again)
+        let sent = again.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'exam.past.' AND label CONTAINS 'Week 1 · ' AND label CONTAINS 'Ended early'")).firstMatch
+        XCTAssertTrue(sent.appears(timeout: 10))
+        XCTAssertFalse(sent.label.contains("Waiting to send"), sent.label)
+        reveal(sent, in: again)
+        sent.tap()
+        XCTAssertTrue(again.staticTexts["examResult.title"].appears(timeout: 10))
+        XCTAssertFalse(again.descendants(matching: .any)["examResult.waiting"].exists, "the result is QBank's")
+        attach(again, "exam result from QBank")
+    }
+
     // MARK: Helpers
 
     /// From the course screen to its Review list.
@@ -254,6 +354,27 @@ final class OfflineUITests: XCTestCase {
         XCTAssertTrue(tile.appears(timeout: 10))
         tile.tap()
         XCTAssertTrue(app.navigationBars["Review"].appears(timeout: 5))
+    }
+
+    /// Answers the first question it can with its first choice, skipping the formats without one.
+    @MainActor
+    private func answerOne(_ app: XCUIApplication) {
+        let submit = app.buttons["exam.submit"]
+        for _ in 0..<8 {
+            XCTAssertTrue(submit.appears(timeout: 5))
+            let option = app.buttons["practice.option.0"]
+            if option.exists {
+                tapVisible(option, in: app)
+                if submit.isEnabled {
+                    submit.tap()
+                    let strip = app.staticTexts["practice.count"]
+                    XCTAssertTrue(strip.appears(timeout: 5))
+                    return
+                }
+            }
+            app.buttons["exam.skip"].tap()
+        }
+        XCTFail("no question with a first choice")
     }
 
     @MainActor

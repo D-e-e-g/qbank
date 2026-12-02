@@ -61,6 +61,8 @@ nonisolated final class FakeStudy: Sendable {
         var finishedAt: Date?
         var endReason: ExamEndReason?
         var answers: [String: Answer] = [:]
+        /// When it arrived, for an exam taken on the phone and recorded once it was over.
+        var receivedAt: Date?
 
         var endsAt: Date { startedAt.addingTimeInterval(TimeInterval(timeLimitSeconds)) }
 
@@ -341,6 +343,7 @@ nonisolated final class FakeStudy: Sendable {
         }
         if parts.count >= 3, parts[0] == "api", parts[1] == "exams" {
             if parts.count == 3, method == "GET" { return examView(parts[2]) }
+            if parts.count == 3, method == "PUT" { return record(parts[2], body: body) }
             if parts.count == 4, parts[3] == "finish", method == "POST" {
                 let reason = (body["reason"] as? String).flatMap(ExamEndReason.init(rawValue:)) ?? .finished
                 return finish(parts[2], reason: reason)

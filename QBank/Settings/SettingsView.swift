@@ -187,7 +187,7 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settings.connectAgent")
             }
             Button {
-                if app.offline?.waiting.isEmpty == false {
+                if hasUnsent {
                     asksToSignOut = true
                 } else {
                     signOut()
@@ -246,11 +246,10 @@ struct SettingsView: View {
             isPresented: $asksToSignOutEverywhere,
             titleVisibility: .visible
         ) {
-            let isWaiting = app.offline?.waiting.isEmpty == false
-            Button(isWaiting ? "Sign out everywhere and delete" : "Sign out everywhere", role: .destructive, action: signOutEverywhere)
+            Button(hasUnsent ? "Sign out everywhere and delete" : "Sign out everywhere", role: .destructive, action: signOutEverywhere)
             Button("Cancel", role: .cancel) {}
         } message: {
-            if app.offline?.waiting.isEmpty == false {
+            if hasUnsent {
                 Text(waitingWarning)
             }
         }
@@ -288,10 +287,16 @@ struct SettingsView: View {
         isSigningOut || isSigningOutEverywhere
     }
 
-    /// What a sign-out, here or everywhere, deletes from this phone: her answers not yet sent.
+    /// Answers or exams on this phone that QBank does not have yet, which a sign-out deletes. An exam
+    /// counts from its start, before it waits to be sent.
+    private var hasUnsent: Bool {
+        guard let offline = app.offline else { return false }
+        return !offline.waiting.isEmpty || !offline.phoneExams.isEmpty
+    }
+
+    /// What a sign-out, here or everywhere, deletes from this phone: her answers and exams not yet sent.
     private var waitingWarning: String {
-        let waiting = app.offline?.waiting.count ?? 0
-        return "\(Wording.count(waiting, "answer")) \(waiting == 1 ? "has" : "have") not reached QBank yet. Signing out deletes \(waiting == 1 ? "it" : "them") from this \(Device.noun)."
+        Wording.signOutDeletes(answers: app.offline?.waiting.count ?? 0, exams: app.offline?.phoneExams.count ?? 0)
     }
 
     private func signOut() {
@@ -457,7 +462,7 @@ struct SettingsView: View {
     }
 
     private var savedForOffline: some View {
-        let waiting = app.offline?.waiting.count ?? 0
+        let waiting = (app.offline?.waiting.count ?? 0) + (app.offline?.waitingExams.count ?? 0)
         return QBankListGroup(header: "On this \(Device.noun)") {
             NavigationLink(value: SettingsRoute.savedForOffline) {
                 QBankListRow(

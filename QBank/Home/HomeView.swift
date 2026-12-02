@@ -142,19 +142,20 @@ struct HomeView: View {
             addMenu
         }
         .toolbar {
-            if let waiting = app.offline?.waiting.count, waiting > 0 {
+            if let offline = app.offline, !offline.waiting.isEmpty || !offline.waitingExams.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
                     savedForOffline {
-                        WaitingLabel(count: waiting)
+                        WaitingLabel(answers: offline.waiting.count, exams: offline.waitingExams.count)
                     }
                     .accessibilityIdentifier("home.waiting")
                 }
-            } else if let refused = app.offline?.notSaved.count, refused > 0 {
+            } else if let offline = app.offline, !offline.notSaved.isEmpty || !offline.notSavedExams.isEmpty {
+                let refused = offline.notSaved.count + offline.notSavedExams.count
                 ToolbarItem(placement: .topBarTrailing) {
                     savedForOffline {
                         Text("\(Image(systemName: "exclamationmark.circle")) \(refused) not saved")
                             .foregroundStyle(.qbank(.wrong))
-                            .accessibilityLabel("\(Wording.count(refused, "answer")) not saved")
+                            .accessibilityLabel("\(Wording.unsent(answers: offline.notSaved.count, exams: offline.notSavedExams.count)) not saved")
                     }
                     .accessibilityIdentifier("home.notSaved")
                 }

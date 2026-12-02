@@ -208,7 +208,7 @@ struct OfflineStoreTests {
         await store.send()
         #expect(store.notSaved.map(\.attempt.id) == ["a2"], "a 2xx it cannot read is not a refusal")
         #expect(store.deliveries == 1)
-        store.dismissNotSaved()
+        await store.dismissNotSaved()
         #expect(store.notSaved.isEmpty)
     }
 
