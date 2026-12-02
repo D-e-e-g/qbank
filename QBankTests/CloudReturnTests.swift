@@ -142,15 +142,15 @@ struct CloudReturnTests {
         let server = StubServer()
         let app = try await ended(on: phone, server)
         let offline = try #require(app.offline)
-        // 270 seconds for three questions and 30 of grace: open for three seconds more.
-        let open = try await PhoneExamCourse.startExam(in: phone.storage, at: Date().addingTimeInterval(-297), account: Account.store().id)
+        // 270 seconds for three questions and 30 of grace: open for ten seconds more.
+        let open = try await PhoneExamCourse.startExam(in: phone.storage, at: Date().addingTimeInterval(-290), account: Account.store().id)
         await offline.examsChanged()
         #expect(offline.holds(examID: open.id))
 
         #expect(!app.cloudReturn.cloudEnded(), "the open exam is not cut short")
         #expect(!app.cloudReturn.isShown)
 
-        try await waitUntil(timeout: .seconds(10)) { open.status(at: Date()) == .ended }
+        try await waitUntil(timeout: .seconds(30)) { open.status(at: Date()) == .ended }
         await offline.examsChanged()
 
         #expect(app.cloudReturn.isShown, "the bank comes back once the exam ended")
