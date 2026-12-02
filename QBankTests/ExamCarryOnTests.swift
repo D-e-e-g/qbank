@@ -118,6 +118,7 @@ struct ExamCarryOnTests {
         connection.update(isOnline: false)
         await answer(model, at: 30, clock: clock)
         #expect(model.isHolding)
+        #expect(WaitingBanner.message(isOnline: model.isOnline) == "No connection. Keep going: your answers are kept on this phone and send when you are back online.")
         await model.end(.left)
         #expect(model.running == .endPending(.left, problem: ExamModel.heldProblem(isOnline: false), isTrying: false))
         #expect(model.problem == "No connection. Your answers are kept on this phone, and the exam finishes once they are sent. QBank keeps trying.")
@@ -134,6 +135,13 @@ struct ExamCarryOnTests {
         #expect(Self.sent(server).last == ["attempt-1", Self.serverTime(30)])
     }
 
+    @Test func theResultSaysWhyItsHeldAnswersWait() {
+        #expect(OfflineBanner.examAnswersWaiting(2, isOnline: false).message
+            == "Kept on this phone when the connection dropped. QBank adds them to this result when you are back online.")
+        #expect(OfflineBanner.examAnswersWaiting(1, isOnline: true).message
+            == "Kept on this phone because QBank cannot be reached. QBank adds it to this result once it is back.")
+    }
+
     @Test func backAfterTheEndTheHeldAnswersCountAndQBanksRescoredResultShows() async throws {
         let server = StubServer(["GET /api/exams/e1": .ok(StudyBodies.exam()), "POST /api/attempts": .offline, "POST /api/exams/e1/finish": .offline])
         let app = Self.app(server)
@@ -148,6 +156,7 @@ struct ExamCarryOnTests {
         await settle { !model.isBusy }
         #expect(model.pendingEnd == .timeout)
         #expect(model.problem == ExamModel.heldProblem(isOnline: true))
+        #expect(WaitingBanner.message(isOnline: model.isOnline) == "QBank cannot be reached. Keep going: your answers are kept on this phone and send when QBank is back.")
         #expect(model.pendingEndNote(.timeout) == "Time is up. Finish the exam to see your result.")
 
         // Back long after the end: QBank takes both, as given before it, and scores the exam again.
@@ -208,6 +217,8 @@ struct ExamCarryOnTests {
         #expect(model.items.map(\.submitted) == [true, false, false], "her held answer is not asked again")
         #expect(model.index == 1)
         #expect(model.isHolding)
+        await app.offline?.send()
+        #expect(model.heldCount == 1)
 
         server["POST /api/attempts"] = StubServer.Reply(status: 201, body: StudyBodies.saved(question: "e1-q0", attempt: "attempt-1"))
         await app.offline?.send()

@@ -122,6 +122,11 @@ final class ExamModel {
         return app.offline?.heldAnswers(examID: examID).count ?? 0
     }
 
+    /// The phone has a connection: answers held then wait on QBank, not on the connection.
+    var isOnline: Bool {
+        app.connection.isOnline
+    }
+
     /// Answers held on the phone while the exam runs: the runner says they send by themselves.
     var isHolding: Bool {
         isRunning && heldCount > 0

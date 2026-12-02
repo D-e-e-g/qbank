@@ -104,10 +104,13 @@ extension OfflineBanner {
     }
 
     /// An exam result QBank scored before her answers held on the phone reached it.
-    static func examAnswersWaiting(_ count: Int) -> OfflineBanner {
-        OfflineBanner(
+    static func examAnswersWaiting(_ count: Int, isOnline: Bool) -> OfflineBanner {
+        let them = count == 1 ? "it" : "them"
+        return OfflineBanner(
             title: "\(Wording.count(count, "answer")) waiting to send",
-            message: "Kept on this \(Device.noun) when the connection dropped. QBank adds \(count == 1 ? "it" : "them") to this result when you are back online.",
+            message: isOnline
+                ? "Kept on this \(Device.noun) because QBank cannot be reached. QBank adds \(them) to this result once it is back."
+                : "Kept on this \(Device.noun) when the connection dropped. QBank adds \(them) to this result when you are back online.",
             systemImage: "arrow.up.circle"
         )
     }

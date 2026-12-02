@@ -28,7 +28,7 @@ struct ExamView: View {
             if model.isEnded, let exam = model.exam, let result = exam.result {
                 ExamResultView(
                     exam: exam, result: result, kind: kind, isWaitingToSend: model.isWaitingToSend, notSavedReason: model.notSavedReason,
-                    heldAnswers: model.heldCount, close: close
+                    heldAnswers: model.heldCount, isOnline: model.isOnline, close: close
                 )
                 .transition(.opacity)
             } else {
@@ -164,7 +164,7 @@ private struct ExamQuestionPage: View {
                 ProblemText(text: problem)
             }
             if model.isHolding {
-                WaitingBanner()
+                WaitingBanner(isOnline: model.isOnline)
             }
             if model.skippedLeft > 0 {
                 SkippedNotice(

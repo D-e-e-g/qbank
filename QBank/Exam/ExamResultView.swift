@@ -17,6 +17,8 @@ struct ExamResultView: View {
     var notSavedReason: String?
     /// Her answers to this exam QBank ran that are held on the phone: QBank counts them in once it has them.
     var heldAnswers = 0
+    /// Whether the phone has a connection, so held answers wait on QBank rather than on the connection.
+    var isOnline = false
     let close: (ExamExit) -> Void
     @State private var expanded: Set<String> = []
 
@@ -32,7 +34,7 @@ struct ExamResultView: View {
                         .padding(.top, QBankSpacing.space3)
                         .accessibilityIdentifier("examResult.notSaved")
                 } else if heldAnswers > 0 {
-                    OfflineBanner.examAnswersWaiting(heldAnswers)
+                    OfflineBanner.examAnswersWaiting(heldAnswers, isOnline: isOnline)
                         .padding(.top, QBankSpacing.space3)
                         .accessibilityIdentifier("examResult.held")
                 }
