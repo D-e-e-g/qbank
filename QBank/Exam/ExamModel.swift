@@ -288,7 +288,8 @@ final class ExamModel {
     }
 
     /// The exam on the phone as it stands now. One that has ended joins what waits to be sent, also
-    /// when its time ran out while the app was closed.
+    /// when its time ran out while the app was closed, and a bank that waited for it to end comes back
+    /// from QBank Cloud now, keeping it.
     private func show(_ phone: PhoneExam) async {
         guard let read = try? phone.exam(at: now()) else {
             phase = .failed("This exam on this \(Device.noun) cannot be read.")
@@ -299,6 +300,7 @@ final class ExamModel {
         }
         if !read.isRunning {
             await app.offline?.examsChanged()
+            app.cloudReturn.phoneExamEnded()
         }
     }
 

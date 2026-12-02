@@ -572,6 +572,23 @@ final class OfflineStore {
         waitingExams = await queue.pendingExams
     }
 
+    /// Everything this phone keeps that QBank does not have yet, for a bank that comes back from QBank
+    /// Cloud to keep: the waiting answers and finished exams in the order they happened, then any exam
+    /// that ended on this phone but is not in that line, such as one whose place in it could not be
+    /// written, or one QBank refused since the app opened, in the order they ended. An exam still open
+    /// is not among them.
+    func waitingForHandBack() async -> [WaitingItem] {
+        if !isClosed { await queueEndedExams() }
+        var items = await queue.waiting
+        let queued = Set(items.compactMap(\.exam?.id))
+        let ended = ((try? await exams.exams()) ?? []).compactMap { exam -> PendingExam? in
+            guard !queued.contains(exam.id), let record = exam.record else { return nil }
+            return PendingExam(id: exam.id, record: record, queuedAt: record.finishedAt)
+        }
+        items += ended.sorted { $0.record.finishedAt < $1.record.finishedAt }.map(WaitingItem.exam)
+        return items
+    }
+
     private func readExams() async {
         if let kept = try? await exams.exams() {
             phoneExams = kept

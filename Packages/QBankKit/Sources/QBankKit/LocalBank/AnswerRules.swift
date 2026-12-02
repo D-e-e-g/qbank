@@ -148,7 +148,7 @@ enum AnswerRules {
 
     /// Adds one answer to the question's progress. A later answer takes over what was answered last;
     /// an earlier one that arrives after it counts but never takes it back.
-    private static func writeProgress(
+    static func writeProgress(
         _ tx: StoreTransaction, lineageID: String, attemptID: String, score: Score, guessed: Bool, answeredAt: String, inReview: Bool
     ) throws {
         let correct = score.status == .correct ? 1 : 0

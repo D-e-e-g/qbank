@@ -72,7 +72,7 @@ Private by design
 - Delete your account and everything in it from Settings.
 
 QBank Cloud, an optional subscription
-QBank is free and complete on one device. QBank Cloud keeps your bank on the QBank service instead, so the same sets and progress are on every device where you sign in with your Apple Account. If QBank Cloud already holds a bank for you, from another device or an earlier subscription, QBank combines it with the bank on your device and then shows what was combined. Nothing is removed. With QBank Cloud, practice works without a connection; exams and adding sets need one. If your subscription ends, your bank comes back to your device.
+QBank is free and complete on one device. QBank Cloud keeps your bank on the QBank service instead, so the same sets and progress are on every device where you sign in with your Apple Account. If QBank Cloud already holds a bank for you, from another device or an earlier subscription, QBank combines it with the bank on your device and then shows what was combined. Nothing is removed. With QBank Cloud, practice and exams work without a connection; adding sets needs one. If your subscription ends, your bank comes back to your device.
 
 - QBank Cloud Monthly renews every month, and QBank Cloud Yearly every year. The price in your country is shown in the app before you buy.
 - Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically for the same period and price unless you cancel it at least 24 hours before the current period ends. Manage or cancel it at any time in your Apple Account's subscription settings.

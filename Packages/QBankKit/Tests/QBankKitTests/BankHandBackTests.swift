@@ -203,6 +203,135 @@ struct BankHandBackTests {
         #expect(counts["semesters"] == (world.cloudCounts["semesters"] ?? 0) + 1, "the counts said are the fresh file's, with what was kept")
     }
 
+    // MARK: Keeping a waiting exam
+
+    /// What this phone waited to send when Cloud ended, oldest first: a wrong answer to the first Renal
+    /// question, a finished exam over the first two that gets the first right and the second wrong, and
+    /// then a right answer to the second. Built from the questions of QBank Cloud's bank.
+    private struct Waiting {
+        static let examID = "e2000000-0000-4000-8000-000000000001"
+        let course: String
+        let folder: String
+        let questions: [String]
+        let items: [WaitingItem]
+
+        init(_ archive: Data) throws {
+            let probe = try LocalStore.inMemory()
+            _ = try BankArchive.read(archive, into: probe)
+            let rows = try probe.run(
+                """
+                SELECT q.id, ps.course_id, ps.folder_id FROM question q JOIN practice_set ps ON ps.id = q.set_id
+                WHERE ps.title = 'Renal' AND ps.is_current = 1 ORDER BY q.position
+                """)
+            let course = try #require(rows.first?.text("course_id"))
+            let folder = try #require(rows.first?.text("folder_id"))
+            let questions = rows.compactMap { $0.text("id") }
+            self.course = course
+            self.folder = folder
+            self.questions = questions
+            let at = HandBackWorld.start
+            func answer(_ number: Int, _ question: Int, choice: Int) -> AttemptSubmission {
+                AttemptSubmission(clientAttemptID: StudySet.attemptID(800 + number), questionID: questions[question], response: .single(choice: choice))
+            }
+            let exam = ExamRecord(
+                courseID: course, folderIDs: [folder], weeks: ["Week 1"], pool: .all, practiceWeeks: nil, questionIDs: [questions[0], questions[1]],
+                startedAt: at.addingTimeInterval(-600), finishedAt: at.addingTimeInterval(-500), endReason: .finished,
+                answers: [
+                    ExamRecord.Answer(clientAttemptID: StudySet.attemptID(802), questionID: questions[0], response: .single(choice: 1), guessed: false, shuffle: nil),
+                    ExamRecord.Answer(clientAttemptID: StudySet.attemptID(803), questionID: questions[1], response: .single(choice: 0), guessed: true, shuffle: nil),
+                ])
+            items = [
+                .answer(PendingAttempt(submission: answer(1, 0, choice: 0), courseID: course, queuedAt: at.addingTimeInterval(-700))),
+                .exam(PendingExam(id: Self.examID, record: exam, queuedAt: at.addingTimeInterval(-500))),
+                .answer(PendingAttempt(submission: answer(4, 1, choice: 2), courseID: course, queuedAt: at.addingTimeInterval(-400))),
+            ]
+        }
+    }
+
+    /// A client whose bank requests go to the bank being kept into; the account's would go to `cloud`.
+    private func keeper(_ cloud: DownloadStandIn) -> QBankClient {
+        QBankClient(
+            configuration: APIConfiguration(baseURL: TestClient.baseURL), transport: cloud,
+            sessionStore: InMemorySessionStore(StoredSession(token: "synthetic-session-token")))
+    }
+
+    @Test func aWaitingExamIsKeptWithTheAnswersBesideItInOrderAsAnOrdinaryPastExam() async throws {
+        let world = try await HandBackWorld.make()
+        defer { world.remove() }
+        let waiting = try Waiting(world.cloudArchive)
+        let cloud = DownloadStandIn(.sends(world.cloudArchive))
+        let client = keeper(cloud)
+        // Every item is kept within one millisecond: the order still decides which answer is the last.
+        let items = waiting.items
+        let handBack = world.handBack(from: cloud) { store in
+            try await HandBackWaiting.keep(items, in: store, through: client, clock: { HandBackWorld.start })
+        }
+
+        guard case .returned(let counts, let store, _, _) = await handBack.run() else {
+            Issue.record("not returned")
+            return
+        }
+        #expect(cloud.requests.map { $0.url?.path() } == ["/api/me/bank"], "nothing is sent to QBank Cloud: the bank on this phone takes it all")
+
+        // Nothing of QBank Cloud's bank is lost, moved or renamed: every row is there as it came, beside what was kept.
+        let after = try ArchiveWorld.dump(store)
+        for (key, rows) in world.cloudRows where key != "studySessions" && key != "attempts" && key != "questionProgress" && key != "studyPlace" {
+            #expect(after[key] == rows, "\(key) is as QBank Cloud held it")
+        }
+        let keptSessions = try #require(after["studySessions"])
+        for row in try #require(world.cloudRows["studySessions"]) {
+            #expect(keptSessions.contains { Array($0.prefix(row.count)) == row }, "a past exam or sitting of QBank Cloud's is as it was")
+        }
+        #expect(counts["attempts"] == (world.cloudCounts["attempts"] ?? 0) + 4)
+        let exams = try store.run("SELECT id FROM study_session WHERE mode = 'exam' ORDER BY started_at").compactMap { $0.text("id") }
+        #expect(exams.count == keptSessions.count { $0.count > 2 && $0[2] == .text("exam") } && exams.last == Waiting.examID)
+        #expect(try store.run("SELECT id FROM study_session WHERE mode = 'exam' AND received_at IS NULL").count == exams.count - 1)
+        #expect(counts["courses"] == world.cloudCounts["courses"] && counts["questions"] == world.cloudCounts["questions"] && counts["folders"] == world.cloudCounts["folders"])
+
+        // In the order they happened, each a millisecond after the one before.
+        let kept = try store.run("SELECT client_attempt_id, answered_at FROM attempt WHERE client_attempt_id LIKE 'aaaaaaaa-0000-4000-8000-0000000008%' ORDER BY answered_at, rowid")
+        #expect(kept.compactMap { $0.text("client_attempt_id") } == [801, 802, 803, 804].map { StudySet.attemptID($0) })
+        #expect(Set(kept.compactMap { $0.text("answered_at") }).count == 3, "the exam's answers arrive together, as on the server")
+        // So the last answer given on this phone decides: the exam's right answer to the first question, the later right answer to the second.
+        let bank = LocalBank(store: store, clock: { HandBackWorld.start.addingTimeInterval(60) })
+        let local = keeper(cloud).routingBank(to: bank)
+        let review = try await local.review(courseID: waiting.course)
+        #expect(!review.questions.contains { waiting.questions.prefix(2).contains($0.questionID) }, "both left Review, as the last answers to them were right")
+
+        // An ordinary past exam of the bank: listed, read, scored by the bank's rules, dated as it was taken.
+        let exam = try await local.exam(id: Waiting.examID)
+        #expect(exam.status == .ended && exam.endReason == .finished && exam.result?.fullyRight == 1 && exam.result?.guessed == 1)
+        #expect(exam.startedAt == HandBackWorld.start.addingTimeInterval(-600))
+        #expect(try store.run("SELECT received_at FROM study_session WHERE id = ?", [.text(Waiting.examID)]).first?.text("received_at") == QBankJSON.formatDate(HandBackWorld.start.addingTimeInterval(0.001)))
+        let setup = try await local.examSetup(courseID: waiting.course)
+        #expect(setup.exams.contains { $0.id == Waiting.examID })
+    }
+
+    @Test func keepingAgainChangesNothingAlsoWhenQBankCloudAlreadyHadTheExam() async throws {
+        let world = try await HandBackWorld.make()
+        defer { world.remove() }
+        let waiting = try Waiting(world.cloudArchive)
+        let client = keeper(DownloadStandIn(.sends(world.cloudArchive)))
+        let first = try LocalStore.inMemory()
+        _ = try BankArchive.read(world.cloudArchive, into: first)
+        try await HandBackWaiting.keep(waiting.items, in: first, through: client)
+        let once = try ArchiveWorld.dump(first)
+
+        // Kept again, as after a switch for what came meanwhile: nothing is written twice.
+        try await HandBackWaiting.keep(waiting.items, in: first, through: client)
+        #expect(try ArchiveWorld.dump(first) == once)
+
+        // QBank Cloud recorded the exam and its answers before Cloud ended, but the reply was lost: the
+        // bank that comes down holds them already, and keeping them leaves it as it is.
+        let recorded = try BankArchive.write(from: first, at: ArchiveWorld.date)
+        let second = try LocalStore.inMemory()
+        _ = try BankArchive.read(recorded, into: second)
+        let before = try ArchiveWorld.dump(second)
+        try await HandBackWaiting.keep(waiting.items, in: second, through: client)
+        #expect(try ArchiveWorld.dump(second) == before)
+        #expect(try BankArchive.counts(of: second) == BankArchive.counts(of: first))
+    }
+
     // MARK: A hand-back that does not
 
     /// Every way the download can end without the whole bank: it fails, half-arrives, is refused, or is

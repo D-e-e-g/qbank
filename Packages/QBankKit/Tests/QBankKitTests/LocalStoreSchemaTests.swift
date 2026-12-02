@@ -36,7 +36,7 @@ struct LocalStoreSchemaTests {
         #expect(
             try columns("study_session") == [
                 "id", "course_id", "mode", "set_id", "question_ids", "exam_weeks", "exam_folder_ids", "time_limit_seconds", "started_at", "finished_at", "score",
-                "end_reason", "exam_pool", "exam_practice_weeks", "seeded_question_ids", "deleted_at", "deletion_id", "updated_at",
+                "end_reason", "exam_pool", "exam_practice_weeks", "seeded_question_ids", "deleted_at", "deletion_id", "updated_at", "received_at",
             ])
         #expect(
             try columns("attempt") == [

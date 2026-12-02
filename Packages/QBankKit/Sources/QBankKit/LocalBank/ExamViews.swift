@@ -117,15 +117,18 @@ enum ExamViews {
             "courseId": .string(courseID), "folders": .array(folders.map(folderJSON)), "weeks": .array(weeks.map(\.json)),
             "inProgress": summaries.first { $0.status != "ended" }?.json ?? .null,
             "exams": .array(summaries.filter { $0.status == "ended" }.map(\.json)),
-            "rules": .object([
-                "maxQuestions": .int(ExamPlanner.rules.maxQuestions), "fullTimeSeconds": .int(ExamPlanner.rules.fullTimeSeconds),
-                "secondsPerQuestion": .int(ExamPlanner.rules.secondsPerQuestion),
-            ]),
+            "rules": rulesJSON,
             "preview": try selection.map { preview(course, folderIDs: try chosenFolders(course, $0, strict: false), pool: $0.pool) } ?? .null,
             "courseExams": .array(
                 pages.map { .object(["courseExamId": .string($0.row.id), "preview": preview(course, folderIDs: $0.folders.map(\.id), pool: "all")]) }),
         ])
     }
+
+    /// The exam rules, as Exam setup and the exam pools send them.
+    static let rulesJSON: JSONValue = .object([
+        "maxQuestions": .int(ExamPlanner.rules.maxQuestions), "fullTimeSeconds": .int(ExamPlanner.rules.fullTimeSeconds),
+        "secondsPerQuestion": .int(ExamPlanner.rules.secondsPerQuestion),
+    ])
 
     private static func folderJSON(_ item: (folder: FolderRow, pool: FolderPool)) -> JSONValue {
         .object([
@@ -228,8 +231,7 @@ enum ExamViews {
             "status": .string(status), "finishedAt": .optional(exam.finishedAt), "endReason": .optional(readReason(exam.endReason)), "answeredCount": .int(answered),
             "fullyRight": score.map { .int($0.fullyRight) } ?? .null, "points": score.map { .int($0.points) } ?? .null,
             "maxPoints": score.map { .int($0.maxPoints) } ?? .null, "minutesUsed": score.map { .int($0.minutesUsed) } ?? .null,
-            // The bank runs its own exams; none is sent to it after it is over.
-            "receivedAt": .null,
+            "receivedAt": .optional(exam.receivedAt),
         ])
         return Summary(json: json, status: status)
     }
@@ -264,10 +266,13 @@ enum ExamViews {
 
     // MARK: One exam
 
-    /// One exam: its questions, and once it has ended, the result.
+    /// One exam: its questions, and once it has ended, the result. Its course is read deleted or not,
+    /// as the server reads it: a route that hides an exam of a deleted course has refused it before.
     static func view(_ tx: StoreTransaction, _ stored: ExamRow, now: Date) throws -> JSONValue {
         let exam = try ExamStore.asRead(tx, stored, now)
-        let course = try StudyLookup.course(tx, exam.courseId)
+        guard let course = try tx.rows("SELECT * FROM course WHERE id = ?", [.text(exam.courseId)]).first.map(CourseRow.init) else {
+            throw BankRefusal.courseNotFound
+        }
         let folders = try FolderOrder.rows(tx, courseID: exam.courseId)
         let served = try ExamStore.served(tx, exam)
         let views = try StudyViews.questions(tx, rows: served.rows)
@@ -285,7 +290,7 @@ enum ExamViews {
             "pool": .string(exam.pool), "practiceWeeks": exam.practiceWeeks.map { .array($0.map(JSONValue.string)) } ?? .null,
             "timeLimitSeconds": .int(exam.limitSeconds ?? 0), "startedAt": .string(exam.startedAt), "endsAt": .string(ExamClock.text(milliseconds: exam.endsAt)),
             "status": .string(exam.status(now).read), "finishedAt": .optional(exam.finishedAt), "endReason": .optional(readReason(exam.endReason)),
-            "receivedAt": .null,
+            "receivedAt": .optional(exam.receivedAt),
             "serverNow": .string(QBankJSON.formatDate(now)), "questions": .array(questions),
             "answeredQuestionIds": .array(answers.map { .string($0.string("question_id")) }), "result": result,
         ])

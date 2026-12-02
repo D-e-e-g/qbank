@@ -107,6 +107,8 @@ A column's name is the field's name below in snake case (`sortOrder` is `sort_or
 
 Schema step 2 adds a nullable `updated_at` to `semester`, `course`, `course_exam`, `folder`, `practice_set` and `study_session`, and a one-row `bank_archive` table that keeps the archive `stamp` the bank was last read from. Older rows keep their values and start with no change time. When a routed request inserts or changes a row, the phone stamps it with the engine clock for that transaction. An archive import preserves the times it receives.
 
+Schema step 3 adds a nullable `received_at` to `study_session`, as the server's: when the bank recorded an exam taken on the phone and sent once it was over (`PUT /api/exams/{id}`, `LocalBank/ExamRecordRules.swift`). The engine records one when QBank Cloud hands a bank back while such an exam was still waiting ([cloud.md](cloud.md)). Every exam already in a file, and every exam the bank runs itself, keeps it null. The archive has no field for it, as the server's has none.
+
 Notes for I-11:
 
 - A folder's name is unique within its list, counting each delete apart: the server's constraint is `unique nulls not distinct (course_id, course_exam_id, name, deletion_id)` (`apps/api/src/db/deletion-migration.ts:19`). SQLite treats nulls as distinct, so the phone needs a unique index over expressions that fold null to a fixed value.

@@ -2,6 +2,7 @@ import Foundation
 
 /// The rule family for exams: the plan and the pools they draw from, start and replace, running,
 /// grace and time up from the clock, finish, the result by folder, past exams, and deleting one.
+/// Recording an exam taken on the phone and sent once it was over is `ExamRecordRules`.
 ///
 /// Only an exam's end is stored. Running, grace and time up are told from the clock the bank was
 /// given, and the end of an exam whose time is up is recorded by the next read of the person's
@@ -9,6 +10,7 @@ import Foundation
 enum ExamRoutes {
     static func register(in router: inout BankRouter) {
         router.get("/api/courses/:id/exams", writes: true, setup)
+        router.get("/api/courses/:id/exam-pools", pools)
         router.post("/api/courses/:id/exams", start)
         router.get("/api/exams/:id", writes: true, read)
         router.post("/api/exams/:id/finish", finish)
@@ -17,7 +19,7 @@ enum ExamRoutes {
         router.post("/api/exams/:id/undo-delete", undoDelete)
     }
 
-    private static let pools = ["all", "wrong"]
+    private static let poolNames = ["all", "wrong"]
 
     // MARK: Exam setup
 
@@ -43,11 +45,30 @@ enum ExamRoutes {
         if let weeks, weeks.count > 200 { throw BankRefusal.invalidRequest }
         var pool = "all"
         if let sent = call.query["pool"] {
-            guard pools.contains(sent) else { throw BankRefusal.invalidRequest }
+            guard poolNames.contains(sent) else { throw BankRefusal.invalidRequest }
             pool = sent
         }
         guard folderIDs != nil || weeks != nil else { return nil }
         return ExamViews.Selection(folderIDs: folderIDs, weeks: weeks, pool: pool)
+    }
+
+    // MARK: What a phone draws an exam from
+
+    /// Each folder that holds questions for an exam, in the course's order, by question id: where its
+    /// exams draw from, every question they can draw, and the ones last answered not fully right, with
+    /// the exam rules. A phone draws an exam from these when it has no connection.
+    private static func pools(_ call: BankCall) throws -> BankAnswer {
+        let courseID = try BankBody.pathID(call)
+        _ = try StudyLookup.course(call.tx, courseID)
+        let course = try ExamViews.CoursePools.load(call.tx, courseID: courseID)
+        let folders = course.folders.compactMap { folder -> JSONValue? in
+            guard let pool = course.pools[folder.id] else { return nil }
+            return .object([
+                "id": .string(folder.id), "name": .string(folder.name), "examPageId": .optional(folder.courseExamId), "source": .string(pool.source),
+                "questionIds": .array(pool.all.map(JSONValue.string)), "wrongQuestionIds": .array(pool.wrong.map(JSONValue.string)),
+            ])
+        }
+        return .ok(.object(["courseId": .string(courseID), "folders": .array(folders), "rules": ExamViews.rulesJSON]))
     }
 
     // MARK: Starting an exam
@@ -66,7 +87,7 @@ enum ExamRoutes {
         let fields = try BankBody(call.body)
         let selection = ExamViews.Selection(
             folderIDs: try fields.optionalUUIDs("folderIds", max: 200), weeks: try fields.optionalStrings("weeks", max: 200),
-            pool: try fields.optionalChoice("pool", pools) ?? "all")
+            pool: try fields.optionalChoice("pool", poolNames) ?? "all")
         let replaces = try fields.nullableUUID("replaces")
         let courseID = try BankBody.pathID(call)
         let tx = call.tx

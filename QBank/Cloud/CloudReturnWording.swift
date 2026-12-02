@@ -51,7 +51,7 @@ enum CloudReturnWording {
         case .countsDiffer(let differences):
             "This \(Device.model) did not get the same number of \(CloudMoveWording.list(differences.map { CloudMoveWording.name(of: $0.table) })) as QBank Cloud holds, so it did not switch."
         case .answersNotKept:
-            "The answers waiting to be sent could not be kept in the bank on this \(Device.model), so it did not switch."
+            "The answers and exams waiting to be sent could not be kept in the bank on this \(Device.model), so it did not switch."
         case .notCombined:
             "Your bank could not be combined with the one on this \(Device.model), so it did not switch."
         case .switchNotRecorded:

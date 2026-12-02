@@ -22,7 +22,7 @@ import Testing
         #expect(!kind.connectsAgents)
         #expect(!kind.makesQuestions)
         #expect(kind.savesForOffline, "a Cloud bank is on the server, so it is saved for offline as today")
-        #expect(!kind.takesExamsOffline, "not until a bank that comes back from Cloud keeps a waiting exam")
+        #expect(kind.takesExamsOffline, "a bank that comes back from Cloud keeps a waiting exam")
         #expect(!kind.deletesWithPassword)
     }
 

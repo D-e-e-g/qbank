@@ -8,7 +8,7 @@ nonisolated enum CloudWording {
     /// What Cloud is, at the top of the plans sheet, with what it needs a connection for. The no-break
     /// space keeps the last word from wrapping onto a line by itself.
     static let lead =
-        "QBank Cloud keeps your question bank on the QBank service, so the same sets and progress are on every device where you sign in. With Cloud, practice works without a connection; exams and adding sets need\u{00A0}one."
+        "QBank Cloud keeps your question bank on the QBank service, so the same sets and progress are on every device where you sign in. With Cloud, practice and exams work without a connection; adding sets needs\u{00A0}one."
 
     /// What the App Store asks every subscription to say before it is bought.
     static let autoRenew =

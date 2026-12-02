@@ -33,9 +33,10 @@ public enum AccountKind: String, Codable, Sendable, CaseIterable {
     public var savesForOffline: Bool { !bankIsOnPhone }
 
     /// Whether an exam can be started, taken and finished on the phone without a connection, and
-    /// sent once QBank can be reached. Invited accounts first; a Cloud account follows once a bank
-    /// that comes back from Cloud keeps an exam waiting on the phone.
-    public var takesExamsOffline: Bool { self == .invited }
+    /// sent once QBank can be reached: every account whose bank is on the server. When a Cloud
+    /// account's Cloud ends while an exam waits, the bank that comes back keeps it. A bank on the
+    /// phone needs none of this: its exams already run here.
+    public var takesExamsOffline: Bool { !bankIsOnPhone }
 
     /// Whether the account is deleted with its password. A store account, free or Cloud, has none,
     /// and is deleted with a fresh Sign in with Apple instead.

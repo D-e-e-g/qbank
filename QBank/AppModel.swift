@@ -741,30 +741,32 @@ final class AppModel {
     // MARK: Bringing the bank back from QBank Cloud
 
     /// The hand-back of the bank in QBank Cloud to this phone, for a store account whose bank is there,
-    /// with the bank's key. The answers waiting to be sent are kept in the bank that comes back. Nil for
-    /// any other, and while the account is being deleted, whose erase the hand-back would undo by
-    /// writing a fresh file and the bank's record.
+    /// with the bank's key. The answers and finished exams waiting to be sent are kept in the bank that
+    /// comes back, in the order they happened. Nil for any other, and while the account is being
+    /// deleted, whose erase the hand-back would undo by writing a fresh file and the bank's record.
     func bankHandBack() -> (handBack: BankHandBack, key: String)? {
         guard !isDeletingAccount, kind == .store, let key = cloudBankKey, let record = try? banks.handover(key) else { return nil }
         let client = self.client
         let server = self.server
         let banks = self.banks
-        let waiting = offline?.waiting ?? []
+        let offline = self.offline
         let handBack = BankHandBack(
             record: record,
             download: { () throws(QBankError) in try await client.downloadBank() },
             createFile: { file in try banks.create(key, file: file) },
             removeFile: { file in banks.removeUnused(key, file: file) },
-            keepWaitingAnswers: { store in try await HandBackAnswers.keep(waiting, in: store, through: server) })
+            keepWaitingAnswers: { store in
+                try await HandBackWaiting.keep(await offline?.waitingForHandBack() ?? [], in: store, through: server)
+            })
         return (handBack, key)
     }
 
     /// After a hand-back recorded that the bank is this phone's again, in `store`: the account is free
-    /// once more, its bank on this phone, which answers without a connection. The answers that waited
-    /// are in the bank already; any that came while it came down are kept in it too, and only then is
-    /// what the phone kept for the account on the server erased. The same person stays signed in and
-    /// keeps their key. When they signed out meanwhile, the record already says where the bank is for
-    /// the next sign-in.
+    /// once more, its bank on this phone, which answers without a connection. The answers and exams that
+    /// waited are in the bank already; any that came while it came down are kept in it too, and only
+    /// then is what the phone kept for the account on the server erased. The same person stays signed
+    /// in and keeps their key. When they signed out meanwhile, the record already says where the bank is
+    /// for the next sign-in.
     func bankReturnedToPhone(_ key: String, store: LocalStore) async {
         guard kind == .store, cloudBankKey == key, let account else { return }
         let bank = LocalBank(store: store)
@@ -777,7 +779,7 @@ final class AppModel {
         connection = Connection.onThisPhone()
         guard let kept else { return }
         await kept.close()
-        if (try? await HandBackAnswers.keep(kept.waiting, in: store, through: server)) != nil {
+        if (try? await HandBackWaiting.keep(await kept.waitingForHandBack(), in: store, through: server)) != nil {
             storage.erase(account.id)
         }
     }
