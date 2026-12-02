@@ -1001,6 +1001,22 @@ final class AppModel {
         return try await offline.load(key, from: fetch)
     }
 
+    /// The course's Review list. A bank on QBank's server also keeps it on the phone and counts in
+    /// the answers still waiting there; without a connection it is the copy saved last.
+    func reviewList(courseID: String) async throws(QBankError) -> Loaded<ReviewList> {
+        guard let offline else { return Loaded(value: try await client.review(courseID: courseID), savedAt: nil) }
+        return try await offline.reviewList(courseID: courseID)
+    }
+
+    /// The questions of a Review run. Without a connection a bank on QBank's server builds it from
+    /// what the phone saved, in the order `shuffle` gives.
+    func reviewRun(
+        courseID: String, filter: ReviewFilter, questionID: String?, shuffle: ([Question]) -> [Question]
+    ) async throws(QBankError) -> PracticeSet {
+        guard let offline else { return try await client.reviewPractice(courseID: courseID, filter: filter, questionID: questionID) }
+        return try await offline.reviewRun(courseID: courseID, filter: filter, questionID: questionID, shuffle: shuffle)
+    }
+
     /// Sends a practice answer, or keeps it on the phone to send when QBank can be reached.
     func submit(_ submission: AttemptSubmission, courseID: String) async throws(QBankError) -> Delivery {
         guard let offline else { return .sent(try await client.recordAttempt(submission)) }

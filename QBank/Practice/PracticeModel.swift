@@ -5,9 +5,9 @@ import QBankKit
 /// One run through a practice set or the course's Review list: the questions in order, her answer
 /// to each, and its score. Works like the web runner (`apps/web/src/practice/PracticeScreen.tsx`):
 /// every opening shuffles the choices, Check answer sends the answer and shows the server's score,
-/// and after the last question the result. Without a connection a set comes from the phone, and
-/// Check answer keeps the answer on the phone to send later and shows the score the phone gives
-/// it, with the server's rules. The Review list is chosen by the server, so it needs a connection.
+/// and after the last question the result. Without a connection a set comes from the phone, a
+/// Review run is built there from the saved list and sets, and Check answer keeps the answer on the
+/// phone to send later and shows the score the phone gives it, with the server's rules.
 ///
 /// A set she left midway opens at the first question she has not answered, from its sitting on the
 /// server and the answers still waiting on the phone, and the answers she already checked count in
@@ -90,6 +90,8 @@ final class PracticeModel {
     private let now: () -> Date
     private let makeLayout: (QuestionBody) -> Layout
     private let newAttemptID: () -> String
+    /// The order of a Review run built on the phone.
+    private let shuffle: ([Question]) -> [Question]
 
     init(
         app: AppModel,
@@ -98,7 +100,8 @@ final class PracticeModel {
         title: String,
         now: @escaping () -> Date = { .now },
         makeLayout: @escaping (QuestionBody) -> Layout = { Layout.make(for: $0) },
-        newAttemptID: @escaping () -> String = { AttemptSubmission.newID() }
+        newAttemptID: @escaping () -> String = { AttemptSubmission.newID() },
+        shuffle: @escaping ([Question]) -> [Question] = { $0.shuffled() }
     ) {
         self.app = app
         self.source = source
@@ -107,6 +110,7 @@ final class PracticeModel {
         self.now = now
         self.makeLayout = makeLayout
         self.newAttemptID = newAttemptID
+        self.shuffle = shuffle
     }
 
     var title: String { practiceSet?.title ?? initialTitle }
@@ -212,7 +216,7 @@ final class PracticeModel {
                 case .set(let id):
                     try await app.load(.practiceSet(id)) { () async throws(QBankError) in try await app.client.practiceSet(id: id) }.value
                 case .review(let filter, let questionID):
-                    try await app.client.reviewPractice(courseID: courseID, filter: filter, questionID: questionID)
+                    try await app.reviewRun(courseID: courseID, filter: filter, questionID: questionID, shuffle: shuffle)
                 case .sample(let jobID, let sampleID):
                     try await sample(jobID: jobID, sampleID: sampleID)
                 }
@@ -230,8 +234,11 @@ final class PracticeModel {
             begin(await countingWaiting(waitingBefore, in: loaded))
         } catch {
             if app.handle(error) { return }
-            if case .transport = error, !isReview, !isSample {
-                phase = .failed("No connection, and this set is not saved on this \(Device.noun) yet. Open it once with a connection to practice it offline.")
+            if case .transport = error, !isSample {
+                phase = .failed(
+                    isReview
+                        ? "No connection, and what Review needs is not saved on this \(Device.noun) yet. Open QBank once with a connection to practice it offline."
+                        : "No connection, and this set is not saved on this \(Device.noun) yet. Open it once with a connection to practice it offline.")
             } else if let words = Wording.problem(error) {
                 phase = .failed(words)
             }

@@ -7,7 +7,8 @@ import QBankKit
 /// Review screen filters it (`apps/web/src/screens/ReviewScreen.tsx`). A question leaves when she
 /// answers it fully right without guessing, or when she clears the list. The whole list is read
 /// once and filtered on the phone with the server's rule, so the filters work without a connection
-/// on the copy saved last.
+/// on the copy saved last. Answers still waiting on the phone are counted into it, so a question
+/// she answered right without a connection leaves at once.
 @Observable
 final class ReviewModel {
     let course: CourseRef
@@ -18,8 +19,12 @@ final class ReviewModel {
     private(set) var savedAt: Date?
     private(set) var problem: String?
     private(set) var isClearing = false
+    /// The questions of a list from the phone's copy that are not saved there, which practice
+    /// leaves out. Empty for a list that came from QBank just now.
+    private(set) var unsaved: Set<String> = []
 
     private let app: AppModel
+    @ObservationIgnored private var loads = 0
 
     init(app: AppModel, course: CourseRef) {
         self.app = app
@@ -28,7 +33,7 @@ final class ReviewModel {
 
     /// The questions under the chosen filter.
     var questions: [ReviewQuestion] {
-        (list?.questions ?? []).filter { Self.matches($0, filter) }
+        (list?.questions ?? []).filter { $0.matches(filter) }
     }
 
     /// How many questions the chosen filter holds.
@@ -36,9 +41,27 @@ final class ReviewModel {
         list.map { Self.count(of: filter, in: $0.counts) } ?? 0
     }
 
+    /// How many of them practice asks now.
+    var practiceCount: Int {
+        selectedCount - leftOutCount
+    }
+
     /// The button that practices the chosen filter's questions.
     var practiceTitle: String {
-        selectedCount == 1 ? "Practice this question (shuffled)" : "Practice these \(selectedCount) (shuffled)"
+        practiceCount == 1 ? "Practice this question (shuffled)" : "Practice these \(practiceCount) (shuffled)"
+    }
+
+    /// Why practice asks fewer questions than the chosen filter holds, or nil when it asks them all.
+    var leftOutNote: String? {
+        switch leftOutCount {
+        case 0: nil
+        case 1: "1 question is not saved on this \(Device.noun) yet, so practice leaves it out."
+        default: "\(leftOutCount) questions are not saved on this \(Device.noun) yet, so practice leaves them out."
+        }
+    }
+
+    private var leftOutCount: Int {
+        questions.count { unsaved.contains($0.questionID) }
     }
 
     var allCount: Int {
@@ -48,30 +71,27 @@ final class ReviewModel {
     /// Loads the whole list, or without a connection the copy saved last. A failed reload keeps
     /// what is on screen.
     func load() async {
-        let id = course.id
+        loads += 1
+        let load = loads
         do {
-            let loaded = try await app.load(.review(courseID: id)) { () async throws(QBankError) in try await app.client.review(courseID: id) }
+            let loaded = try await app.reviewList(courseID: course.id)
+            var unsaved: Set<String> = []
+            if loaded.savedAt != nil, let offline = app.offline {
+                unsaved = await offline.unsavedQuestionIDs(in: loaded.value, courseID: course.id)
+            }
+            // A later load's list stands.
+            guard load == loads else { return }
             list = loaded.value
             savedAt = loaded.savedAt
+            self.unsaved = unsaved
             problem = nil
         } catch {
-            report(error)
+            if load == loads { report(error) }
         }
     }
 
     func choose(_ filter: ReviewFilter) {
         self.filter = filter
-    }
-
-    /// The server's filter rule (`matchesFilter`): missed and partly right by her last mark, guessed
-    /// by her last guess.
-    nonisolated static func matches(_ question: ReviewQuestion, _ filter: ReviewFilter) -> Bool {
-        switch filter {
-        case .all: true
-        case .missed: question.status == .incorrect
-        case .partial: question.status == .partial
-        case .guessed: question.guessed
-        }
     }
 
     /// Empties the list after she confirmed. Her answers and scores stay.
@@ -89,7 +109,7 @@ final class ReviewModel {
         await load()
     }
 
-    /// The runner over the filtered list, shuffled by the server, or over one question of it.
+    /// The runner over the filtered list, shuffled, or over one question of it.
     func practice(_ question: ReviewQuestion? = nil) -> PracticeRoute {
         PracticeRoute(source: .review(filter: filter, questionID: question?.questionID), courseID: course.id, title: "Review", kind: course.kind)
     }

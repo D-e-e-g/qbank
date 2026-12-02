@@ -29,7 +29,7 @@ struct ReviewView: View {
                     ProblemText(text: problem)
                 }
                 filters
-                if model.selectedCount > 0 {
+                if model.practiceCount > 0 {
                     Button {
                         practicing = model.practice()
                     } label: {
@@ -37,6 +37,13 @@ struct ReviewView: View {
                     }
                     .buttonStyle(.qbank(.primary, size: .large, fullWidth: true))
                     .accessibilityIdentifier("review.practice")
+                }
+                if let note = model.leftOutNote {
+                    Text(note)
+                        .qbankFont(.footnote)
+                        .foregroundStyle(.qbank(.text3))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("review.leftOut")
                 }
                 content
             }
