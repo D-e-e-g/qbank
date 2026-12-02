@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "PUT",
     "path": "/api/exams/e1000000-0000-4000-8000-000000000242",
@@ -18,8 +18,8 @@
       "questionIds": [
         "00000000-0000-4000-8024-000000000001"
       ],
-      "startedAt": "2026-12-01T06:00:59.471Z",
-      "finishedAt": "2026-12-01T06:02:59.471Z",
+      "startedAt": "2026-12-02T14:10:27.242Z",
+      "finishedAt": "2026-12-02T14:12:27.242Z",
       "endReason": "finished",
       "answers": [
         {
@@ -53,13 +53,13 @@
       "pool": "all",
       "practiceWeeks": null,
       "timeLimitSeconds": 90,
-      "startedAt": "2026-12-01T06:00:59.471Z",
-      "endsAt": "2026-12-01T06:02:29.471Z",
+      "startedAt": "2026-12-02T14:10:27.242Z",
+      "endsAt": "2026-12-02T14:11:57.242Z",
       "status": "ended",
-      "finishedAt": "2026-12-01T06:02:29.471Z",
+      "finishedAt": "2026-12-02T14:11:57.242Z",
       "endReason": "timeout",
-      "receivedAt": "2026-12-01T06:10:59.483Z",
-      "serverNow": "2026-12-01T06:10:59.483Z",
+      "receivedAt": "2026-12-02T14:20:27.255Z",
+      "serverNow": "2026-12-02T14:20:27.255Z",
       "questions": [
         {
           "id": "00000000-0000-4000-8024-000000000001",

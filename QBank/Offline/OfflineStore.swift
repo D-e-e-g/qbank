@@ -56,11 +56,12 @@ nonisolated struct SavedCourse: Identifiable, Equatable, CourseNaming {
 /// and without a connection a Review run is built here from that list and the saved sets. An exam
 /// taken on the phone (`PhoneExams`) is written to its file at Start and after every answer, joins
 /// the same queue when it ends, and goes up whole under the id it got at Start; its file stays until
-/// QBank has it.
+/// QBank has it. An answer to an exam QBank runs also waits here when the connection drops midway
+/// (`heldAnswers`), and goes with when she gave it.
 @Observable
 final class OfflineStore {
     let accountID: String
-    /// Answers on this phone that QBank does not have yet, oldest first.
+    /// Answers on this phone that QBank does not have yet, oldest first, practice and held exam answers alike.
     private(set) var waiting: [PendingAttempt]
     private(set) var isSending = false
     /// Answers QBank refused while they were being sent, so they were not saved. Kept until she
@@ -492,6 +493,17 @@ final class OfflineStore {
         Task { await send() }
     }
 
+    /// Her answers to an exam QBank runs that wait on this phone, oldest first.
+    func heldAnswers(examID: String) -> [PendingAttempt] {
+        waiting.filter { $0.submission.studySessionID == examID }
+    }
+
+    /// The waiting answers given outside an exam. An exam's answers count in Review and the course's
+    /// numbers once QBank has the exam's, as an exam taken on the phone does.
+    private static func practice(_ attempts: [PendingAttempt]) -> [PendingAttempt] {
+        attempts.filter { $0.submission.studySessionID == nil }
+    }
+
     // MARK: Exams on the phone
 
     /// The exam taken on this phone with this id, as it stands now, or nil when there is none.
@@ -666,7 +678,7 @@ final class OfflineStore {
             await keepReview(list, courseID: courseID, deliveredSince: mark)
         }
         let later = waiting.filter { attempt in !waitingBefore.contains { $0.id == attempt.id } }
-        let pending = (waitingBefore + later).filter { $0.courseID == courseID }
+        let pending = Self.practice(waitingBefore + later).filter { $0.courseID == courseID }
         guard !pending.isEmpty else { return loaded }
         let answers = Self.reviewAnswers(pending, questions: await savedQuestions(for: pending))
         return Loaded(value: loaded.value.counting(answers), savedAt: loaded.savedAt)
@@ -684,7 +696,7 @@ final class OfflineStore {
         if !connection.isOnline, let run = await savedReviewRun(courseID: courseID, filter: filter, questionID: questionID, shuffle: shuffle) {
             return run
         }
-        let waitingBefore = waiting
+        let waitingBefore = Self.practice(waiting)
         do {
             let run = try await client.reviewPractice(courseID: courseID, filter: filter, questionID: questionID)
             sendIfWaiting()
@@ -708,7 +720,7 @@ final class OfflineStore {
     ) async -> PracticeSet? {
         guard let list = await saved(.review(courseID: courseID))?.value else { return nil }
         let questions = await savedQuestions(ofCourse: courseID)
-        return list.counting(Self.reviewAnswers(waiting, questions: questions)).practiceRun(
+        return list.counting(Self.reviewAnswers(Self.practice(waiting), questions: questions)).practiceRun(
             courseID: courseID, filter: filter, questionID: questionID, saved: questions.compactMapValues(\.question), shuffle: shuffle
         )
     }
@@ -791,7 +803,7 @@ final class OfflineStore {
     /// The waiting answers counted into the progress the server last reported, each scored on the
     /// phone with the server's rules from its saved question.
     func waitingProgress() async -> WaitingProgress {
-        let pending = waiting
+        let pending = Self.practice(waiting)
         guard !pending.isEmpty else { return WaitingProgress(answers: [:]) }
         let lookup = await savedQuestions(for: pending)
         let answers = Self.reviewAnswers(pending, questions: lookup)
@@ -806,14 +818,25 @@ final class OfflineStore {
         }
     }
 
-    /// The waiting answers by set, oldest first.
+    /// The waiting answers by set, and an exam's by exam, oldest first.
     func waitingGroups() async -> [WaitingGroup] {
         let lookup = await savedQuestions(for: waiting)
         var groups: [WaitingGroup] = []
+        var courseNames: [String: String] = [:]
         for attempt in waiting {
             let found = lookup[attempt.submission.questionID]
-            let id = found?.set.id ?? attempt.courseID ?? ""
-            let title = found?.set.title ?? found?.courseName ?? "Practice"
+            let id: String
+            let title: String
+            if let examID = attempt.submission.studySessionID {
+                id = examID
+                if let courseID = attempt.courseID, courseNames[courseID] == nil, let course = await saved(.course(courseID))?.value {
+                    courseNames[courseID] = Wording.name(course)
+                }
+                title = attempt.courseID.flatMap { courseNames[$0] }.map { "\($0) exam" } ?? "Exam"
+            } else {
+                id = found?.set.id ?? attempt.courseID ?? ""
+                title = found?.set.title ?? found?.courseName ?? "Practice"
+            }
             if let index = groups.firstIndex(where: { $0.id == id }) {
                 let group = groups[index]
                 groups[index] = WaitingGroup(

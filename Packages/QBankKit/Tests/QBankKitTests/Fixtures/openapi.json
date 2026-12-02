@@ -3997,6 +3997,11 @@
             "type": "string",
             "format": "uuid"
           },
+          "givenAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When she gave the answer, for an exam answer the device held while it had no connection and sends once it can: by the server's clock as the exam's runner counts it (Exam.serverNow plus the time since). The answer is taken when she gave it before the exam's `endsAt`, also after the exam has ended, as long as it is an exam the server ran whose time ran out; then the exam is scored again with it. One given at or after `endsAt` is refused with 409 `exam_finished`, also in the exam's grace, and so is any answer to an exam that ended before its time did (she finished or left it, or a new exam replaced it), to one taken on the phone (PUT /api/exams/{id}), or to one she deleted (404 `exam_not_found`). A time in the server's future counts as now, and one before the exam started as its start. The answer is dated when it arrives either way (`answeredAt`), so between devices the latest to reach the server is the latest. Read only with studySessionId; without it, an exam answer is taken only while the exam is running or in its grace, as before."
+          },
           "fromReview": {
             "type": "boolean",
             "description": "True from a Review runner: the answer counts in a sitting of its set that is open, and never opens one, so reviewing a question does not read as beginning its set again. Practice runners leave it out."
@@ -6477,7 +6482,7 @@
           "grace",
           "ended"
         ],
-        "description": "Where the exam stands on the server's clock; read it in place of `finishedAt` being null. `running`: before `endsAt`. `grace`: its time has run out, so no time is left, and for 30 seconds an answer sent before the end is still taken; it ends when the user's app asks (POST /api/exams/{id}/finish) or once the grace is over. `ended`: it has ended, with `finishedAt`, `endReason` and its score. An exam whose time is up (past `endsAt` and the grace) reads as `ended` for every reader, as a `timeout` at `endsAt`, whether or not its end is recorded yet."
+        "description": "Where the exam stands on the server's clock; read it in place of `finishedAt` being null. `running`: before `endsAt`. `grace`: its time has run out, so no time is left, and for 30 seconds an answer sent before the end is still taken; it ends when the user's app asks (POST /api/exams/{id}/finish) or once the grace is over. `ended`: it has ended, with `finishedAt`, `endReason` and its score. An exam whose time is up (past `endsAt` and the grace) reads as `ended` for every reader, as a `timeout` at `endsAt`, whether or not its end is recorded yet. The result of one that ended as a `timeout` can still change: an answer the device held while it had no connection, given before `endsAt`, counts when it arrives (POST /api/attempts with `givenAt`)."
       },
       "ExamRules": {
         "type": "object",
@@ -15182,7 +15187,7 @@
           "Attempts"
         ],
         "summary": "Record an answer",
-        "description": "Only the user account can record an answer. The server scores it and saves her progress in the same transaction. Repeating the same clientAttemptId returns the saved attempt and does not count it again. The admin is refused even when the question exists. An exam answer names its exam as studySessionId: it is taken only while that exam is running, for a question it drew, once per question. An exam-bank question is answered only on an exam (400 exam_only without one) and never enters Review. Any other answer sent with no studySessionId joins its set's sitting (GET /api/practice-sets/{id}) by itself: the one open when it arrives, whenever she gave it, or a new one. It is saved and counted whether or not it joins one.",
+        "description": "Only the user account can record an answer. The server scores it and saves her progress in the same transaction. Repeating the same clientAttemptId returns the saved attempt and does not count it again. The admin is refused even when the question exists. An exam answer names its exam as studySessionId: it is taken while that exam is running or in its grace, for a question it drew, once per question. An exam answer the device held while it had no connection also sends `givenAt`, when she gave it: it is taken when she gave it before the exam's `endsAt`, however late it arrives, and once the exam has ended (an exam the server ran whose time ran out) the exam is scored again with it, so its result, Exam setup's past exams, Review and the course's numbers all count it. An exam-bank question is answered only on an exam (400 exam_only without one) and never enters Review. Any other answer sent with no studySessionId joins its set's sitting (GET /api/practice-sets/{id}) by itself: the one open when it arrives, whenever she gave it, or a new one. It is saved and counted whether or not it joins one.",
         "requestBody": {
           "required": true,
           "content": {
@@ -15255,7 +15260,7 @@
             }
           },
           "409": {
-            "description": "That clientAttemptId was already saved with a different answer, the exam has ended, or the question was already answered on this exam.",
+            "description": "That clientAttemptId was already saved with a different answer, the exam has ended (`exam_finished`; with `givenAt`, she gave it at or after the end, or the exam ended before its time did), or the question was already answered on this exam.",
             "content": {
               "application/json": {
                 "schema": {

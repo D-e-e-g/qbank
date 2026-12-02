@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/agent-pairings/lookup",
@@ -29,8 +29,8 @@
         }
       ],
       "status": "pending",
-      "createdAt": "2026-12-01T06:10:46.812Z",
-      "expiresAt": "2026-12-01T06:20:46.812Z"
+      "createdAt": "2026-12-02T14:20:13.978Z",
+      "expiresAt": "2026-12-02T14:30:13.978Z"
     }
   }
 }

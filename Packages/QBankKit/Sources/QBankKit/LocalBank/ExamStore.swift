@@ -89,6 +89,18 @@ enum ExamStore {
             [.text(ending.finishedAt), .text(ending.endReason), .text(Stored.json(ending.score)), .text(exam.id)])
     }
 
+    /// Scores an exam that has ended again from its saved answers, after one she gave before its end
+    /// came in late: a time-up exam whose end is not recorded yet is ended as a timeout, and a recorded
+    /// one keeps when and how it ended.
+    static func scoreAgain(_ call: BankCall, _ exam: ExamRow) throws {
+        guard let finishedAt = exam.finishedAt else {
+            try close(call, exam, reason: "timeout")
+            return
+        }
+        let result = try ExamScoring.score(exam, served: try served(call.tx, exam), answers: try answers(call.tx, exam.id), finishedAt: finishedAt, folders: [])
+        try call.tx.execute("UPDATE study_session SET score = ? WHERE id = ?", [.text(Stored.json(result.stored)), .text(exam.id)])
+    }
+
     /// What ending an exam that has not ended records: when, how, and its score from the saved answers.
     /// Once its time has run out, the end is a timeout at the moment time ran out, whatever was asked.
     static func ending(of exam: ExamRow, reason: String, _ tx: StoreTransaction, _ now: Date) throws -> (finishedAt: String, endReason: String, score: JSONValue) {

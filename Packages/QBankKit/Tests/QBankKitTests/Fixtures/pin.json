@@ -1,6 +1,6 @@
 {
   "repository": "D-e-e-g/qbank-server",
-  "commit": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "commit": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "path": "apps/api/openapi.json",
-  "image": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:07efe69adbc878619705a0ad4f0f6eee363944f608d022811e7d46421b2696af"
+  "image": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:6c5af77d1c2d8fc2690fde29d8db1265a0baf2212d10947bbec30ede281a320e"
 }

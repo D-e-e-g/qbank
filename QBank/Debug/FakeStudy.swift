@@ -79,6 +79,17 @@ nonisolated final class FakeStudy: Sendable {
             return status == .running || status == .grace
         }
 
+        /// Whether it takes an answer that arrives at `now`, as the server's `takesAnswer` says: one
+        /// sent live while it is open; one held on the phone (`givenAt`) when she gave it before its
+        /// end, also after its time ran out, unless it ended before its time did or came whole from a phone.
+        func takesAnswer(givenAt: Date?, at now: Date) -> Bool {
+            guard let givenAt else { return isOpen(at: now) }
+            let given = max(startedAt, min(now, givenAt))
+            if given >= endsAt { return false }
+            if isOpen(at: now) { return true }
+            return receivedAt == nil && (finishedAt == nil || endReason == .timeout)
+        }
+
         /// As every reader is shown it: one whose time is up reads as ended, a timeout at its end
         /// time, whether or not its end is recorded yet.
         func asRead(at now: Date) -> Exam {

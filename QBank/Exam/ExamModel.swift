@@ -10,6 +10,12 @@ import QBankKit
 /// written to the exam's file before it counts, the timer is the phone's clock from the exam's
 /// start, so a relaunch carries on with the time really left, and the end is recorded on the phone
 /// and joins what waits to be sent. Once QBank has it, the result shown is QBank's.
+///
+/// An exam QBank runs carries on through a dropped connection: each answer is saved on the phone
+/// first and goes through the waiting line (`OfflineStore.submit`), saying when she gave it by the
+/// server's clock. Without a connection it stays held there and she moves on; it goes once QBank can
+/// be reached, and counts also when it arrives after the exam's time ran out. The end waits until
+/// the exam's held answers are sent, so QBank scores them.
 @Observable
 final class ExamModel {
     /// Her work on one question.
@@ -39,8 +45,8 @@ final class ExamModel {
     enum Running: Equatable {
         /// On a question. `problem` says why her last Submit did not go through.
         case answering(problem: String?)
-        /// Her answer on its way; `retrying` after a dropped connection, under "No connection".
-        case saving(retrying: Bool)
+        /// Her answer on its way: to the phone's waiting line, or to the bank.
+        case saving
         /// The end asked of the server from a question, not answered yet.
         case ending(ExamEndReason)
         /// The end she asked for, or the one an exam with nothing left to answer needs, not
@@ -74,6 +80,9 @@ final class ExamModel {
     /// When the time runs out, on this phone's steady clock: the server's time left added to the
     /// moment its answer arrived, so a wrong phone clock does not change her time.
     private var deadline: ContinuousClock.Instant?
+    /// The server's clock when the exam was last read, and the moment on this phone's steady clock its
+    /// answer arrived: what tells when she gave an answer, by the server's clock.
+    private var serverClock: (date: Date, at: ContinuousClock.Instant)?
     private var sending: Task<Void, Never>?
     /// While an end is pending: when the clock asks again, and how long it waits after that.
     private var nextEndTry: ContinuousClock.Instant?
@@ -105,6 +114,17 @@ final class ExamModel {
     /// Its result was scored on the phone and waits to be sent: the result says so.
     var isWaitingToSend: Bool {
         isOnPhone && isEnded && app.offline?.isWaitingToSend(examID: examID) == true
+    }
+
+    /// Her answers to this exam QBank runs that are held on the phone, not sent yet.
+    var heldCount: Int {
+        guard !isOnPhone else { return 0 }
+        return app.offline?.heldAnswers(examID: examID).count ?? 0
+    }
+
+    /// Answers held on the phone while the exam runs: the runner says they send by themselves.
+    var isHolding: Bool {
+        isRunning && heldCount > 0
     }
 
     /// Why QBank refused this exam taken on the phone, once it did.
@@ -183,11 +203,6 @@ final class ExamModel {
         case .endPending(_, _, let isTrying): isTrying
         case .answering, nil: false
         }
-    }
-
-    /// A dropped connection is holding her answer: "No connection".
-    var isWaiting: Bool {
-        running == .saving(retrying: true)
     }
 
     /// Why her last Submit, or the last ask to end, did not go through.
@@ -302,6 +317,13 @@ final class ExamModel {
         }
     }
 
+    /// Once the answers held for an exam that ended have reached QBank, it is read again: QBank scored
+    /// it again with them. While it cannot be read, the result on screen stays.
+    func readRescored() async {
+        guard !isOnPhone, isEnded, heldCount == 0, let fresh = try? await app.client.exam(id: examID), !fresh.isRunning, isEnded else { return }
+        exam = fresh
+    }
+
     /// Once QBank has the exam she took on the phone, the result shown is QBank's. While it cannot
     /// be read, the phone's stays.
     func readSent() async {
@@ -313,9 +335,11 @@ final class ExamModel {
     private func show(_ loaded: Exam) {
         exam = loaded
         guard loaded.isRunning else {
-            // An answer still being retried has nothing left to reach.
+            // The runner stops waiting on an answer on its way: the exam has nothing left to take.
             sending?.cancel()
             phase = .ended
+            // Answers she gave before its time ran out still count once QBank has them.
+            if heldCount > 0 { app.offline?.sendIfWaiting() }
             return
         }
         guard items.isEmpty else {
@@ -323,7 +347,9 @@ final class ExamModel {
             startClock(loaded)
             return
         }
-        let answered = Set(loaded.answeredQuestionIDs)
+        // An answer held on the phone, also from before a relaunch, is hers: QBank gets it when it can.
+        let held = isOnPhone ? [] : (app.offline?.heldAnswers(examID: examID) ?? []).map(\.submission.questionID)
+        let answered = Set(loaded.answeredQuestionIDs + held)
         items = loaded.questions.map { question in
             let layout = makeLayout(question.body)
             return Item(
@@ -350,8 +376,18 @@ final class ExamModel {
     // MARK: The clock
 
     private func startClock(_ exam: Exam) {
-        deadline = clock().advanced(by: .milliseconds(Int64((exam.secondsLeftAtServerNow * 1000).rounded())))
+        let at = clock()
+        deadline = at.advanced(by: .milliseconds(Int64((exam.secondsLeftAtServerNow * 1000).rounded())))
+        serverClock = (exam.serverNow, at)
         tick()
+    }
+
+    /// Now by the server's clock, as the timer counts it: its time when the exam was read, plus the
+    /// time since on this phone's steady clock, so a wrong phone clock does not change it.
+    private func serverTime() -> Date? {
+        guard let serverClock else { return nil }
+        let since = serverClock.at.duration(to: clock())
+        return serverClock.date.addingTimeInterval(Double(since.components.seconds) + Double(since.components.attoseconds) / 1e18)
     }
 
     /// Counts the time down. When it runs out the exam ends; an end not confirmed yet is asked
@@ -445,10 +481,10 @@ final class ExamModel {
         items[index].highlights.clear()
     }
 
-    /// Sends the answer and moves on. An exam answer cannot wait on the phone like a practice one:
-    /// a dropped connection is retried with the same answer id until the server answers, under the
-    /// web's "No connection" line, while the timer keeps running. An answer the server already has
-    /// counts as sent; an exam that ended meanwhile shows its result.
+    /// Sends the answer and moves on. For an account whose bank is on the server it is saved on the
+    /// phone first and held there without a connection (`hold`); a free account's goes to its bank on
+    /// the phone. An answer the server already has counts as sent; an exam that ended meanwhile shows
+    /// its result.
     func submit() async {
         guard !app.frozen.refuses(), canSubmit, let question, let item, let response = item.draft.response, let exam else { return }
         do {
@@ -458,61 +494,77 @@ final class ExamModel {
             phase = .running(.answering(problem: error.message))
             return
         }
-        phase = .running(.saving(retrying: false))
+        phase = .running(.saving)
         let at = index
         if isOnPhone {
             await answerOnPhone(question.id, response: response, item: item, at: at)
             return
         }
+        let holds = app.offline != nil
         let submission = AttemptSubmission(
             clientAttemptID: item.clientAttemptID,
             questionID: question.id,
             response: response,
             guessed: item.guessed,
             shuffle: item.layout,
-            studySessionID: exam.id
+            studySessionID: exam.id,
+            givenAt: holds ? serverTime() : nil
         )
-        let task = Task { await send(submission, at: at) }
+        let courseID = exam.courseID
+        let task = Task { holds ? await hold(submission, courseID: courseID, at: at) : await send(submission, at: at) }
         sending = task
         await task.value
     }
 
-    /// Sends one answer until the server has it, while the runner is saving it. An end asked for
-    /// meanwhile drops it.
+    /// Saves her answer on the phone, then sends it behind what already waits there. Without a
+    /// connection it stays held, and she moves on: it goes once QBank can be reached, with when she
+    /// gave it, so it counts even when it arrives after the exam's time ran out. A refusal is said as
+    /// when it is sent directly.
+    private func hold(_ submission: AttemptSubmission, courseID: String, at position: Int) async {
+        guard let offline = app.offline else { return }
+        do {
+            let delivery = try await offline.submit(submission, courseID: courseID)
+            guard isSaving else { return }
+            // A session that ended goes to sign-in; the answer is held for her on the phone.
+            if case .waiting(let reason) = delivery { app.handle(reason) }
+            markSubmitted(position)
+        } catch {
+            guard isSaving, error != .cancelled else { return }
+            if case .storage = error {
+                phase = .running(.answering(problem: "This \(Device.model) could not save your answer. Try again."))
+                return
+            }
+            await refused(error, at: position)
+        }
+    }
+
+    /// Sends one answer to the bank, for an account with no waiting line on the phone: a free
+    /// account, whose bank is on the phone, so no connection can drop on the way.
     private func send(_ submission: AttemptSubmission, at position: Int) async {
-        var delay = Self.firstRetryDelay
-        while true {
-            do {
-                _ = try await app.client.recordAttempt(submission)
-                markSubmitted(position)
-                return
-            } catch  where Self.isTransient(error) {
-                guard isSaving else { return }
-                phase = .running(.saving(retrying: true))
-            } catch {
-                guard isSaving, error != .cancelled else { return }
-                if error.serverCode == .alreadyAnswered {
-                    markSubmitted(position)
-                } else if error.serverCode == .examFinished {
-                    if let ended = try? await app.client.exam(id: examID) {
-                        if isSaving { show(ended) }
-                    } else if isSaving {
-                        phase = .running(.answering(problem: Wording.problem(error)))
-                    }
-                } else if app.handle(error) {
-                    phase = .running(.answering(problem: nil))
-                } else {
-                    phase = .running(.answering(problem: Wording.problem(error)))
-                }
-                return
+        do {
+            _ = try await app.client.recordAttempt(submission)
+            markSubmitted(position)
+        } catch {
+            guard isSaving, error != .cancelled else { return }
+            await refused(error, at: position)
+        }
+    }
+
+    /// The server refused her answer: one it already has counts as given, an exam that ended
+    /// meanwhile shows its result, and anything else is said on the question.
+    private func refused(_ error: QBankError, at position: Int) async {
+        if error.serverCode == .alreadyAnswered {
+            markSubmitted(position)
+        } else if error.serverCode == .examFinished {
+            if let ended = try? await app.client.exam(id: examID) {
+                if isSaving { show(ended) }
+            } else if isSaving {
+                phase = .running(.answering(problem: Wording.problem(error)))
             }
-            do {
-                try await sleep(delay)
-            } catch {
-                return
-            }
-            if Task.isCancelled || !isSaving { return }
-            delay = min(delay * 2, Self.longestRetryDelay)
+        } else if app.handle(error) {
+            phase = .running(.answering(problem: nil))
+        } else {
+            phase = .running(.answering(problem: Wording.problem(error)))
         }
     }
 
@@ -584,8 +636,8 @@ final class ExamModel {
     static let firstRetryDelay = Duration.seconds(1)
     static let longestRetryDelay = Duration.seconds(15)
 
-    /// A failed connection, or a proxy or a restarting server in front of the API: worth sending
-    /// again with the same id while the exam runs. A refusal from the API itself is final.
+    /// A failed connection, or a proxy or a restarting server in front of the API: worth asking for
+    /// the end again while the exam runs. A refusal from the API itself is final.
     nonisolated static func isTransient(_ error: QBankError) -> Bool {
         switch error {
         case .transport:
@@ -602,8 +654,8 @@ final class ExamModel {
     // MARK: Ending
 
     /// Ends the exam and shows the result: End exam, Finish exam beside the skipped questions, or
-    /// the one button of an end not confirmed yet. Her open answer, if one is still sending, is
-    /// dropped, as on the web: the end scores what the server has.
+    /// the one button of an end not confirmed yet. Her answer on its way is not dropped: it is saved
+    /// on the phone first, and the end waits for it.
     func end(_ reason: ExamEndReason) async {
         guard !app.frozen.refuses() else { return }
         switch running {
@@ -646,6 +698,15 @@ final class ExamModel {
             }
             return
         }
+        // Her held answers go first: an exam she ended takes nothing more, so the end would leave them out.
+        if let offline = app.offline, !offline.heldAnswers(examID: examID).isEmpty {
+            await offline.send()
+            if !offline.heldAnswers(examID: examID).isEmpty {
+                guard isRunning else { return }
+                pend(reason, problem: Self.heldProblem(isOnline: app.connection.isOnline), retry: true)
+                return
+            }
+        }
         do {
             let ended = try await app.client.finishExam(id: examID, reason: reason)
             endRetryDelay = Self.firstRetryDelay
@@ -664,6 +725,11 @@ final class ExamModel {
                 pend(reason, problem: "Could not end the exam. Check the connection and try again.", retry: false)
             }
         }
+    }
+
+    /// Why the end waits while answers are held on the phone.
+    static func heldProblem(isOnline: Bool) -> String {
+        "\(isOnline ? "QBank cannot be reached." : "No connection.") Your answers are kept on this \(Device.noun), and the exam finishes once they are sent. QBank keeps trying."
     }
 
     /// The end is not confirmed: the runner offers only it, and with `retry` the clock asks again

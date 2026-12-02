@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/attempts",
@@ -38,7 +38,7 @@
       "points": 1,
       "maxPoints": 2,
       "guessed": false,
-      "answeredAt": "2026-12-01T06:10:47.800Z",
+      "answeredAt": "2026-12-02T14:20:15.021Z",
       "inReview": true,
       "label": "Partly correct",
       "pointsText": "1 of 2 points",

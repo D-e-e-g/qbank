@@ -15,6 +15,8 @@ struct ExamResultView: View {
     var isWaitingToSend = false
     /// Scored on this phone, and QBank refused it, for this reason.
     var notSavedReason: String?
+    /// Her answers to this exam QBank ran that are held on the phone: QBank counts them in once it has them.
+    var heldAnswers = 0
     let close: (ExamExit) -> Void
     @State private var expanded: Set<String> = []
 
@@ -29,6 +31,10 @@ struct ExamResultView: View {
                     OfflineBanner.examNotSaved(reason: notSavedReason)
                         .padding(.top, QBankSpacing.space3)
                         .accessibilityIdentifier("examResult.notSaved")
+                } else if heldAnswers > 0 {
+                    OfflineBanner.examAnswersWaiting(heldAnswers)
+                        .padding(.top, QBankSpacing.space3)
+                        .accessibilityIdentifier("examResult.held")
                 }
                 head
                 stats

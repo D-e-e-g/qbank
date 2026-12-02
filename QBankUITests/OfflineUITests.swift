@@ -278,7 +278,7 @@ final class OfflineUITests: XCTestCase {
         XCTAssertTrue(app.buttons["exam.end"].appears(timeout: 10), "the exam runs on the phone")
         XCTAssertTrue(app.descendants(matching: .any)["exam.timer"].exists)
         answerOne(app)
-        XCTAssertFalse(app.descendants(matching: .any)["practice.waiting"].exists, "no No connection wait on the phone")
+        XCTAssertFalse(app.descendants(matching: .any)["exam.held"].exists, "nothing is held for QBank: the exam is on the phone")
         attach(app, "exam on the phone, one answered")
 
         // Force-quit and opened again, still without signal: Exam setup offers Resume.
@@ -343,6 +343,56 @@ final class OfflineUITests: XCTestCase {
         XCTAssertTrue(again.staticTexts["examResult.title"].appears(timeout: 10))
         XCTAssertFalse(again.descendants(matching: .any)["examResult.waiting"].exists, "the result is QBank's")
         attach(again, "exam result from QBank")
+    }
+
+    /// An exam QBank runs carries on when the connection drops midway: her answers are held on the
+    /// phone, she keeps going, and they send by themselves once the connection is back, so QBank's
+    /// result counts them.
+    @MainActor
+    func testAnExamStartedOnlineCarriesOnThroughADroppedConnection() throws {
+        let app = launch("signed-in")
+        XCTAssertTrue(app.navigationBars["NURS 310"].appears(timeout: 10))
+        tapVisible(app.buttons["course.tile.exam"], in: app)
+        XCTAssertTrue(app.navigationBars["Exam"].appears(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["exam.onPhone"].exists, "online, QBank runs the exam")
+        tapVisible(app.buttons["exam.folder.Week 1"], in: app)
+        let start = app.buttons["exam.start"]
+        reveal(start, in: app)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: start)], timeout: 10), .completed)
+        start.tap()
+        XCTAssertTrue(app.buttons["exam.end"].appears(timeout: 10))
+        answerOne(app)
+        let held = app.descendants(matching: .any)["exam.held"]
+        XCTAssertFalse(held.exists, "sent at once while online")
+
+        // The connection drops: no waiting under No connection, the next questions come straight away.
+        setNetwork(online: false)
+        answerOne(app)
+        XCTAssertTrue(held.appears(timeout: 5))
+        XCTAssertEqual(held.label, "No connection. Keep going: your answers are kept on this phone and send when you are back online.")
+        XCTAssertTrue(app.buttons["exam.submit"].exists, "she is on the next question")
+        answerOne(app)
+        XCTAssertTrue(held.exists)
+        attach(app, "exam carrying on without a connection, two answers held")
+
+        // She ends it still without a connection: the end waits for her held answers.
+        app.buttons["exam.end"].tap()
+        let sheet = app.staticTexts["The 3 questions you answered will be scored. Skipped and unreached questions score 0 and stay out of Review."]
+        XCTAssertTrue(sheet.appears(timeout: 5))
+        app.buttons["exam.endSheet.confirm"].tap()
+        let problem = app.descendants(matching: .any)["problem"]
+        XCTAssertTrue(problem.appears(timeout: 10))
+        XCTAssertEqual(problem.label, "No connection. Your answers are kept on this phone, and the exam finishes once they are sent. QBank keeps trying.")
+        XCTAssertEqual(app.buttons["exam.finishPending"].label, "End exam")
+        attach(app, "exam ended without a connection, waiting for the held answers")
+
+        // Back online, the held answers go first, then the end.
+        setNetwork(online: true)
+        XCTAssertTrue(app.staticTexts["examResult.title"].appears(timeout: 20))
+        XCTAssertFalse(app.descendants(matching: .any)["examResult.held"].exists)
+        let summary = app.descendants(matching: .any)["Score summary"]
+        XCTAssertTrue(summary.staticTexts["14"].exists, "QBank scored the 3 answers of 17, the held ones too")
+        attach(app, "exam result from QBank with the held answers")
     }
 
     // MARK: Helpers

@@ -103,6 +103,15 @@ extension OfflineBanner {
         )
     }
 
+    /// An exam result QBank scored before her answers held on the phone reached it.
+    static func examAnswersWaiting(_ count: Int) -> OfflineBanner {
+        OfflineBanner(
+            title: "\(Wording.count(count, "answer")) waiting to send",
+            message: "Kept on this \(Device.noun) when the connection dropped. QBank adds \(count == 1 ? "it" : "them") to this result when you are back online.",
+            systemImage: "arrow.up.circle"
+        )
+    }
+
     /// An exam result scored on the phone that QBank refused.
     static func examNotSaved(reason: String) -> OfflineBanner {
         OfflineBanner(

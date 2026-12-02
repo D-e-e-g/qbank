@@ -27,7 +27,8 @@ struct ExamView: View {
         Group {
             if model.isEnded, let exam = model.exam, let result = exam.result {
                 ExamResultView(
-                    exam: exam, result: result, kind: kind, isWaitingToSend: model.isWaitingToSend, notSavedReason: model.notSavedReason, close: close
+                    exam: exam, result: result, kind: kind, isWaitingToSend: model.isWaitingToSend, notSavedReason: model.notSavedReason,
+                    heldAnswers: model.heldCount, close: close
                 )
                 .transition(.opacity)
             } else {
@@ -49,6 +50,10 @@ struct ExamView: View {
         .onChange(of: model.isHeldOnPhone) {
             // Sent: QBank's result takes the place of the phone's.
             if !model.isHeldOnPhone { Task { await model.readSent() } }
+        }
+        .onChange(of: model.heldCount) { before, after in
+            // Her held answers reached QBank: the result it scored again with them takes the place of this one.
+            if after < before, after == 0 { Task { await model.readRescored() } }
         }
         .onChange(of: model.canEnd) {
             // Time ran out or the exam ended elsewhere while she was asked: nothing is left to end.
@@ -158,7 +163,7 @@ private struct ExamQuestionPage: View {
             if let problem = model.problem {
                 ProblemText(text: problem)
             }
-            if model.isWaiting {
+            if model.isHolding {
                 WaitingBanner()
             }
             if model.skippedLeft > 0 {

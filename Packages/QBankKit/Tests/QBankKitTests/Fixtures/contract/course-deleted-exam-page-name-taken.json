@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000901/deleted",
@@ -32,8 +32,8 @@
             }
           ],
           "pastExamCount": 1,
-          "deletedAt": "2026-12-01T06:10:54.301Z",
-          "undoUntil": "2026-12-31T06:10:54.301Z",
+          "deletedAt": "2026-12-02T14:20:21.992Z",
+          "undoUntil": "2027-01-01T14:20:21.992Z",
           "undoRefusal": "This course already has a page named Exam 2. Rename one of them, then bring this one back.",
           "deletedByAgent": null
         }

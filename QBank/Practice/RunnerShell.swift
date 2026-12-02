@@ -204,11 +204,11 @@ struct RunnerNote: View {
     }
 }
 
-/// "No connection. Your answer is saved as soon as you are back online."
+/// An exam carrying on without a connection: her answers are held on the phone and send by themselves.
 struct WaitingBanner: View {
     var body: some View {
         Label {
-            Text("No connection. Your answer is saved as soon as you are back online.")
+            Text("No connection. Keep going: your answers are kept on this \(Device.noun) and send when you are back online.")
                 .foregroundStyle(.qbank(.text1))
         } icon: {
             Image(systemName: "clock")
@@ -219,7 +219,7 @@ struct WaitingBanner: View {
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.qbank(.tintSoft), in: .rect(cornerRadius: QBankRadius.md, style: .continuous))
-        .accessibilityIdentifier("practice.waiting")
+        .accessibilityIdentifier("exam.held")
     }
 }
 
