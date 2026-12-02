@@ -30,6 +30,7 @@ enum AnswerRules {
         let guessed = try fields.bool("guessed", default: false)
         let sessionId = try fields.optionalUUID("studySessionId")
         let fromReview = try fields.optionalBool("fromReview") ?? false
+        let givenAt = try fields.optionalString("givenAt").map(givenTime)
         let response = fields.value("response")
         let shuffle = fields.value("shuffle") ?? .null
 
@@ -48,7 +49,7 @@ enum AnswerRules {
 
         let id = call.newID()
         let answeredAt = call.nowText
-        if let sessionId { try checkExamAnswer(call, examID: sessionId, questionID: question.id) }
+        let exam = try sessionId.map { try checkExamAnswer(call, examID: $0, questionID: question.id, givenAt: givenAt) }
         let sittingId = sessionId == nil ? try Sittings.sittingForAnswer(call, setLineageID: question.setLineageId, lineageID: question.lineageId, fromReview: fromReview) : nil
         try tx.execute(
             """
@@ -62,6 +63,8 @@ enum AnswerRules {
             ])
         try writeProgress(tx, lineageID: question.lineageId, attemptID: id, score: scored.score, guessed: guessed, answeredAt: answeredAt, inReview: inReview)
         if let sittingId { try Sittings.finishIfDone(call, sittingID: sittingId, setLineageID: question.setLineageId) }
+        // An answer that came in after its exam ended: the exam's score counts it now.
+        if let exam, !isOpen(exam, now: call.now) { try ExamStore.scoreAgain(call, exam) }
         try PlaceRules.remember(tx, courseID: question.courseId, at: answeredAt)
         let row = try tx.rows("SELECT * FROM attempt WHERE id = ?", [.text(id)])[0]
         return .created(saved(row, question: question, type: scored.type, inReview: inReview, replayed: false))
@@ -124,24 +127,38 @@ enum AnswerRules {
 
     // MARK: Exams
 
-    /// An exam answer is taken only while the exam is open (running, or in its grace), for a question it
-    /// drew, and once for each question.
-    private static func checkExamAnswer(_ call: BankCall, examID: String, questionID: String) throws {
+    /// An exam answer is taken while the exam is open (running, or in its grace), or, held on the
+    /// device, when she gave it before the end of an exam whose time ran out (`ExamClock.takesAnswer`);
+    /// for a question it drew, and once for each question. Answers with the exam.
+    private static func checkExamAnswer(_ call: BankCall, examID: String, questionID: String, givenAt: Date?) throws -> ExamRow {
         let tx = call.tx
-        guard let exam = try tx.rows("SELECT * FROM study_session WHERE id = ? AND mode = 'exam' AND deleted_at IS NULL", [.text(examID)]).first else {
+        guard let row = try tx.rows("SELECT * FROM study_session WHERE id = ? AND mode = 'exam' AND deleted_at IS NULL", [.text(examID)]).first else {
             throw BankRefusal.study(404, "exam_not_found", "That exam is not in the app.")
         }
-        if !isOpen(exam, now: call.now) { throw BankRefusal.study(409, "exam_finished", "This exam has ended. That answer was not saved.") }
-        let drawn = exam.text("question_ids").flatMap { try? JSONDecoder().decode([String].self, from: Data($0.utf8)) } ?? []
-        if !drawn.contains(questionID) { throw BankRefusal.study(400, "question_not_in_exam", "That question is not on this exam.") }
+        let exam = ExamRow(row)
+        if !ExamClock.takesAnswer(exam, givenAt: givenAt, now: call.now) {
+            throw BankRefusal.study(409, "exam_finished", "This exam has ended. That answer was not saved.")
+        }
+        if !exam.questionIds.contains(questionID) { throw BankRefusal.study(400, "question_not_in_exam", "That question is not on this exam.") }
         if try !tx.rows("SELECT id FROM attempt WHERE study_session_id = ? AND question_id = ?", [.text(examID), .text(questionID)]).isEmpty {
             throw BankRefusal.study(409, "already_answered", "That question was already answered on this exam.")
         }
+        return exam
+    }
+
+    /// `givenAt` as the server reads it: a date and time with its offset.
+    private static func givenTime(_ text: String) throws -> Date {
+        guard let date = QBankJSON.parseDate(text) else { throw BankRefusal.invalidRequest }
+        return date
     }
 
     /// Running, or in the grace after its time ran out: it takes an answer. Only its end is stored; the rest is told from the clock.
     static func isOpen(_ exam: StoreRow, now: Date) -> Bool {
-        ExamClock.isOpen(ExamRow(exam).status(now))
+        isOpen(ExamRow(exam), now: now)
+    }
+
+    static func isOpen(_ exam: ExamRow, now: Date) -> Bool {
+        ExamClock.isOpen(exam.status(now))
     }
 
     // MARK: Progress

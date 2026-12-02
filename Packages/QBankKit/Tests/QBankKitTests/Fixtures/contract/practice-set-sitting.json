@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "GET",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000301",
@@ -109,7 +109,7 @@
       "run": "midway",
       "sitting": {
         "id": "00000000-0000-4000-8018-000000000005",
-        "startedAt": "2026-12-01T06:10:49.388Z",
+        "startedAt": "2026-12-02T14:20:16.753Z",
         "answeredQuestionIds": [
           "00000000-0000-4000-8018-000000000002",
           "00000000-0000-4000-8018-000000000003"
@@ -122,7 +122,7 @@
             "points": 1,
             "maxPoints": 1,
             "guessed": false,
-            "answeredAt": "2026-12-01T06:10:49.367Z",
+            "answeredAt": "2026-12-02T14:20:16.733Z",
             "inReview": false,
             "label": "Correct",
             "pointsText": null,
@@ -147,7 +147,7 @@
             "points": 1,
             "maxPoints": 1,
             "guessed": false,
-            "answeredAt": "2026-12-01T06:10:49.388Z",
+            "answeredAt": "2026-12-02T14:20:16.753Z",
             "inReview": false,
             "label": "Correct",
             "pointsText": null,

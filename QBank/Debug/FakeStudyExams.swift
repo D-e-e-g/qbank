@@ -368,15 +368,17 @@ nonisolated extension FakeStudy {
         for id in expired { close(id, reason: .timeout) }
     }
 
-    /// An answer on a running exam. Nil when the submission is not for an exam.
-    func examAnswer(sessionID: String, clientAttemptID: String, questionID: String, response: AnswerResponse, guessed: Bool, shuffle: Layout?) -> Reply {
+    /// An answer on a running exam, or one held on the phone that she gave before its end.
+    func examAnswer(
+        sessionID: String, clientAttemptID: String, questionID: String, response: AnswerResponse, guessed: Bool, shuffle: Layout?, givenAt: Date? = nil
+    ) -> Reply {
         settleExpired()
         return state.withLock { state -> Reply in
             guard let index = state.exams.firstIndex(where: { $0.id == sessionID }) else {
                 return Self.failure(404, "exam_not_found", "That exam is not in the app.")
             }
             let exam = state.exams[index]
-            guard exam.isOpen(at: .now) else {
+            guard exam.takesAnswer(givenAt: givenAt, at: .now) else {
                 return Self.failure(409, "exam_finished", "This exam has ended. That answer was not saved.")
             }
             guard let served = exam.questions.first(where: { $0.id == questionID }), let question = Self.question(questionID) else {

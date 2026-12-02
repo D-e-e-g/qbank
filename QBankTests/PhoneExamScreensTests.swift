@@ -53,7 +53,7 @@ extension ExamModelTests {
         model.update(.single(1))
         await model.submit()
         #expect(model.index == 1 && model.isReturning, "back to the skipped one")
-        #expect(!model.isWaiting, "no No connection wait on the phone")
+        #expect(!model.isHolding, "nothing is held for QBank: the exam is on the phone")
         model.update(.single(0))
         await model.submit()
         for _ in 0..<300 where !model.isEnded { try? await Task.sleep(for: .milliseconds(10)) }

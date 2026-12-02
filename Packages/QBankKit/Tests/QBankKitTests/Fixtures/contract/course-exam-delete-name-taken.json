@@ -1,10 +1,10 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "DELETE",
     "path": "/api/course-exams/ce000000-0000-4000-8000-000000000903",
     "query": {
-      "confirm": "6e1f42e6f2f6f368"
+      "confirm": "f701caedc13f37f6"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null

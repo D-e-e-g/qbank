@@ -119,8 +119,24 @@ async function studying(): Promise<World> {
   await world.record("exam-grace", `/api/exams/${wrongId}`, 200);
   await world.record("exam-setup-grace", exams, 200);
   await endedAgo(120);
-  await world.record("exam-time-up", `/api/exams/${wrongId}`, 200);
+  const timeUp = await world.record("exam-time-up", `/api/exams/${wrongId}`, 200);
   await world.record("exam-setup-time-up", exams, 200);
+  // Answers the phone held while it had no connection arrive late, each saying when she gave it. One
+  // given before the wrong-questions exam's end is taken after its time ran out, and the exam is scored
+  // again with it; one given after that end, and one to the exam she finished, are refused.
+  const wrongEnd = Date.parse(timeUp.str("endsAt"));
+  const held = (clientAttemptId: string, questionId: string, studySessionId: string, givenAt: number): CallInit => ({
+    method: "POST",
+    json: { clientAttemptId, questionId, response: { type: "single", choice: 0 }, guessed: false, studySessionId, givenAt: new Date(givenAt).toISOString() },
+  });
+  const wrongQuestion = wrong.find("questions", "publicId", "E1").str("id");
+  await world.record("exam-attempt-held-after-end", "/api/attempts", 409, held("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", wrongQuestion, wrongId, wrongEnd + 1000));
+  const late = await world.record("exam-attempt-held", "/api/attempts", 201, held("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", wrongQuestion, wrongId, wrongEnd - 5000));
+  expect(late.get("replayed").value === false, "a held answer was not taken", late.value);
+  const rescored = await world.record("exam-held-rescored", `/api/exams/${wrongId}`, 200);
+  expect(rescored.get("result").get("answered").value === 1, "the exam was not scored again with the held answer", rescored.value);
+  expect(rescored.str("endReason") === "timeout", "scoring the exam again changed how it ended", rescored.value);
+  await world.record("exam-attempt-held-finished", "/api/attempts", 409, held("cccccccc-cccc-4ccc-8ccc-cccccccccccc", examQuestion("R2"), examId, Date.parse(exam.str("startedAt")) + 1000));
 
   await world.record("place-put", "/api/me/place", 200, { method: "PUT", json: { courseId } });
   await world.record("place", "/api/me/place", 200);

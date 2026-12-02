@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000201/exams",
@@ -30,16 +30,16 @@
       "pool": "wrong",
       "practiceWeeks": [],
       "timeLimitSeconds": 90,
-      "startedAt": "2026-12-01T06:10:47.908Z",
-      "endsAt": "2026-12-01T06:12:17.908Z",
+      "startedAt": "2026-12-02T14:20:15.141Z",
+      "endsAt": "2026-12-02T14:21:45.141Z",
       "status": "running",
       "finishedAt": null,
       "endReason": null,
       "receivedAt": null,
-      "serverNow": "2026-12-01T06:10:47.908Z",
+      "serverNow": "2026-12-02T14:20:15.141Z",
       "questions": [
         {
-          "id": "00000000-0000-4000-8010-000000000014",
+          "id": "00000000-0000-4000-8010-000000000013",
           "publicId": "E1",
           "position": 1,
           "type": "single",

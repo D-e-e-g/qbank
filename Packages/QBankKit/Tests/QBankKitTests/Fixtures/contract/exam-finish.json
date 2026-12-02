@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/exams/e0000000-0000-4000-8000-000000000201/finish",
@@ -30,48 +30,18 @@
         "Week 2"
       ],
       "timeLimitSeconds": 360,
-      "startedAt": "2026-12-01T06:10:47.859Z",
-      "endsAt": "2026-12-01T06:16:47.859Z",
+      "startedAt": "2026-12-02T14:20:15.086Z",
+      "endsAt": "2026-12-02T14:26:15.086Z",
       "status": "ended",
-      "finishedAt": "2026-12-01T06:10:47.890Z",
+      "finishedAt": "2026-12-02T14:20:15.120Z",
       "endReason": "finished",
       "receivedAt": null,
-      "serverNow": "2026-12-01T06:10:47.890Z",
+      "serverNow": "2026-12-02T14:20:15.120Z",
       "questions": [
-        {
-          "id": "00000000-0000-4000-8010-000000000012",
-          "publicId": "R2",
-          "position": 1,
-          "type": "single",
-          "topic": "Invented week 2 topic 2",
-          "cj": "Analyze cues",
-          "stem": "An invented stem.",
-          "ask": "Which is right?",
-          "rationale": "Invented rationale.",
-          "takeaway": "Invented takeaway.",
-          "body": {
-            "options": [
-              {
-                "t": "Right",
-                "ok": true
-              },
-              {
-                "t": "Wrong"
-              },
-              {
-                "t": "Also wrong"
-              }
-            ]
-          },
-          "table": null,
-          "images": [],
-          "terms": [],
-          "weekLabel": "Week 2"
-        },
         {
           "id": "00000000-0000-4000-8010-000000000011",
           "publicId": "R1",
-          "position": 2,
+          "position": 1,
           "type": "single",
           "topic": "Invented week 2 topic 1",
           "cj": "Analyze cues",
@@ -99,18 +69,48 @@
           "weekLabel": "Week 2"
         },
         {
+          "id": "00000000-0000-4000-8010-000000000012",
+          "publicId": "R2",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented week 2 topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
           "id": "00000000-0000-4000-8010-000000000013",
-          "publicId": "E2",
+          "publicId": "E1",
           "position": 3,
           "type": "single",
-          "topic": "Invented exam topic 2",
+          "topic": "Invented exam topic 1",
           "cj": "Analyze cues",
           "stem": "An invented exam stem.",
           "ask": "Which is right?",
           "rationale": "Invented exam rationale.",
           "takeaway": "Invented exam takeaway.",
           "body": {
-            "twinOf": "Q2",
+            "twinOf": "Q1",
             "options": [
               {
                 "t": "Right",
@@ -134,17 +134,17 @@
         },
         {
           "id": "00000000-0000-4000-8010-000000000014",
-          "publicId": "E1",
+          "publicId": "E2",
           "position": 4,
           "type": "single",
-          "topic": "Invented exam topic 1",
+          "topic": "Invented exam topic 2",
           "cj": "Analyze cues",
           "stem": "An invented exam stem.",
           "ask": "Which is right?",
           "rationale": "Invented exam rationale.",
           "takeaway": "Invented exam takeaway.",
           "body": {
-            "twinOf": "Q1",
+            "twinOf": "Q2",
             "options": [
               {
                 "t": "Right",
@@ -218,16 +218,6 @@
         ],
         "items": [
           {
-            "questionId": "00000000-0000-4000-8010-000000000012",
-            "status": "unanswered",
-            "label": "Not answered",
-            "points": 0,
-            "maxPoints": 1,
-            "guessed": false,
-            "response": null,
-            "shuffle": null
-          },
-          {
             "questionId": "00000000-0000-4000-8010-000000000011",
             "status": "correct",
             "label": "Correct",
@@ -246,6 +236,16 @@
                 1
               ]
             }
+          },
+          {
+            "questionId": "00000000-0000-4000-8010-000000000012",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
           },
           {
             "questionId": "00000000-0000-4000-8010-000000000013",

@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "make-questions",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.698Z",
+      "at": "2026-12-02T14:20:23.355Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:55.698Z"
+          "expiresAt": "2028-01-06T14:20:23.355Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.747Z",
+      "at": "2026-12-02T14:20:23.403Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.753Z",
+      "at": "2026-12-02T14:20:23.408Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.759Z",
+      "at": "2026-12-02T14:20:23.412Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -143,7 +143,7 @@
     {
       "step": "request",
       "name": "question-maker",
-      "at": "2026-12-01T06:10:55.765Z",
+      "at": "2026-12-02T14:20:23.418Z",
       "request": {
         "method": "GET",
         "path": "/api/question-maker",
@@ -205,7 +205,7 @@
     {
       "step": "request",
       "name": "question-job-start",
-      "at": "2026-12-01T06:10:55.768Z",
+      "at": "2026-12-02T14:20:23.421Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -303,8 +303,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.768-05",
-          "updatedAt": "2026-12-01 01:10:55.768-05",
+          "createdAt": "2026-12-02 09:20:23.421-05",
+          "updatedAt": "2026-12-02 09:20:23.421-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -321,7 +321,7 @@
     {
       "step": "request",
       "name": "question-job-samples",
-      "at": "2026-12-01T06:10:55.784Z",
+      "at": "2026-12-02T14:20:23.436Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401",
@@ -408,8 +408,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.768-05",
-          "updatedAt": "2026-12-01 01:10:55.784-05",
+          "createdAt": "2026-12-02 09:20:23.421-05",
+          "updatedAt": "2026-12-02 09:20:23.436-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -426,7 +426,7 @@
     {
       "step": "request",
       "name": "question-samples",
-      "at": "2026-12-01T06:10:55.788Z",
+      "at": "2026-12-02T14:20:23.441Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/samples",
@@ -639,7 +639,7 @@
     {
       "step": "request",
       "name": "question-samples-revise",
-      "at": "2026-12-01T06:10:55.791Z",
+      "at": "2026-12-02T14:20:23.446Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/samples/revise",
@@ -733,8 +733,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.768-05",
-          "updatedAt": "2026-12-01 01:10:55.791-05",
+          "createdAt": "2026-12-02 09:20:23.421-05",
+          "updatedAt": "2026-12-02 09:20:23.446-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -751,7 +751,7 @@
     {
       "step": "request",
       "name": "question-samples-revised",
-      "at": "2026-12-01T06:10:55.798Z",
+      "at": "2026-12-02T14:20:23.455Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/samples",
@@ -964,7 +964,7 @@
     {
       "step": "request",
       "name": "question-result-not-finished",
-      "at": "2026-12-01T06:10:55.801Z",
+      "at": "2026-12-02T14:20:23.459Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/result",
@@ -984,7 +984,7 @@
     {
       "step": "request",
       "name": "question-samples-accept",
-      "at": "2026-12-01T06:10:55.804Z",
+      "at": "2026-12-02T14:20:23.461Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/samples/accept",
@@ -1073,8 +1073,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.768-05",
-          "updatedAt": "2026-12-01 01:10:55.804-05",
+          "createdAt": "2026-12-02 09:20:23.421-05",
+          "updatedAt": "2026-12-02 09:20:23.461-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1091,7 +1091,7 @@
     {
       "step": "request",
       "name": "question-job-done",
-      "at": "2026-12-01T06:10:55.838Z",
+      "at": "2026-12-02T14:20:23.497Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401",
@@ -1189,9 +1189,9 @@
               "kind": "exam"
             }
           ],
-          "createdAt": "2026-12-01 01:10:55.768-05",
-          "updatedAt": "2026-12-01 01:10:55.838-05",
-          "finishedAt": "2026-12-01 01:10:55.838-05",
+          "createdAt": "2026-12-02 09:20:23.421-05",
+          "updatedAt": "2026-12-02 09:20:23.496-05",
+          "finishedAt": "2026-12-02 09:20:23.496-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -1207,7 +1207,7 @@
     {
       "step": "request",
       "name": "question-result",
-      "at": "2026-12-01T06:10:55.843Z",
+      "at": "2026-12-02T14:20:23.502Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000401/result",
@@ -1381,7 +1381,7 @@
     {
       "step": "request",
       "name": "question-job-file-start",
-      "at": "2026-12-01T06:10:55.846Z",
+      "at": "2026-12-02T14:20:23.505Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -1472,8 +1472,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.846-05",
-          "updatedAt": "2026-12-01 01:10:55.846-05",
+          "createdAt": "2026-12-02 09:20:23.505-05",
+          "updatedAt": "2026-12-02 09:20:23.505-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1490,7 +1490,7 @@
     {
       "step": "request",
       "name": "question-job-copy-start",
-      "at": "2026-12-01T06:10:55.855Z",
+      "at": "2026-12-02T14:20:23.514Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -1570,8 +1570,8 @@
           "title": null,
           "photoCount": 2,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.855-05",
-          "updatedAt": "2026-12-01 01:10:55.855-05",
+          "createdAt": "2026-12-02 09:20:23.514-05",
+          "updatedAt": "2026-12-02 09:20:23.514-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1588,7 +1588,7 @@
     {
       "step": "request",
       "name": "question-job-copies",
-      "at": "2026-12-01T06:10:55.864Z",
+      "at": "2026-12-02T14:20:23.523Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000403",
@@ -1651,8 +1651,8 @@
           "title": null,
           "photoCount": 2,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.855-05",
-          "updatedAt": "2026-12-01 01:10:55.864-05",
+          "createdAt": "2026-12-02 09:20:23.514-05",
+          "updatedAt": "2026-12-02 09:20:23.522-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -1669,7 +1669,7 @@
     {
       "step": "request",
       "name": "question-copies",
-      "at": "2026-12-01T06:10:55.867Z",
+      "at": "2026-12-02T14:20:23.526Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000403/copies",
@@ -1938,7 +1938,7 @@
     {
       "step": "request",
       "name": "question-copies-accept-invalid",
-      "at": "2026-12-01T06:10:55.870Z",
+      "at": "2026-12-02T14:20:23.528Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000403/copies/accept",
@@ -1979,7 +1979,7 @@
     {
       "step": "request",
       "name": "question-copies-accept",
-      "at": "2026-12-01T06:10:55.873Z",
+      "at": "2026-12-02T14:20:23.532Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000403/copies/accept",
@@ -2084,8 +2084,8 @@
           "title": null,
           "photoCount": 2,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.855-05",
-          "updatedAt": "2026-12-01 01:10:55.873-05",
+          "createdAt": "2026-12-02 09:20:23.514-05",
+          "updatedAt": "2026-12-02 09:20:23.532-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -2102,7 +2102,7 @@
     {
       "step": "request",
       "name": "question-result-copies",
-      "at": "2026-12-01T06:10:55.890Z",
+      "at": "2026-12-02T14:20:23.549Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000403/result",
@@ -2163,7 +2163,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.893Z",
+      "at": "2026-12-02T14:20:23.552Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -2254,8 +2254,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.893-05",
-          "updatedAt": "2026-12-01 01:10:55.893-05",
+          "createdAt": "2026-12-02 09:20:23.552-05",
+          "updatedAt": "2026-12-02 09:20:23.552-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -2272,7 +2272,7 @@
     {
       "step": "request",
       "name": "question-job-cancel",
-      "at": "2026-12-01T06:10:55.900Z",
+      "at": "2026-12-02T14:20:23.559Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000404/cancel",
@@ -2356,9 +2356,9 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:55.893-05",
-          "updatedAt": "2026-12-01 01:10:55.9-05",
-          "finishedAt": "2026-12-01 01:10:55.9-05",
+          "createdAt": "2026-12-02 09:20:23.552-05",
+          "updatedAt": "2026-12-02 09:20:23.559-05",
+          "finishedAt": "2026-12-02 09:20:23.559-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -2374,7 +2374,7 @@
     {
       "step": "request",
       "name": "question-job-cancel-finished",
-      "at": "2026-12-01T06:10:55.904Z",
+      "at": "2026-12-02T14:20:23.564Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000404/cancel",
@@ -2394,7 +2394,7 @@
     {
       "step": "request",
       "name": "question-jobs",
-      "at": "2026-12-01T06:10:55.906Z",
+      "at": "2026-12-02T14:20:23.566Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs",
@@ -2480,9 +2480,9 @@
               "title": null,
               "photoCount": 0,
               "sets": [],
-              "createdAt": "2026-12-01 01:10:55.893-05",
-              "updatedAt": "2026-12-01 01:10:55.9-05",
-              "finishedAt": "2026-12-01 01:10:55.9-05",
+              "createdAt": "2026-12-02 09:20:23.552-05",
+              "updatedAt": "2026-12-02 09:20:23.559-05",
+              "finishedAt": "2026-12-02 09:20:23.559-05",
               "failure": null,
               "warnings": [],
               "usage": {
@@ -2556,9 +2556,9 @@
                   "kind": "exam"
                 }
               ],
-              "createdAt": "2026-12-01 01:10:55.855-05",
-              "updatedAt": "2026-12-01 01:10:55.89-05",
-              "finishedAt": "2026-12-01 01:10:55.89-05",
+              "createdAt": "2026-12-02 09:20:23.514-05",
+              "updatedAt": "2026-12-02 09:20:23.549-05",
+              "finishedAt": "2026-12-02 09:20:23.549-05",
               "failure": null,
               "warnings": [],
               "usage": {
@@ -2635,8 +2635,8 @@
               "title": null,
               "photoCount": 0,
               "sets": [],
-              "createdAt": "2026-12-01 01:10:55.846-05",
-              "updatedAt": "2026-12-01 01:10:55.855-05",
+              "createdAt": "2026-12-02 09:20:23.505-05",
+              "updatedAt": "2026-12-02 09:20:23.514-05",
               "finishedAt": null,
               "failure": null,
               "warnings": [
@@ -2741,9 +2741,9 @@
                   "kind": "exam"
                 }
               ],
-              "createdAt": "2026-12-01 01:10:55.768-05",
-              "updatedAt": "2026-12-01 01:10:55.838-05",
-              "finishedAt": "2026-12-01 01:10:55.838-05",
+              "createdAt": "2026-12-02 09:20:23.421-05",
+              "updatedAt": "2026-12-02 09:20:23.496-05",
+              "finishedAt": "2026-12-02 09:20:23.496-05",
               "failure": null,
               "warnings": [],
               "usage": {
@@ -2761,7 +2761,7 @@
     {
       "step": "request",
       "name": "question-job-daily-limit",
-      "at": "2026-12-01T06:10:55.909Z",
+      "at": "2026-12-02T14:20:23.570Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -2784,14 +2784,14 @@
         "body": {
           "error": "daily_limit",
           "message": "You have started 4 sets in the last 24 hours, the most for one day. You can start another in 24 hours.",
-          "availableAt": "2026-12-02T06:10:55.768Z"
+          "availableAt": "2026-12-03T14:20:23.421Z"
         }
       }
     },
     {
       "step": "request",
       "name": "question-maker-daily-limit",
-      "at": "2026-12-01T06:10:55.913Z",
+      "at": "2026-12-02T14:20:23.574Z",
       "request": {
         "method": "GET",
         "path": "/api/question-maker",
@@ -2807,7 +2807,7 @@
           "reason": "You have started 4 sets in the last 24 hours, the most for one day.",
           "dailyLimit": 4,
           "startedToday": 4,
-          "nextAvailableAt": "2026-12-02T06:10:55.768Z",
+          "nextAvailableAt": "2026-12-03T14:20:23.421Z",
           "levels": [
             {
               "level": "exam",
@@ -2853,7 +2853,7 @@
     {
       "step": "request",
       "name": "question-job-not-found",
-      "at": "2026-12-01T06:10:55.916Z",
+      "at": "2026-12-02T14:20:23.577Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs/a0b00000-0000-4000-8000-000000000499",

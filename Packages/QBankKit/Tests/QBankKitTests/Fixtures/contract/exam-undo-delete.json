@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/exams/e0000000-0000-4000-8000-000000000701/undo-delete",
@@ -26,10 +26,10 @@
       ],
       "questionCount": 3,
       "timeLimitSeconds": 270,
-      "startedAt": "2026-12-01T06:10:52.628Z",
-      "endsAt": "2026-12-01T06:15:22.628Z",
+      "startedAt": "2026-12-02T14:20:20.242Z",
+      "endsAt": "2026-12-02T14:24:50.242Z",
       "status": "ended",
-      "finishedAt": "2026-12-01T06:10:52.652Z",
+      "finishedAt": "2026-12-02T14:20:20.267Z",
       "endReason": "finished",
       "answeredCount": 2,
       "fullyRight": 2,

@@ -80,13 +80,15 @@ struct ExamWorld {
 
     /// Answers a question of an exam with choice `choice`.
     @discardableResult
-    mutating func answer(_ question: String, choice: Int, exam: String? = nil, guessed: Bool = false) async throws -> (status: Int, body: JSONValue) {
+    /// - Parameter givenAt: For an answer the phone held, when she gave it, in seconds after the start.
+    mutating func answer(_ question: String, choice: Int, exam: String? = nil, guessed: Bool = false, givenAt: Int? = nil) async throws -> (status: Int, body: JSONValue) {
         attempts += 1
         var body: [String: JSONValue] = [
             "clientAttemptId": .string(StudySet.attemptID(attempts)), "questionId": .string(question),
             "response": .object(["type": .string("single"), "choice": .number(Double(choice))]), "guessed": .bool(guessed),
         ]
         if let exam { body["studySessionId"] = .string(exam) }
+        if let givenAt { body["givenAt"] = .string(time(Double(givenAt))) }
         return try await harness.send("POST", "/api/attempts", .object(body))
     }
 

@@ -174,38 +174,6 @@ struct ExamModelTests {
         #expect(model.exam?.endReason == .timeout)
     }
 
-    @Test func aDroppedConnectionIsRetriedWithTheSameId() async throws {
-        let server = StubServer([
-            "GET /api/exams/e1": .ok(StudyBodies.exam()),
-            "POST /api/attempts": .offline,
-        ])
-        var waits: [Duration] = []
-        var model: ExamModel?
-        var sawWaiting = false
-        model = Self.model(
-            server,
-            sleep: { delay in
-                waits.append(delay)
-                sawWaiting = sawWaiting || model?.isWaiting == true
-                if waits.count == 3 {
-                    server["POST /api/attempts"] = StubServer.Reply(status: 201, body: StudyBodies.saved(question: "e1-q0", attempt: "attempt-1"))
-                }
-            })
-        let exam = try #require(model)
-        await exam.load()
-        exam.update(.single(0))
-        await exam.submit()
-        #expect(waits == [.seconds(1), .seconds(2), .seconds(4)])
-        #expect(sawWaiting)
-        #expect(!exam.isWaiting)
-        let ids = server.requests.filter { $0.httpMethod == "POST" }.map { request in
-            request.httpBody.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }?["clientAttemptId"] as? String
-        }
-        #expect(ids.count == 4)
-        #expect(Set(ids) == ["attempt-1"])
-        #expect(exam.index == 1)
-    }
-
     @Test func endingEarlyScoresWhatSheAnswered() async throws {
         let server = StubServer([
             "GET /api/exams/e1": .ok(StudyBodies.exam()),
@@ -253,33 +221,6 @@ struct ExamModelTests {
         model.tick()
         try await Task.sleep(for: .milliseconds(30))
         #expect(server.calls.filter { $0 == "POST /api/exams/e1/finish" }.count == 1)
-    }
-
-    @Test func anAnswerStillRetryingStopsWhenTheExamTurnsOutEnded() async throws {
-        let server = StubServer([
-            "GET /api/exams/e1": .ok(StudyBodies.exam()),
-            "POST /api/attempts": .offline,
-        ])
-        var model: ExamModel?
-        var retries = 0
-        model = Self.model(
-            server,
-            sleep: { _ in
-                retries += 1
-                if retries == 1 {
-                    // She comes back to the app: the server has ended the exam meanwhile.
-                    server["GET /api/exams/e1"] = .ok(StudyBodies.exam(ended: "timeout", result: StudyBodies.result()))
-                    await model?.resync()
-                }
-            })
-        let exam = try #require(model)
-        await exam.load()
-        exam.update(.single(0))
-        await exam.submit()
-        #expect(exam.phase == .ended)
-        #expect(retries == 1, "no retry after the exam ended")
-        #expect(exam.running == nil)
-        #expect(!exam.isWaiting)
     }
 
     @Test func theTimeRunningOutEndsTheExam() async throws {
@@ -511,31 +452,6 @@ struct ExamModelTests {
         server["GET /api/exams/e1"] = .ok(StudyBodies.exam(ended: "left", result: StudyBodies.result()))
         await model.resync()
         #expect(model.phase == .ended)
-    }
-
-    @Test func endingWhileAnAnswerIsSavingDropsTheAnswer() async throws {
-        let server = StubServer([
-            "GET /api/exams/e1": .ok(StudyBodies.exam()),
-            "POST /api/attempts": .offline,
-            "POST /api/exams/e1/finish": .ok(StudyBodies.exam(ended: "left", result: StudyBodies.result())),
-        ])
-        var model: ExamModel?
-        var ended = false
-        model = Self.model(
-            server,
-            sleep: { _ in
-                guard !ended, let exam = model else { return }
-                ended = true
-                #expect(exam.isWaiting)
-                #expect(exam.canEnd, "End exam stays offered while an answer waits")
-                await exam.end(.left)
-            })
-        let exam = try #require(model)
-        await exam.load()
-        exam.update(.single(0))
-        await exam.submit()
-        #expect(exam.phase == .ended)
-        #expect(server.calls.filter { $0 == "POST /api/attempts" }.count == 1, "no retry once the end went through")
     }
 
     @Test func theOwnerSeesAnExamWithEveryAnswerInWithoutFinishingIt() async throws {

@@ -1,10 +1,10 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "DELETE",
     "path": "/api/folders/f0000000-0000-4000-8000-000000000701",
     "query": {
-      "confirm": "1ce4b28c42659317"
+      "confirm": "6b5c29c9f2057ab1"
     },
     "authorization": "Bearer synthetic-session-token",
     "body": null

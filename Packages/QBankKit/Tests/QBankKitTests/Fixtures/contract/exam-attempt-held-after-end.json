@@ -1,0 +1,28 @@
+{
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "request": {
+    "method": "POST",
+    "path": "/api/attempts",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "clientAttemptId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "questionId": "00000000-0000-4000-8010-000000000013",
+      "response": {
+        "type": "single",
+        "choice": 0
+      },
+      "guessed": false,
+      "studySessionId": "e0000000-0000-4000-8000-000000000202",
+      "givenAt": "2026-12-02T14:18:16.177Z"
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {},
+    "body": {
+      "error": "exam_finished",
+      "message": "This exam has ended. That answer was not saved."
+    }
+  }
+}

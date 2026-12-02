@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "practice-restoring",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:48.603Z",
+      "at": "2026-12-02T14:20:15.927Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:48.603Z"
+          "expiresAt": "2028-01-06T14:20:15.927Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:48.653Z",
+      "at": "2026-12-02T14:20:15.978Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:48.659Z",
+      "at": "2026-12-02T14:20:15.985Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:48.665Z",
+      "at": "2026-12-02T14:20:15.991Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -144,7 +144,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:48.673Z",
+      "at": "2026-12-02T14:20:16.000Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -181,7 +181,7 @@
     {
       "step": "request",
       "name": "practice-set-restore",
-      "at": "2026-12-01T06:10:48.681Z",
+      "at": "2026-12-02T14:20:16.008Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/00000000-0000-4000-8011-000000000005/restore",
@@ -197,8 +197,8 @@
           "title": "Week 1 - Set 1: Invented basics",
           "description": "Invented practice questions.",
           "questionCount": 2,
-          "importedAt": "2026-12-01T06:10:48.665Z",
-          "activeSince": "2026-12-01T06:10:48.681Z",
+          "importedAt": "2026-12-02T14:20:15.991Z",
+          "activeSince": "2026-12-02T14:20:16.008Z",
           "status": "restored",
           "canRestore": true,
           "answeredCount": 0,
@@ -217,7 +217,7 @@
     {
       "step": "request",
       "name": "practice-set-restore-not-current",
-      "at": "2026-12-01T06:10:48.689Z",
+      "at": "2026-12-02T14:20:16.016Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/00000000-0000-4000-8011-000000000005/restore",

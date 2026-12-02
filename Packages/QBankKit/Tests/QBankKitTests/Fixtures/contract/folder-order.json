@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "PUT",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000101/folder-order",
@@ -29,8 +29,8 @@
               "title": "Week 1 - Set 1: Invented week 1",
               "description": "Invented practice questions for week 1.",
               "questionCount": 3,
-              "importedAt": "2026-12-01T06:10:50.912Z",
-              "activeSince": "2026-12-01T06:10:50.912Z",
+              "importedAt": "2026-12-02T14:20:18.322Z",
+              "activeSince": "2026-12-02T14:20:18.322Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -60,8 +60,8 @@
               "title": "Week 2 - Set 1: Invented week 2",
               "description": "Invented practice questions for week 2.",
               "questionCount": 2,
-              "importedAt": "2026-12-01T06:10:50.918Z",
-              "activeSince": "2026-12-01T06:10:50.918Z",
+              "importedAt": "2026-12-02T14:20:18.330Z",
+              "activeSince": "2026-12-02T14:20:18.330Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,

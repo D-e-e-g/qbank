@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "admin",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:39.266Z",
+      "at": "2026-12-02T14:20:06.203Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:39.266Z"
+          "expiresAt": "2028-01-06T14:20:06.203Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:39.366Z",
+      "at": "2026-12-02T14:20:06.300Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -76,14 +76,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:39.366Z"
+          "expiresAt": "2028-01-06T14:20:06.300Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:39.459Z",
+      "at": "2026-12-02T14:20:06.390Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -115,14 +115,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:39.459Z"
+          "expiresAt": "2028-01-06T14:20:06.390Z"
         }
       }
     },
     {
       "step": "request",
       "name": "admin-students",
-      "at": "2026-12-01T06:10:39.506Z",
+      "at": "2026-12-02T14:20:06.435Z",
       "request": {
         "method": "GET",
         "path": "/api/admin/students",
@@ -139,13 +139,13 @@
               "id": "synthetic-user-2",
               "email": "student@example.com",
               "name": "Sam Student",
-              "createdAt": "2026-12-01T06:10:39.321Z"
+              "createdAt": "2026-12-02T14:20:06.258Z"
             },
             {
               "id": "synthetic-user-3",
               "email": "second.user@example.com",
               "name": "Second User",
-              "createdAt": "2026-12-01T06:10:39.413Z"
+              "createdAt": "2026-12-02T14:20:06.347Z"
             }
           ],
           "viewingId": "synthetic-user-2"
@@ -155,7 +155,7 @@
     {
       "step": "request",
       "name": "admin-read-only",
-      "at": "2026-12-01T06:10:39.510Z",
+      "at": "2026-12-02T14:20:06.438Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",

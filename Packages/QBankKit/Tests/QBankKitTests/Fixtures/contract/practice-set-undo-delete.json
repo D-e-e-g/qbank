@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "POST",
     "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702/undo-delete",
@@ -21,13 +21,13 @@
           "title": "Heart A",
           "description": "Invented set.",
           "questionCount": 4,
-          "importedAt": "2026-12-01T06:10:52.502Z",
-          "activeSince": "2026-12-01T06:10:52.502Z",
+          "importedAt": "2026-12-02T14:20:20.079Z",
+          "activeSince": "2026-12-02T14:20:20.079Z",
           "status": "imported",
           "canRestore": false,
           "answeredCount": 3,
           "fullyRightCount": 2,
-          "lastAnsweredAt": "2026-12-01T06:10:52.572Z",
+          "lastAnsweredAt": "2026-12-02T14:20:20.171Z",
           "run": "midway",
           "sitting": {
             "answeredCount": 3
@@ -45,13 +45,13 @@
           "title": "Heart B",
           "description": "Invented set.",
           "questionCount": 3,
-          "importedAt": "2026-12-01T06:10:52.509Z",
-          "activeSince": "2026-12-01T06:10:52.509Z",
+          "importedAt": "2026-12-02T14:20:20.087Z",
+          "activeSince": "2026-12-02T14:20:20.087Z",
           "status": "imported",
           "canRestore": false,
           "answeredCount": 1,
           "fullyRightCount": 0,
-          "lastAnsweredAt": "2026-12-01T06:10:52.584Z",
+          "lastAnsweredAt": "2026-12-02T14:20:20.189Z",
           "run": "midway",
           "sitting": {
             "answeredCount": 1

@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "topics",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:54.961Z",
+      "at": "2026-12-02T14:20:22.635Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:54.961Z"
+          "expiresAt": "2028-01-06T14:20:22.635Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.010Z",
+      "at": "2026-12-02T14:20:22.682Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.016Z",
+      "at": "2026-12-02T14:20:22.688Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.021Z",
+      "at": "2026-12-02T14:20:22.693Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -134,7 +134,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.026Z",
+      "at": "2026-12-02T14:20:22.698Z",
       "request": {
         "method": "PATCH",
         "path": "/api/semesters/3d9a9957-5eb2-4949-b1f7-086f1e51ff62",
@@ -153,7 +153,7 @@
           "name": "Semester 2",
           "startsOn": null,
           "endsOn": null,
-          "archivedAt": "2026-12-01T06:10:55.026Z",
+          "archivedAt": "2026-12-02T14:20:22.698Z",
           "courses": []
         }
       }
@@ -161,7 +161,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.032Z",
+      "at": "2026-12-02T14:20:22.704Z",
       "request": {
         "method": "POST",
         "path": "/api/topics",
@@ -195,7 +195,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.036Z",
+      "at": "2026-12-02T14:20:22.708Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -232,7 +232,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.042Z",
+      "at": "2026-12-02T14:20:22.714Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -268,7 +268,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.047Z",
+      "at": "2026-12-02T14:20:22.719Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/70000000-0000-4000-8000-000000000001",
@@ -306,8 +306,8 @@
                   "title": "Invented cardiac drugs",
                   "description": "Invented practice questions.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T06:10:55.036Z",
-                  "activeSince": "2026-12-01T06:10:55.036Z",
+                  "importedAt": "2026-12-02T14:20:22.708Z",
+                  "activeSince": "2026-12-02T14:20:22.708Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -332,8 +332,8 @@
                   "title": "Invented loose questions",
                   "description": "Invented practice questions.",
                   "questionCount": 1,
-                  "importedAt": "2026-12-01T06:10:55.042Z",
-                  "activeSince": "2026-12-01T06:10:55.042Z",
+                  "importedAt": "2026-12-02T14:20:22.714Z",
+                  "activeSince": "2026-12-02T14:20:22.714Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -362,8 +362,8 @@
                   "title": "Invented loose questions",
                   "description": "Invented practice questions.",
                   "questionCount": 1,
-                  "importedAt": "2026-12-01T06:10:55.042Z",
-                  "activeSince": "2026-12-01T06:10:55.042Z",
+                  "importedAt": "2026-12-02T14:20:22.714Z",
+                  "activeSince": "2026-12-02T14:20:22.714Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -391,8 +391,8 @@
                   "title": "Invented cardiac drugs",
                   "description": "Invented practice questions.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T06:10:55.036Z",
-                  "activeSince": "2026-12-01T06:10:55.036Z",
+                  "importedAt": "2026-12-02T14:20:22.708Z",
+                  "activeSince": "2026-12-02T14:20:22.708Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -418,7 +418,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.055Z",
+      "at": "2026-12-02T14:20:22.726Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/70000000-0000-4000-8000-000000000001/course-exams",
@@ -453,7 +453,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.061Z",
+      "at": "2026-12-02T14:20:22.731Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -480,7 +480,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-01T06:10:55.061Z",
+          "answeredAt": "2026-12-02T14:20:22.731Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -492,7 +492,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.069Z",
+      "at": "2026-12-02T14:20:22.739Z",
       "request": {
         "method": "POST",
         "path": "/api/topics",
@@ -526,7 +526,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.072Z",
+      "at": "2026-12-02T14:20:22.742Z",
       "request": {
         "method": "PATCH",
         "path": "/api/courses/70000000-0000-4000-8000-000000000002",
@@ -545,7 +545,7 @@
           "code": "",
           "title": "Invented Spanish Verbs",
           "sortOrder": 2,
-          "archivedAt": "2026-12-01T06:10:55.072Z",
+          "archivedAt": "2026-12-02T14:20:22.742Z",
           "questionCount": 0,
           "weekCount": 0,
           "folderCount": 0,
@@ -560,7 +560,7 @@
     {
       "step": "request",
       "name": "semesters-with-topics",
-      "at": "2026-12-01T06:10:55.078Z",
+      "at": "2026-12-02T14:20:22.748Z",
       "request": {
         "method": "GET",
         "path": "/api/semesters",
@@ -605,7 +605,7 @@
               "name": "Semester 2",
               "startsOn": null,
               "endsOn": null,
-              "archivedAt": "2026-12-01T06:10:55.026Z",
+              "archivedAt": "2026-12-02T14:20:22.698Z",
               "courses": []
             }
           ],
@@ -632,7 +632,7 @@
               "code": "",
               "title": "Invented Spanish Verbs",
               "sortOrder": 2,
-              "archivedAt": "2026-12-01T06:10:55.072Z",
+              "archivedAt": "2026-12-02T14:20:22.742Z",
               "questionCount": 0,
               "weekCount": 0,
               "folderCount": 0,
@@ -649,7 +649,7 @@
     {
       "step": "request",
       "name": "topic",
-      "at": "2026-12-01T06:10:55.084Z",
+      "at": "2026-12-02T14:20:22.753Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/70000000-0000-4000-8000-000000000001",
@@ -687,13 +687,13 @@
                   "title": "Invented cardiac drugs",
                   "description": "Invented practice questions.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T06:10:55.036Z",
-                  "activeSince": "2026-12-01T06:10:55.036Z",
+                  "importedAt": "2026-12-02T14:20:22.708Z",
+                  "activeSince": "2026-12-02T14:20:22.708Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 1,
                   "fullyRightCount": 0,
-                  "lastAnsweredAt": "2026-12-01T06:10:55.061Z",
+                  "lastAnsweredAt": "2026-12-02T14:20:22.731Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 1
@@ -715,8 +715,8 @@
                   "title": "Invented loose questions",
                   "description": "Invented practice questions.",
                   "questionCount": 1,
-                  "importedAt": "2026-12-01T06:10:55.042Z",
-                  "activeSince": "2026-12-01T06:10:55.042Z",
+                  "importedAt": "2026-12-02T14:20:22.714Z",
+                  "activeSince": "2026-12-02T14:20:22.714Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -745,13 +745,13 @@
                   "title": "Invented cardiac drugs",
                   "description": "Invented practice questions.",
                   "questionCount": 2,
-                  "importedAt": "2026-12-01T06:10:55.036Z",
-                  "activeSince": "2026-12-01T06:10:55.036Z",
+                  "importedAt": "2026-12-02T14:20:22.708Z",
+                  "activeSince": "2026-12-02T14:20:22.708Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 1,
                   "fullyRightCount": 0,
-                  "lastAnsweredAt": "2026-12-01T06:10:55.061Z",
+                  "lastAnsweredAt": "2026-12-02T14:20:22.731Z",
                   "run": "midway",
                   "sitting": {
                     "answeredCount": 1
@@ -777,8 +777,8 @@
                   "title": "Invented loose questions",
                   "description": "Invented practice questions.",
                   "questionCount": 1,
-                  "importedAt": "2026-12-01T06:10:55.042Z",
-                  "activeSince": "2026-12-01T06:10:55.042Z",
+                  "importedAt": "2026-12-02T14:20:22.714Z",
+                  "activeSince": "2026-12-02T14:20:22.714Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -817,7 +817,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:55.091Z",
+      "at": "2026-12-02T14:20:22.761Z",
       "request": {
         "method": "PUT",
         "path": "/api/me/place",
@@ -838,7 +838,7 @@
     {
       "step": "request",
       "name": "place-topic",
-      "at": "2026-12-01T06:10:55.094Z",
+      "at": "2026-12-02T14:20:22.764Z",
       "request": {
         "method": "GET",
         "path": "/api/me/place",
@@ -857,7 +857,7 @@
     {
       "step": "request",
       "name": "topic-create",
-      "at": "2026-12-01T06:10:55.096Z",
+      "at": "2026-12-02T14:20:22.767Z",
       "request": {
         "method": "POST",
         "path": "/api/topics",
@@ -891,7 +891,7 @@
     {
       "step": "request",
       "name": "topic-order",
-      "at": "2026-12-01T06:10:55.099Z",
+      "at": "2026-12-02T14:20:22.771Z",
       "request": {
         "method": "PUT",
         "path": "/api/topic-order",
@@ -948,7 +948,7 @@
               "code": "",
               "title": "Invented Spanish Verbs",
               "sortOrder": 3,
-              "archivedAt": "2026-12-01T06:10:55.072Z",
+              "archivedAt": "2026-12-02T14:20:22.742Z",
               "questionCount": 0,
               "weekCount": 0,
               "folderCount": 0,

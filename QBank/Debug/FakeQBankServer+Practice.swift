@@ -167,7 +167,8 @@ nonisolated extension FakeQBankServer {
         if let session = submission.studySessionId {
             let (status, saved) = study.examAnswer(
                 sessionID: session, clientAttemptID: submission.clientAttemptId, questionID: submission.questionId,
-                response: submission.response, guessed: submission.guessed, shuffle: submission.shuffle
+                response: submission.response, guessed: submission.guessed, shuffle: submission.shuffle,
+                givenAt: submission.givenAt.flatMap(QBankJSON.parseDate)
             )
             if status == 201, let record = try? JSONSerialization.data(withJSONObject: saved) {
                 state.withLock { $0.attempts[submission.clientAttemptId] = record }
@@ -235,6 +236,7 @@ private nonisolated struct FakeSubmission: Decodable {
     let guessed: Bool
     let shuffle: Layout?
     let studySessionId: String?
+    let givenAt: String?
     let fromReview: Bool?
 }
 

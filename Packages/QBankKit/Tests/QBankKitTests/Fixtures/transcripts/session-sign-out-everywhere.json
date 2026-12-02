@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "session-sign-out-everywhere",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:41.241Z",
+      "at": "2026-12-02T14:20:08.242Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:41.241Z"
+          "expiresAt": "2028-01-06T14:20:08.242Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:41.292Z",
+      "at": "2026-12-02T14:20:08.295Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -76,14 +76,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:41.292Z"
+          "expiresAt": "2028-01-06T14:20:08.295Z"
         }
       }
     },
     {
       "step": "request",
       "name": "sign-out-everywhere",
-      "at": "2026-12-01T06:10:41.341Z",
+      "at": "2026-12-02T14:20:08.345Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-out/everywhere",
@@ -102,7 +102,7 @@
     {
       "step": "request",
       "name": "session-after-sign-out-everywhere",
-      "at": "2026-12-01T06:10:41.347Z",
+      "at": "2026-12-02T14:20:08.353Z",
       "request": {
         "method": "GET",
         "path": "/api/session",
@@ -122,7 +122,7 @@
     {
       "step": "request",
       "name": "sign-out-everywhere-signed-out",
-      "at": "2026-12-01T06:10:41.348Z",
+      "at": "2026-12-02T14:20:08.354Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-out/everywhere",

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exams",
@@ -64,17 +64,17 @@
           ],
           "questionCount": 4,
           "timeLimitSeconds": 360,
-          "startedAt": "2026-12-01T06:00:58.771Z",
-          "endsAt": "2026-12-01T06:06:58.771Z",
+          "startedAt": "2026-12-02T14:10:26.539Z",
+          "endsAt": "2026-12-02T14:16:26.539Z",
           "status": "ended",
-          "finishedAt": "2026-12-01T06:04:58.771Z",
+          "finishedAt": "2026-12-02T14:14:26.539Z",
           "endReason": "finished",
           "answeredCount": 2,
           "fullyRight": 1,
           "points": 1,
           "maxPoints": 4,
           "minutesUsed": 4,
-          "receivedAt": "2026-12-01T06:10:58.771Z"
+          "receivedAt": "2026-12-02T14:20:26.539Z"
         }
       ],
       "rules": {

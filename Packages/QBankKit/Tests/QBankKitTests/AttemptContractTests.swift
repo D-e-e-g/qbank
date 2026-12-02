@@ -75,6 +75,8 @@ struct AttemptContractTests {
         ("attempt-invalid", 400, .invalidResponse),
         ("exam-attempt-again", 409, .alreadyAnswered),
         ("exam-attempt-after-end", 409, .examFinished),
+        ("exam-attempt-held-after-end", 409, .examFinished),
+        ("exam-attempt-held-finished", 409, .examFinished),
     ])
     func refusedAnswers(name: String, status: Int, code: ServerError.Code) async throws {
         let fixture = try Fixture.load(name)
@@ -92,5 +94,35 @@ struct AttemptContractTests {
         let refusal = try #require(error)
         #expect(AttemptQueue.keepsWaiting(after: refusal) == false)
         try expectRequest(transport.requests.first, matches: fixture)
+    }
+
+    /// An answer the phone held while it had no connection says when she gave it, and QBank takes
+    /// it after the exam's time ran out and scores the exam again with it.
+    @Test func aHeldAnswerGoesWithWhenSheGaveItAndCountsAfterTheTimeRanOut() async throws {
+        let fixture = try Fixture.load("exam-attempt-held")
+        let submission = try #require(fixture.request.body).decode(AttemptSubmission.self)
+        let timeUp = try Fixture.load("exam-time-up").decodeBody(Exam.self)
+        let givenAt = try #require(submission.givenAt)
+        #expect(submission.studySessionID == timeUp.id)
+        #expect(givenAt < timeUp.endsAt)
+        let transport = try FixtureTransport([fixture])
+        let (client, _) = TestClient.make(transport)
+        let saved = try await client.recordAttempt(submission)
+        try expectRequest(transport.requests.first, matches: fixture)
+        #expect(saved.clientAttemptID == submission.clientAttemptID)
+        #expect(saved.replayed == false)
+        let rescored = try Fixture.load("exam-held-rescored").decodeBody(Exam.self)
+        #expect(rescored.endReason == .timeout && rescored.finishedAt == timeUp.finishedAt)
+        #expect(rescored.result?.answered == (timeUp.result?.answered ?? 0) + 1)
+    }
+
+    /// The phone writes `givenAt` as the server reads it, and an answer that waited with it reads back the same.
+    @Test func givenAtIsWrittenAndReadBackAsSent() throws {
+        let fixture = try Fixture.load("exam-attempt-held")
+        let submission = try #require(fixture.request.body).decode(AttemptSubmission.self)
+        let encoded = try JSONSerialization.jsonObject(with: QBankJSON.encoder.encode(submission)) as? [String: Any]
+        let recorded = try JSONSerialization.jsonObject(with: JSONEncoder().encode(try #require(fixture.request.body))) as? [String: Any]
+        #expect(encoded?["givenAt"] as? String == recorded?["givenAt"] as? String)
+        #expect(try QBankJSON.decoder.decode(AttemptSubmission.self, from: QBankJSON.encoder.encode(submission)) == submission)
     }
 }

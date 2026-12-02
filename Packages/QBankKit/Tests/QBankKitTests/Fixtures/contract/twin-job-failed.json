@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "GET",
     "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000503",
@@ -57,9 +57,9 @@
       "note": "QBank writes exam twins of 1 wrong question in Week 5. 3 questions already have one and stay as they are.",
       "sets": [],
       "exam": null,
-      "createdAt": "2026-12-01 01:10:58.035-05",
-      "updatedAt": "2026-12-01 01:10:58.045-05",
-      "finishedAt": "2026-12-01 01:10:58.045-05",
+      "createdAt": "2026-12-02 09:20:25.768-05",
+      "updatedAt": "2026-12-02 09:20:25.778-05",
+      "finishedAt": "2026-12-02 09:20:25.778-05",
       "failure": "The model did not answer.",
       "warnings": [],
       "usage": {

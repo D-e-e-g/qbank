@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "account-deleted",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.395Z",
+      "at": "2026-12-02T14:20:10.480Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:43.395Z"
+          "expiresAt": "2028-01-06T14:20:10.480Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.491Z",
+      "at": "2026-12-02T14:20:10.572Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -76,14 +76,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:43.491Z"
+          "expiresAt": "2028-01-06T14:20:10.572Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.537Z",
+      "at": "2026-12-02T14:20:10.620Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -115,14 +115,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:43.537Z"
+          "expiresAt": "2028-01-06T14:20:10.620Z"
         }
       }
     },
     {
       "step": "request",
       "name": "account-delete-admin",
-      "at": "2026-12-01T06:10:43.584Z",
+      "at": "2026-12-02T14:20:10.664Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -144,7 +144,7 @@
     {
       "step": "request",
       "name": "account-delete-wrong-password",
-      "at": "2026-12-01T06:10:43.585Z",
+      "at": "2026-12-02T14:20:10.666Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -166,7 +166,7 @@
     {
       "step": "request",
       "name": "account-delete-no-password",
-      "at": "2026-12-01T06:10:43.630Z",
+      "at": "2026-12-02T14:20:10.712Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -186,7 +186,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.630Z",
+      "at": "2026-12-02T14:20:10.713Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings",
@@ -204,9 +204,9 @@
         "status": 201,
         "headers": {},
         "body": {
-          "deviceCode": "bYJsWtQaMa_s-BNJqU0bZOvsmdZnqIhhZQ1oLIda8-c",
+          "deviceCode": "g1Uy-7XGMrvaDRKYSuuZT1b3e5aBnh5jeSQe_CKQEIY",
           "userCode": "BCDF-GHJK",
-          "expiresAt": "2026-12-01T06:20:43.630Z",
+          "expiresAt": "2026-12-02T14:30:10.713Z",
           "expiresIn": 600,
           "interval": 5
         }
@@ -215,7 +215,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.633Z",
+      "at": "2026-12-02T14:20:10.716Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/approve",
@@ -245,22 +245,22 @@
             }
           ],
           "status": "approved",
-          "createdAt": "2026-12-01T06:10:43.630Z",
-          "expiresAt": "2026-12-01T06:20:43.630Z"
+          "createdAt": "2026-12-02T14:20:10.713Z",
+          "expiresAt": "2026-12-02T14:30:10.713Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.636Z",
+      "at": "2026-12-02T14:20:10.719Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/token",
         "query": {},
         "authorization": null,
         "body": {
-          "deviceCode": "bYJsWtQaMa_s-BNJqU0bZOvsmdZnqIhhZQ1oLIda8-c"
+          "deviceCode": "g1Uy-7XGMrvaDRKYSuuZT1b3e5aBnh5jeSQe_CKQEIY"
         }
       },
       "response": {
@@ -275,7 +275,7 @@
               "import",
               "read"
             ],
-            "createdAt": "2026-12-01T06:10:43.636Z",
+            "createdAt": "2026-12-02T14:20:10.719Z",
             "lastUsedAt": null,
             "revokedAt": null
           }
@@ -285,7 +285,7 @@
     {
       "step": "request",
       "name": "account-delete-agent-key",
-      "at": "2026-12-01T06:10:43.638Z",
+      "at": "2026-12-02T14:20:10.721Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -307,7 +307,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.638Z",
+      "at": "2026-12-02T14:20:10.721Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -334,7 +334,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.644Z",
+      "at": "2026-12-02T14:20:10.728Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -370,7 +370,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.648Z",
+      "at": "2026-12-02T14:20:10.733Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs",
@@ -457,8 +457,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:43.648-05",
-          "updatedAt": "2026-12-01 01:10:43.648-05",
+          "createdAt": "2026-12-02 09:20:10.733-05",
+          "updatedAt": "2026-12-02 09:20:10.733-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [],
@@ -475,7 +475,7 @@
     {
       "step": "request",
       "name": "account-delete-in-use",
-      "at": "2026-12-01T06:10:43.659Z",
+      "at": "2026-12-02T14:20:10.745Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -497,7 +497,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:43.704Z",
+      "at": "2026-12-02T14:20:10.793Z",
       "request": {
         "method": "POST",
         "path": "/api/question-jobs/00000000-0000-4000-8005-000000000004/cancel",
@@ -574,9 +574,9 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-01 01:10:43.648-05",
-          "updatedAt": "2026-12-01 01:10:43.704-05",
-          "finishedAt": "2026-12-01 01:10:43.704-05",
+          "createdAt": "2026-12-02 09:20:10.733-05",
+          "updatedAt": "2026-12-02 09:20:10.793-05",
+          "finishedAt": "2026-12-02 09:20:10.793-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -592,7 +592,7 @@
     {
       "step": "request",
       "name": "account-delete",
-      "at": "2026-12-01T06:10:43.709Z",
+      "at": "2026-12-02T14:20:10.799Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",
@@ -613,7 +613,7 @@
     {
       "step": "request",
       "name": "session-after-account-delete",
-      "at": "2026-12-01T06:10:43.762Z",
+      "at": "2026-12-02T14:20:10.856Z",
       "request": {
         "method": "GET",
         "path": "/api/session",
@@ -633,7 +633,7 @@
     {
       "step": "request",
       "name": "account-delete-signed-out",
-      "at": "2026-12-01T06:10:43.763Z",
+      "at": "2026-12-02T14:20:10.858Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",

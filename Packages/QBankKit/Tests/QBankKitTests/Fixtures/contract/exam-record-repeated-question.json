@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "request": {
     "method": "PUT",
     "path": "/api/exams/e1000000-0000-4000-8000-000000000243",
@@ -19,8 +19,8 @@
         "00000000-0000-4000-8024-000000000001",
         "00000000-0000-4000-8024-000000000001"
       ],
-      "startedAt": "2026-12-01T06:00:59.471Z",
-      "finishedAt": "2026-12-01T06:02:59.471Z",
+      "startedAt": "2026-12-02T14:10:27.242Z",
+      "finishedAt": "2026-12-02T14:12:27.242Z",
       "endReason": "finished",
       "answers": []
     }

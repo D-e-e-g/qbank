@@ -120,4 +120,17 @@ enum ExamClock {
 
     /// Still open, running or in its grace: it takes an answer, and what would end it waits.
     static func isOpen(_ status: Status) -> Bool { status == .running || status == .grace }
+
+    /// Whether the exam takes an answer that arrives at `now`, as the server's `takesAnswer` says. One
+    /// sent live, with no `givenAt`, is taken only while the exam is open. One the device held says when
+    /// she gave it, and is taken when she gave it while the exam was running, however late it arrives:
+    /// also once the exam has ended, when it is one the bank ran whose time ran out. The stated time is
+    /// the device's, so a time after `now` is now and one before the exam started is its start.
+    static func takesAnswer(_ exam: ExamRow, givenAt: Date?, now: Date) -> Bool {
+        guard let givenAt else { return isOpen(exam.status(now)) }
+        let given = max(milliseconds(exam.startedAt) ?? 0, min(milliseconds(now), milliseconds(givenAt)))
+        if given >= exam.endsAt { return false }
+        if isOpen(exam.status(now)) { return true }
+        return exam.receivedAt == nil && (exam.finishedAt == nil || exam.endReason == "timeout")
+    }
 }

@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "9a3e5efeb2f8418db88080cfcf77051e0e94fe23",
+  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
   "world": "organize-catalog",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:50.089Z",
+      "at": "2026-12-02T14:20:17.469Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-05T06:10:50.089Z"
+          "expiresAt": "2028-01-06T14:20:17.469Z"
         }
       }
     },
     {
       "step": "request",
       "name": "semester-create",
-      "at": "2026-12-01T06:10:50.142Z",
+      "at": "2026-12-02T14:20:17.522Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": "semester-create-taken",
-      "at": "2026-12-01T06:10:50.149Z",
+      "at": "2026-12-02T14:20:17.529Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -93,7 +93,7 @@
     {
       "step": "request",
       "name": "semester-create-out-of-range",
-      "at": "2026-12-01T06:10:50.154Z",
+      "at": "2026-12-02T14:20:17.536Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -115,7 +115,7 @@
     {
       "step": "request",
       "name": "semester-update",
-      "at": "2026-12-01T06:10:50.157Z",
+      "at": "2026-12-02T14:20:17.539Z",
       "request": {
         "method": "PATCH",
         "path": "/api/semesters/5e000000-0000-4000-8000-000000000001",
@@ -144,7 +144,7 @@
     {
       "step": "request",
       "name": "semester-update-blank",
-      "at": "2026-12-01T06:10:50.163Z",
+      "at": "2026-12-02T14:20:17.548Z",
       "request": {
         "method": "PATCH",
         "path": "/api/semesters/5e000000-0000-4000-8000-000000000001",
@@ -166,7 +166,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:50.166Z",
+      "at": "2026-12-02T14:20:17.552Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -193,7 +193,7 @@
     {
       "step": "request",
       "name": "course-create",
-      "at": "2026-12-01T06:10:50.172Z",
+      "at": "2026-12-02T14:20:17.558Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -229,7 +229,7 @@
     {
       "step": "request",
       "name": "course-create-taken",
-      "at": "2026-12-01T06:10:50.176Z",
+      "at": "2026-12-02T14:20:17.562Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -253,7 +253,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-01T06:10:50.180Z",
+      "at": "2026-12-02T14:20:17.566Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -289,7 +289,7 @@
     {
       "step": "request",
       "name": "course-update",
-      "at": "2026-12-01T06:10:50.184Z",
+      "at": "2026-12-02T14:20:17.572Z",
       "request": {
         "method": "PATCH",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101",
@@ -325,7 +325,7 @@
     {
       "step": "request",
       "name": "course-update-blank",
-      "at": "2026-12-01T06:10:50.192Z",
+      "at": "2026-12-02T14:20:17.581Z",
       "request": {
         "method": "PATCH",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101",
@@ -347,7 +347,7 @@
     {
       "step": "request",
       "name": "course-archive",
-      "at": "2026-12-01T06:10:50.196Z",
+      "at": "2026-12-02T14:20:17.585Z",
       "request": {
         "method": "PATCH",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000101",
@@ -366,7 +366,7 @@
           "code": "NURS 111",
           "title": "Invented Basics II",
           "sortOrder": 1,
-          "archivedAt": "2026-12-01T06:10:50.196Z",
+          "archivedAt": "2026-12-02T14:20:17.585Z",
           "questionCount": 0,
           "weekCount": 0,
           "folderCount": 0,
@@ -381,7 +381,7 @@
     {
       "step": "request",
       "name": "semesters-edited",
-      "at": "2026-12-01T06:10:50.203Z",
+      "at": "2026-12-02T14:20:17.592Z",
       "request": {
         "method": "GET",
         "path": "/api/semesters",
@@ -434,7 +434,7 @@
                   "code": "NURS 111",
                   "title": "Invented Basics II",
                   "sortOrder": 1,
-                  "archivedAt": "2026-12-01T06:10:50.196Z",
+                  "archivedAt": "2026-12-02T14:20:17.585Z",
                   "questionCount": 0,
                   "weekCount": 0,
                   "folderCount": 0,

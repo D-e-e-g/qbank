@@ -19,6 +19,9 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
     public let shuffle: Layout?
     /// The running exam's id, for an exam answer.
     public let studySessionID: String?
+    /// When she gave an exam answer, by the server's clock as the runner counts it, so one the phone
+    /// held while it had no connection still counts when it arrives after the exam's time ran out.
+    public let givenAt: Date?
     /// Given in the Review runner: it never begins a set's sitting.
     public let fromReview: Bool
 
@@ -29,6 +32,7 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
         guessed: Bool = false,
         shuffle: Layout? = nil,
         studySessionID: String? = nil,
+        givenAt: Date? = nil,
         fromReview: Bool = false
     ) {
         self.clientAttemptID = clientAttemptID
@@ -37,6 +41,7 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
         self.guessed = guessed
         self.shuffle = shuffle
         self.studySessionID = studySessionID
+        self.givenAt = givenAt
         self.fromReview = fromReview
     }
 
@@ -49,13 +54,13 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case response, guessed, shuffle, fromReview
+        case response, guessed, shuffle, givenAt, fromReview
         case clientAttemptID = "clientAttemptId"
         case questionID = "questionId"
         case studySessionID = "studySessionId"
     }
 
-    /// An answer left waiting by a version from before `fromReview` still reads.
+    /// An answer left waiting by a version from before `fromReview` or `givenAt` still reads.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         clientAttemptID = try container.decode(String.self, forKey: .clientAttemptID)
@@ -64,6 +69,7 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
         guessed = try container.decode(Bool.self, forKey: .guessed)
         shuffle = try container.decodeIfPresent(Layout.self, forKey: .shuffle)
         studySessionID = try container.decodeIfPresent(String.self, forKey: .studySessionID)
+        givenAt = try container.decodeIfPresent(Date.self, forKey: .givenAt)
         fromReview = try container.decodeIfPresent(Bool.self, forKey: .fromReview) ?? false
     }
 
@@ -75,6 +81,7 @@ public struct AttemptSubmission: Codable, Sendable, Equatable, Hashable {
         try container.encode(guessed, forKey: .guessed)
         try container.encodeIfPresent(shuffle, forKey: .shuffle)
         try container.encodeIfPresent(studySessionID, forKey: .studySessionID)
+        try container.encodeIfPresent(givenAt, forKey: .givenAt)
         if fromReview {
             try container.encode(true, forKey: .fromReview)
         }
