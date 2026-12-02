@@ -104,7 +104,7 @@ struct LocalStoreTests {
         #expect(try copy.schemaVersion == 1)
         copy.close()
 
-        let upgraded = try LocalStore.open(directory: directory)
+        let upgraded = try LocalStore.open(directory: directory, steps: Array(SchemaSteps.all.prefix(2)))
         #expect(try upgraded.schemaVersion == 2)
         let after = try ArchiveWorld.dump(upgraded)
         let changed = ["semesters", "courses", "courseExams", "folders", "practiceSets", "studySessions"]
@@ -112,6 +112,26 @@ struct LocalStoreTests {
             #expect(after[key] == (changed.contains(key) ? rows.map { $0 + [.null] } : rows), "\(key) changed")
         }
         #expect(try BankArchive.write(from: upgraded, at: ArchiveWorld.date) == archive)
+    }
+
+    @Test func stepThreePreservesEveryRowAndLeavesEveryExamUnreceived() throws {
+        let directory = Fixtures.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // A step 2 file holding the recorded bank, with its exams, their answers and old versions.
+        let old = try LocalStore.open(directory: directory, steps: Array(SchemaSteps.all.prefix(2)))
+        _ = try BankArchive.read(ArchiveWorld.recording(), into: old)
+        let before = try ArchiveWorld.dump(old)
+        #expect(try #require(before["studySessions"]).contains { $0.count > 2 && $0[2] == .text("exam") }, "the recording holds an exam")
+        let archive = try BankArchive.write(from: old, at: ArchiveWorld.date)
+        old.close()
+
+        let upgraded = try LocalStore.open(directory: directory)
+        #expect(try upgraded.schemaVersion == 3)
+        let after = try ArchiveWorld.dump(upgraded)
+        for (key, rows) in before {
+            #expect(after[key] == (key == "studySessions" ? rows.map { $0 + [.null] } : rows), "\(key) changed")
+        }
+        #expect(try BankArchive.write(from: upgraded, at: ArchiveWorld.date) == archive, "the archive has no place for it, as the server's has none")
     }
 
     @Test func upgradesFromEveryEarlierStepToTheLatest() throws {

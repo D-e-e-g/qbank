@@ -17,6 +17,8 @@ struct ExamRow {
     var endReason: String?
     var score: JSONValue?
     let deletedAt: String?
+    /// When the bank received it, for an exam taken on the phone and sent once it was over; nil for one the bank ran.
+    let receivedAt: String?
 
     init(_ row: StoreRow) {
         id = row.string("id")
@@ -32,6 +34,7 @@ struct ExamRow {
         endReason = row.text("end_reason")
         score = row.text("score").flatMap { try? JSONDecoder().decode(JSONValue.self, from: Data($0.utf8)) }
         deletedAt = row.text("deleted_at")
+        receivedAt = row.text("received_at")
     }
 
     private static func strings(_ row: StoreRow, _ column: String) -> [String]? {

@@ -36,6 +36,27 @@ nonisolated extension DebugScenario {
         }
     }
 
+    /// A Cloud subscriber, signed in from an earlier launch, whose bank is in QBank Cloud with the sample
+    /// set and a set added there. This iPhone holds the safety copy, with the sample set, and the record
+    /// saying the bank is in QBank Cloud. Cloud is on, so the app runs on QBank Cloud's bank and saves it
+    /// for offline; a UI test can end Cloud while the app runs (`DebugCloudSwitch`), and the bank then
+    /// comes back to this iPhone.
+    static let cloudSubscriber = DebugScenario("cloud-subscriber") { context in
+        guard let sample = SampleSet.bundledSource() else { fatalError("The app ships with its sample set.") }
+        let key = FakeQBankServer.applePerson.user
+        do {
+            DebugBanks.fill(try context.banks.open(key), sample: sample, with: [])
+            try context.banks.handover(key).save(BankHandover.onPhone.inCloud(since: .now.addingTimeInterval(-30 * 86_400)))
+        } catch {
+            fatalError("The scenario's safety copy could not be made: \(error)")
+        }
+        return DebugFreeMode.model(context: context, sampleSet: sample) { server in
+            server.giveApplePersonCloud()
+            server.giveApplePersonACloudBank(sample: sample, sets: [DebugBanks.capitals])
+            DebugCloudSwitch.listen(server)
+        }
+    }
+
     /// A second device: no one is signed in, and this iPhone holds a bank for the fake server's store
     /// account from before it had Cloud, with the sample set and a set of its own. The account has
     /// Cloud, and QBank Cloud holds its bank from another device, with the sample set and another set.

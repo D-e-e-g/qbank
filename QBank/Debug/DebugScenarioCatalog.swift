@@ -24,6 +24,7 @@ nonisolated enum DebugScenarioCatalog {
         .cloudMoveLeftOpen,
         .freeDeleteDrops,
         .cloudEnded,
+        .cloudSubscriber,
         .cloudSecondDevice,
         .cloudReturningSubscriber,
         .cloudLapsedNewIPhone,

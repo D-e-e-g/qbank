@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import QBankKit
 
@@ -5,16 +6,19 @@ import QBankKit
 /// (`docs/cloud.md`, the hand-over's third row), and the screen over the app that shows it.
 ///
 /// The hand-back itself is `BankHandBack`: the whole bank downloaded into a fresh file, its counts
-/// compared with the download's table by table, the answers this phone was still waiting to send kept
-/// in it, and only then the switch, after which the bank is on this phone again and QBank Cloud's copy
-/// is left as it is. Any other ending leaves QBank Cloud's bank the one in use, every file on this
-/// phone as it was, and says why in plain words.
+/// compared with the download's table by table, the answers and finished exams this phone was still
+/// waiting to send kept in it in the order they happened (`HandBackWaiting`), and only then the switch,
+/// after which the bank is on this phone again and QBank Cloud's copy is left as it is. An exam kept
+/// that way is an ordinary past exam of the bank. Any other ending leaves QBank Cloud's bank the one in
+/// use, every file on this phone as it was, and says why in plain words.
 ///
 /// It starts on its own once QBank's server says Cloud has ended for an account whose bank is in QBank
 /// Cloud (`cloudEnded()`): when the session or Cloud's state says so, or when a request is refused with
-/// `cloud_required`. It starts once per launch on its own: after the person put off one that failed,
-/// Settings offers it again until the next launch. While it runs, its screen covers the app. A bank
-/// QBank holds that this phone's own bank meets is combined with it instead (`CloudCombineModel`).
+/// `cloud_required`. While an exam taken on this phone is still open it waits, so the exam is not cut
+/// short, and starts once that exam ends (`phoneExamEnded()`), keeping it too. It starts once per launch
+/// on its own: after the person put off one that failed, Settings offers it again until the next launch.
+/// While it runs, its screen covers the app. A bank QBank holds that this phone's own bank meets is
+/// combined with it instead (`CloudCombineModel`).
 @Observable
 final class CloudReturnModel {
     enum Phase: Equatable {
@@ -45,25 +49,40 @@ final class CloudReturnModel {
     }
 
     /// Whether Settings offers to bring the bank back: Cloud has ended, the bank is still in QBank
-    /// Cloud, and no hand-back is running or on screen.
+    /// Cloud, no hand-back is running or on screen, and no exam taken on this phone is still open.
     var isOffered: Bool {
         guard let app, app.kind == .store else { return false }
-        return isDue && !isShown && !isRunning
+        return isDue && !isShown && !isRunning && !holdsOpenExam(app)
     }
 
     /// QBank's server said Cloud has ended for the account signed in. For a store account whose bank
-    /// is in QBank Cloud the bank comes back now, unless the person put off a hand-back that failed.
+    /// is in QBank Cloud the bank comes back now, unless the person put off a hand-back that failed, or
+    /// an exam taken on this phone is still open: then it comes back once that exam ends.
     /// Returns whether the hand-back's screen is over the app.
     @discardableResult
     func cloudEnded() -> Bool {
         guard let app, app.kind == .store else { return false }
         isDue = true
         guard !isShown else { return true }
-        guard !isPutOff, !isRunning else { return false }
+        guard !isPutOff, !isRunning, !holdsOpenExam(app) else { return false }
         isShown = true
         phase = .returning(.downloading)
         Task { await start() }
         return true
+    }
+
+    /// The exams taken on this phone were read again, as when one ended: a hand-back that waited for
+    /// an open one starts once none is open, and keeps them.
+    func phoneExamEnded() {
+        guard isDue else { return }
+        cloudEnded()
+    }
+
+    /// Whether an exam taken on this phone is still open (running, or in its grace), which a hand-back
+    /// would cut short.
+    private func holdsOpenExam(_ app: AppModel) -> Bool {
+        let now = Date()
+        return app.offline?.phoneExams.contains { $0.status(at: now) != .ended } ?? false
     }
 
     /// QBank's server said Cloud is on again, as after a purchase: the bank stays in QBank Cloud.
@@ -125,26 +144,5 @@ final class CloudReturnModel {
     private func show(_ step: BankHandBack.Step) {
         guard isReturning else { return }
         phase = .returning(step)
-    }
-}
-
-/// The answers a store account was waiting to send to QBank Cloud, kept in the bank that came back to
-/// this phone: the local engine records each once, by its `clientAttemptId`, as the server does, so
-/// keeping one twice changes nothing.
-nonisolated enum HandBackAnswers {
-    /// Records each of `waiting` in the bank in `store`, through `client`'s routing to it. An answer the
-    /// bank refuses for good, as QBank Cloud would have, is left out, as the answer queue leaves out one
-    /// QBank refuses; any other failure throws, and the hand-back keeps QBank Cloud's bank.
-    static func keep(_ waiting: [PendingAttempt], in store: LocalStore, through client: QBankClient) async throws {
-        guard !waiting.isEmpty else { return }
-        let bank = client.routingBank(to: LocalBank(store: store))
-        for pending in waiting {
-            do {
-                _ = try await bank.recordAttempt(pending.submission)
-            } catch {
-                if case .server(let refusal) = error, (400..<500).contains(refusal.status) { continue }
-                throw error
-            }
-        }
     }
 }

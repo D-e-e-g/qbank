@@ -240,6 +240,88 @@ final class CloudUITests: XCTestCase {
         XCTAssertFalse(app.buttons["settings.savedForOffline"].exists, "the bank is on this iPhone")
     }
 
+    /// A Cloud subscriber takes an exam with no connection, from the copy saved on this iPhone, as an
+    /// invited account does, and its result waits to be sent. Cloud ends while it waits: back online,
+    /// QBank refuses it with `cloud_required` and says Cloud has ended, and the bank comes back to this
+    /// iPhone with the exam written into it, an ordinary past exam of the bank whose result the bank
+    /// reads, also without a connection. Nothing waits any more.
+    @MainActor
+    func testAnExamTakenOfflineAsACloudSubscriberIsKeptWhenCloudEnds() throws {
+        try skipOnIPad()
+        let app = launch("cloud-subscriber")
+        openTab(app, "Settings")
+        let savedRow = app.buttons["settings.savedForOffline"]
+        reveal(savedRow, in: app)
+        waitForLabel(savedRow, containing: " · updated ")
+
+        // Without a connection, Exam setup draws the exam on this iPhone from the saved copy.
+        setNetwork(online: false)
+        openGeography(app, folder: false)
+        tapVisible(app.buttons["course.tile.exam"], in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["exam.onPhone"].appears(timeout: 5))
+        tapVisible(app.buttons["exam.folder.Unsorted"], in: app)
+        let count = app.descendants(matching: .any)["exam.summary.count"]
+        XCTAssertTrue(count.appears(timeout: 5))
+        XCTAssertTrue(count.label.hasPrefix("3 questions"), count.label)
+        attachLooks(app, "cloud subscriber, exam setup without signal")
+        let start = app.buttons["exam.start"]
+        reveal(start, in: app)
+        XCTAssertTrue(start.isEnabled)
+        start.tap()
+
+        // One question answered, then the exam ends early.
+        let submit = app.buttons["exam.submit"]
+        XCTAssertTrue(submit.appears(timeout: 10), "the exam runs on this iPhone")
+        tapVisible(app.buttons["practice.option.0"], in: app)
+        XCTAssertTrue(submit.isEnabled)
+        submit.tap()
+        XCTAssertTrue(app.staticTexts["practice.count"].appears(timeout: 5))
+        let end = app.buttons["exam.end"]
+        XCTAssertTrue(end.appears(timeout: 5))
+        end.tap()
+        let sure = app.buttons["exam.endSheet.confirm"]
+        XCTAssertTrue(sure.appears(timeout: 5))
+        sure.tap()
+        XCTAssertTrue(app.staticTexts["examResult.title"].appears(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["examResult.waiting"].exists, "scored on this iPhone, waiting to send")
+        attachLooks(app, "cloud subscriber, exam result waiting to send")
+        app.buttons["examResult.done"].tap()
+        let waitingRow = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'exam.past.' AND label CONTAINS 'Waiting to send'")).firstMatch
+        XCTAssertTrue(waitingRow.appears(timeout: 5))
+
+        // Cloud ends while the exam waits. Back online, QBank refuses it and says Cloud has ended, and
+        // the bank comes back to this iPhone with the exam in it.
+        postDebugNotification("com.dimitrygallego.qbank.uitest.cloud.end")
+        setNetwork(online: true)
+        let returned = app.staticTexts["cloudReturn.returned"]
+        XCTAssertTrue(returned.appears(timeout: 30))
+        let counted = app.descendants(matching: .any)
+        XCTAssertEqual(counted["cloudReturn.count.sets"].label, "Sets, 2")
+        XCTAssertEqual(counted["cloudReturn.count.answers"].label, "Answers, 1", "the exam's answer came back with the bank")
+        attachLooks(app, "cloud subscriber, the bank back with the exam")
+        app.buttons["cloudReturn.done"].tap()
+        XCTAssertTrue(returned.disappears(timeout: 5))
+        openTab(app, "Settings")
+        XCTAssertTrue(app.buttons["settings.cloud"].appears(timeout: 5))
+        XCTAssertFalse(app.buttons["settings.savedForOffline"].exists, "nothing waits: the bank is on this iPhone")
+
+        // An ordinary past exam of the bank on this iPhone, read from it without a connection.
+        setNetwork(online: false)
+        openGeography(app, folder: false)
+        tapVisible(app.buttons["course.tile.exam"], in: app)
+        XCTAssertFalse(app.descendants(matching: .any)["exam.onPhone"].waitForExistence(timeout: 2), "the bank on this iPhone runs its own exams")
+        let kept = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'exam.past.' AND label CONTAINS 'Ended early'")).firstMatch
+        XCTAssertTrue(kept.appears(timeout: 10))
+        XCTAssertFalse(kept.label.contains("Waiting to send"), kept.label)
+        reveal(kept, in: app)
+        attachLooks(app, "cloud subscriber, the exam a past exam of the bank")
+        kept.tap()
+        XCTAssertTrue(app.staticTexts["examResult.title"].appears(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["examResult.waiting"].exists, "the result is the bank's")
+        XCTAssertTrue(app.staticTexts["examResult.points"].label.contains("Ended early"), app.staticTexts["examResult.points"].label)
+        attachLooks(app, "cloud subscriber, the exam's result from the bank")
+    }
+
     // MARK: Combining two banks
 
     /// A second device: this iPhone holds a bank from before the person had Cloud, and QBank Cloud
@@ -522,15 +604,15 @@ final class CloudUITests: XCTestCase {
         app.descendants(matching: .any)["cloudCombine.count.\(table)"]
     }
 
-    /// Opens the invented sets' folder from Home.
+    /// Opens the invented sets' topic from Home, and its folder unless `folder` is false.
     @MainActor
-    private func openGeography(_ app: XCUIApplication) {
+    private func openGeography(_ app: XCUIApplication, folder: Bool = true) {
         openTab(app, "Home")
         let card = app.buttons["home.topic.\(geography)"]
         XCTAssertTrue(card.appears(timeout: 10))
         card.tap()
         XCTAssertTrue(app.navigationBars[geography].appears(timeout: 5))
-        tapVisible(app.buttons["folder.Unsorted"], in: app)
+        if folder { tapVisible(app.buttons["folder.Unsorted"], in: app) }
     }
 
     /// Opens Settings on the free account's first screen and finds the Cloud row.

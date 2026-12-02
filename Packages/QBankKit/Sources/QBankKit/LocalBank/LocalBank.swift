@@ -50,6 +50,7 @@ public final class LocalBank: HTTPTransport {
         CourseDeleteRules.register(in: &router)
         RecentlyDeletedRules.register(in: &router)
         ExamRoutes.register(in: &router)
+        ExamRecordRules.register(in: &router)
         self.router = router
     }
 

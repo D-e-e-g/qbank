@@ -2,7 +2,7 @@
 
 Status: this policy describes the QBank app for iPhone and iPad as it ships on the App Store, and the QBank server it talks to. Each claim was checked against the app's and the server's code on the date below. This policy is updated before a change to what the app or the server keeps ships.
 
-Last reviewed against the code: 2026-11-28.
+Last reviewed against the code: 2026-12-02.
 
 This policy is published at https://qbank-app.dimitrygallego.com/privacy, the privacy policy address in the app and in [app-store-listing.md](app-store-listing.md). [release.md](release.md) says when it is checked again.
 
@@ -97,7 +97,7 @@ For an account whose bank is on the server (QBank Cloud, or an invited account),
 
 ### 9. Other things kept on your device
 
-- **Saved for offline** (QBank Cloud and invited accounts). So you can study without a signal, the app keeps a copy of the courses on your Home screen, with their sets and questions (exam questions included), your recent progress, each course's Review list, and what its exams are made of (the folders, which questions an exam can draw and which of them you last got wrong, and your past exams with their scores), plus the terms of each course you open, in its own storage on the device. It saves them by itself while it is online. Answers you give without a connection are scored on the device and wait there until they can be sent. The server ignores an answer it already has, so nothing is counted twice. An invited account can also take an exam without a connection: the app keeps the exam on the device, with its questions, your answers, and when it started and ended, scores it there, and sends it whole once it can; the server checks it, scores it again and keeps it once. With QBank Cloud, exams need a connection.
+- **Saved for offline** (QBank Cloud and invited accounts). So you can study without a signal, the app keeps a copy of the courses on your Home screen, with their sets and questions (exam questions included), your recent progress, each course's Review list, and what its exams are made of (the folders, which questions an exam can draw and which of them you last got wrong, and your past exams with their scores), plus the terms of each course you open, in its own storage on the device. It saves them by itself while it is online. Answers you give without a connection are scored on the device and wait there until they can be sent. The server ignores an answer it already has, so nothing is counted twice. You can also take an exam without a connection: the app keeps the exam on the device, with its questions, your answers, and when it started and ended, scores it there, and sends it whole once it can; the server checks it, scores it again and keeps it once. If QBank Cloud ends while an exam or answers are still waiting to be sent, they are kept in the bank that comes back to the device instead (section 10).
 - **Settings on the device.** Your Look choice (light, dark, or match the device), the highlighter color you last used, whether the Face ID lock is on, and your choice about Anthropic are stored on the device. Your Color choice goes with your account and is kept on the server, so it is the same on every device.
 - **Sets you are writing.** A set you begin writing by hand in the Add tab and have not saved is kept as a draft on the device, under your account, and is not sent anywhere until you save it. Signing out keeps your drafts for when you sign back in, another account signed in on the device does not see them, and deleting your account deletes them.
 - **The Face ID lock.** When you turn it on, iOS checks your face, fingerprint, or passcode and tells the app only whether it matched. The app never receives or stores any biometric data, and nothing about the lock is sent to the server.
@@ -108,7 +108,7 @@ For an account whose bank is on the server (QBank Cloud, or an invited account),
 
 QBank Cloud ends when the subscription lapses or you cancel it and its period runs out, or when Apple refunds or revokes it.
 
-- **Your bank comes back to your device.** The app downloads your whole bank from the server into a new file on the device, checks that every item arrived, and from then on uses the bank on the device, as in section 4. Answers still waiting to be sent are added to it. The earlier files on the device stay as they were.
+- **Your bank comes back to your device.** The app downloads your whole bank from the server into a new file on the device, checks that every item arrived, and from then on uses the bank on the device, as in section 4. Answers and exams still waiting to be sent are added to it, each exam as one of your past exams. The earlier files on the device stay as they were.
 - **The server keeps its copy** of your bank, unchanged, until you delete your user account. It does not use it, and the owner cannot see it. If you subscribe again, the app combines it with the bank on your device (section 5).
 - **A device that signs in after QBank Cloud ended** downloads the bank the server holds for your account and combines it with the bank already on that device, into a new file on the device. Nothing is sent to the server.
 
