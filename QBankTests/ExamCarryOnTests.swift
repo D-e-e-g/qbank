@@ -136,10 +136,12 @@ struct ExamCarryOnTests {
     }
 
     @Test func theResultSaysWhyItsHeldAnswersWait() {
-        #expect(OfflineBanner.examAnswersWaiting(2, isOnline: false).message
-            == "Kept on this phone when the connection dropped. QBank adds them to this result when you are back online.")
-        #expect(OfflineBanner.examAnswersWaiting(1, isOnline: true).message
-            == "Kept on this phone because QBank cannot be reached. QBank adds it to this result once it is back.")
+        #expect(
+            OfflineBanner.examAnswersWaiting(2, isOnline: false).message
+                == "Kept on this phone when the connection dropped. QBank adds them to this result when you are back online.")
+        #expect(
+            OfflineBanner.examAnswersWaiting(1, isOnline: true).message
+                == "Kept on this phone because QBank cannot be reached. QBank adds it to this result once it is back.")
     }
 
     @Test func backAfterTheEndTheHeldAnswersCountAndQBanksRescoredResultShows() async throws {
