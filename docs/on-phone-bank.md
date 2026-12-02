@@ -37,7 +37,7 @@ In server mode there is no routing transport and no local engine: `QBankClient` 
 
 ### Rules for the local engine
 
-1. **It answers the pinned contract.** The shapes are `openapi.json` and the behavior is the 245 recorded exchanges in `contract/`, both in the `Fixtures` folder that holds the pin. Where the server puts a rule's result or a sentence into an answer (the feedback banner, exam marks, the exam plan, delete warnings), the engine produces the same result and the same words.
+1. **It answers the pinned contract.** The shapes are `openapi.json` and the behavior is the recorded exchanges in `contract/`, both in the `Fixtures` folder that holds the pin. Where the server puts a rule's result or a sentence into an answer (the feedback banner, exam marks, the exam plan, delete warnings), the engine produces the same result and the same words.
 2. **It is package code.** The engine, the store and the ported rules live in `Packages/QBankKit` and are proven by `test/package-tests.sh` on the Mac host with no simulator. Scoring is already there (`Packages/QBankKit/Sources/QBankKit/Scoring/Scoring.swift:3-4`). The Debug fake's partial ports of the exam plan and the import check (`QBank/Debug/ExamPlan.swift`, `QBank/Debug/FakeImportCheck.swift`) are replaced by the real ones, and the fake then uses them.
 3. **It is written from the contract and the recordings.** No backend source enters this repository. A rule the recordings do not show is recorded first (I-10), then ported.
 4. **The clock is handed in.** Exams end by time, Undo lasts 30 days, and answers carry `serverNow` (`Packages/QBankKit/Sources/QBankKit/Models/Exam.swift:310-312`). The engine reads one injected clock for all of it, so tests set the time.
