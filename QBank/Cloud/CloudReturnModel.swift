@@ -71,7 +71,8 @@ final class CloudReturnModel {
         return true
     }
 
-    /// An exam taken on this phone ended: a hand-back that waited for it starts now, and keeps it.
+    /// The exams taken on this phone were read again, as when one ended: a hand-back that waited for
+    /// an open one starts once none is open, and keeps them.
     func phoneExamEnded() {
         guard isDue else { return }
         cloudEnded()

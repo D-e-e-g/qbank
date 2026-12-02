@@ -133,6 +133,30 @@ struct CloudReturnTests {
         #expect(try phone.storage.open(Account.store().id).pending.load().isEmpty, "the answers kept for the server are gone, kept in the bank")
     }
 
+    /// Cloud ended while an exam was open on this phone, so the hand-back waited; the exam's time then
+    /// ran out with no screen of it open, as when Exam setup follows it or the app comes back to the
+    /// front, and the hand-back starts as the phone's exams are read again.
+    @Test func aHandBackThatWaitedForAnOpenExamStartsOnceItsTimeRunsOutWithNoExamScreen() async throws {
+        let phone = CloudPhone()
+        defer { phone.remove() }
+        let server = StubServer()
+        let app = try await ended(on: phone, server)
+        let offline = try #require(app.offline)
+        // 270 seconds for three questions and 30 of grace: open for three seconds more.
+        let open = try await PhoneExamCourse.startExam(in: phone.storage, at: Date().addingTimeInterval(-297), account: Account.store().id)
+        await offline.examsChanged()
+        #expect(offline.holds(examID: open.id))
+
+        #expect(!app.cloudReturn.cloudEnded(), "the open exam is not cut short")
+        #expect(!app.cloudReturn.isShown)
+
+        try await waitUntil(timeout: .seconds(10)) { open.status(at: Date()) == .ended }
+        await offline.examsChanged()
+
+        #expect(app.cloudReturn.isShown, "the bank comes back once the exam ended")
+        try await waitForOutcome(app)
+    }
+
     // MARK: A hand-back that does not
 
     /// Each download that does not arrive whole, with what the screen says. What it says is read on the

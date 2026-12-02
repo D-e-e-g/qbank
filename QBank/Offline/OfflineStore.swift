@@ -107,6 +107,8 @@ final class OfflineStore {
     @ObservationIgnored private var refusedExamIDs: Set<String> = []
     /// Set once she signs out or her session ends: nothing more is sent or saved.
     @ObservationIgnored private var isClosed = false
+    /// Told each time the exams on the phone are read again, as when one ended.
+    @ObservationIgnored var examsDidChange: (() -> Void)?
 
     static let firstRetryDelay = Duration.seconds(5)
     static let longestRetryDelay = Duration.seconds(120)
@@ -557,6 +559,7 @@ final class OfflineStore {
         await queueEndedExams()
         await readExams()
         sendIfWaiting()
+        examsDidChange?()
     }
 
     /// Puts in the queue every exam on the phone that has ended but is not in it: one that ended

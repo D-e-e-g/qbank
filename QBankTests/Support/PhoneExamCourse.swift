@@ -58,12 +58,12 @@ enum PhoneExamCourse {
 
     /// Starts an exam over Week 1 straight in the phone's exam files, as if at `startedAt`, so a test
     /// can open one that started earlier, such as before a relaunch or one whose time ran out. With
-    /// `courseID`, the same Week 1 as another course's.
+    /// `courseID`, the same Week 1 as another course's; with `account`, in that account's files.
     @discardableResult
     static func startExam(
-        in storage: PhoneStorage, at startedAt: Date, id: String = "e0000000-0000-4000-8000-000000000001", courseID: String = "c1"
+        in storage: PhoneStorage, at startedAt: Date, id: String = "e0000000-0000-4000-8000-000000000001", courseID: String = "c1", account: String = "a1"
     ) async throws -> PhoneExam {
-        let exams = PhoneExams(store: storage.open("a1").exams, now: { startedAt })
+        let exams = PhoneExams(store: storage.open(account).exams, now: { startedAt })
         return try await exams.start(
             courseCode: "NURS 101", courseTitle: "Invented Basics", pools: CourseExamPools(courseID: courseID, folders: pools.folders, rules: pools.rules),
             folderIDs: ["f1"], pool: .all, sets: [try set("set1", folder: "f1", name: "Week 1", count: 3, courseID: courseID)], replaces: false, id: id,

@@ -1084,6 +1084,7 @@ final class AppModel {
         guard offline?.accountID != account.id else { return }
         offline?.stop()
         let store = OfflineStore(accountID: account.id, client: client, connection: connection, storage: storage.open(account.id))
+        store.examsDidChange = { [weak self] in self?.cloudReturn.phoneExamEnded() }
         offline = store
         Task { await store.examsChanged() }
     }
