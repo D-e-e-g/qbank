@@ -240,13 +240,13 @@ final class WriteModel {
 nonisolated enum WriteWording {
     static let hint = "Write the question, word its choices and mark the right one. Saving checks the set as Import checks a file."
     static let titleHint = "What the set is called in its folder."
-    static let draftNote = "Kept on this phone until you save it. Nothing is sent before then."
+    @MainActor static var draftNote: String { "Kept on this \(Device.noun) until you save it. Nothing is sent before then." }
     static let editedTitleHint = "A saved set keeps its name."
     static let editHint = "Change the questions and save. Saving keeps the earlier version, and Restore in the folder brings it back. Questions you leave alone keep their answers."
     static let setChanged = "This set was replaced, restored or moved to another folder after you opened it. Your changes are kept here."
     static let setDeleted = "This set was deleted after you opened it. Your changes are kept here."
     static let otherSetNamed = "Another set has this name, so nothing was saved. Your changes are kept here."
-    static let editNote = "Your changes are kept on this phone until you save them. The saved set stays as it is until then."
+    @MainActor static var editNote: String { "Your changes are kept on this \(Device.noun) until you save them. The saved set stays as it is until then." }
 
     /// "3 questions", or "No questions yet", for a draft's row.
     static func detail(_ draft: SetDraft) -> String {

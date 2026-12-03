@@ -62,8 +62,8 @@ struct WriteView: View {
             isPresented: $asksToDiscard,
             title: model.isEditing ? "Discard these changes?" : "Discard this draft?",
             message: model.isEditing
-                ? "Your changes are deleted from this phone. The saved set stays as it is."
-                : "The questions you wrote here are deleted from this phone.",
+                ? "Your changes are deleted from this \(Device.noun). The saved set stays as it is."
+                : "The questions you wrote here are deleted from this \(Device.noun).",
             confirm: model.isEditing ? "Discard changes" : "Discard draft",
             identifier: "write.discard.sheet"
         ) {
@@ -113,7 +113,7 @@ struct WriteView: View {
     private var form: some View {
         VStack(alignment: .leading, spacing: QBankSpacing.space5) {
             if !model.importing.isOnline {
-                OfflineBanner(title: "Saving needs a connection", message: "QBank checks the set and files it on the server. Your draft is kept on this phone.")
+                OfflineBanner(title: "Saving needs a connection", message: "QBank checks the set and files it on the server. Your draft is kept on this \(Device.noun).")
                     .accessibilityIdentifier("write.offline")
             }
             Text(model.isEditing ? WriteWording.editHint : WriteWording.hint)
