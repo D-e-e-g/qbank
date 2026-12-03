@@ -7,6 +7,13 @@ import Testing
 /// wrong, saving through Import, and drafts kept on the phone. Invented sets only.
 @MainActor
 struct WriteModelTests {
+    // MARK: The notes under the editor
+
+    @Test func theNotesNameTheDevice() {
+        #expect(WriteWording.draftNote == "Kept on this \(Device.noun) until you save it. Nothing is sent before then.")
+        #expect(WriteWording.editNote == "Your changes are kept on this \(Device.noun) until you save them. The saved set stays as it is until then.")
+    }
+
     // MARK: The file a draft makes
 
     @Test func aDraftMakesAQuestionFileThatPassesTheImportCheckWithNoWarning() throws {
