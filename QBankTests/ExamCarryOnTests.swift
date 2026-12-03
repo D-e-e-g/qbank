@@ -118,10 +118,10 @@ struct ExamCarryOnTests {
         connection.update(isOnline: false)
         await answer(model, at: 30, clock: clock)
         #expect(model.isHolding)
-        #expect(WaitingBanner.message(isOnline: model.isOnline) == "No connection. Keep going: your answers are kept on this phone and send when you are back online.")
+        #expect(WaitingBanner.message(isOnline: model.isOnline) == "No connection. Keep going: your answers are kept on this \(Device.noun) and send when you are back online.")
         await model.end(.left)
         #expect(model.running == .endPending(.left, problem: ExamModel.heldProblem(isOnline: false), isTrying: false))
-        #expect(model.problem == "No connection. Your answers are kept on this phone, and the exam finishes once they are sent. QBank keeps trying.")
+        #expect(model.problem == "No connection. Your answers are kept on this \(Device.noun), and the exam finishes once they are sent. QBank keeps trying.")
         #expect(!server.calls.contains("POST /api/exams/e1/finish"), "the end would leave her held answer out")
 
         server["POST /api/attempts"] = StubServer.Reply(status: 201, body: StudyBodies.saved(question: "e1-q0", attempt: "attempt-1"))
@@ -138,10 +138,10 @@ struct ExamCarryOnTests {
     @Test func theResultSaysWhyItsHeldAnswersWait() {
         #expect(
             OfflineBanner.examAnswersWaiting(2, isOnline: false).message
-                == "Kept on this phone when the connection dropped. QBank adds them to this result when you are back online.")
+                == "Kept on this \(Device.noun) when the connection dropped. QBank adds them to this result when you are back online.")
         #expect(
             OfflineBanner.examAnswersWaiting(1, isOnline: true).message
-                == "Kept on this phone because QBank cannot be reached. QBank adds it to this result once it is back.")
+                == "Kept on this \(Device.noun) because QBank cannot be reached. QBank adds it to this result once it is back.")
     }
 
     @Test func backAfterTheEndTheHeldAnswersCountAndQBanksRescoredResultShows() async throws {
@@ -158,7 +158,7 @@ struct ExamCarryOnTests {
         await settle { !model.isBusy }
         #expect(model.pendingEnd == .timeout)
         #expect(model.problem == ExamModel.heldProblem(isOnline: true))
-        #expect(WaitingBanner.message(isOnline: model.isOnline) == "QBank cannot be reached. Keep going: your answers are kept on this phone and send when QBank is back.")
+        #expect(WaitingBanner.message(isOnline: model.isOnline) == "QBank cannot be reached. Keep going: your answers are kept on this \(Device.noun) and send when QBank is back.")
         #expect(model.pendingEndNote(.timeout) == "Time is up. Finish the exam to see your result.")
 
         // Back long after the end: QBank takes both, as given before it, and scores the exam again.
@@ -239,6 +239,6 @@ struct ExamCarryOnTests {
         let groups = try #require(await app.offline?.waitingGroups())
         #expect(groups.map(\.id) == ["e1"])
         #expect(groups.map(\.count) == [2])
-        #expect(groups.map(\.title) == ["Exam"], "the course is not saved on this phone, so it is not named")
+        #expect(groups.map(\.title) == ["Exam"], "the course is not saved on this \(Device.noun), so it is not named")
     }
 }
