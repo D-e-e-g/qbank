@@ -34,13 +34,13 @@ public struct QBankMark: View {
 public struct QBankMarkShape: Shape {
     /// The icon's grid.
     static let grid: CGFloat = 1024
-    /// The bowl's outer and inner ellipses, centred on (500, 495).
-    static let outer = CGRect(x: 265, y: 240, width: 470, height: 510)
-    static let inner = CGRect(x: 368, y: 323, width: 264, height: 344)
-    /// The tail: a line from (610, 620) to (706, 716), 100 wide, with butt ends.
-    static let tailStart = CGPoint(x: 610, y: 620)
-    static let tailEnd = CGPoint(x: 706, y: 716)
-    static let tailWidth: CGFloat = 100
+    /// The bowl's outer and inner ellipses, centred on (507.62, 511.27).
+    static let outer = CGRect(x: 164.52, y: 138.97, width: 686.2, height: 744.6)
+    static let inner = CGRect(x: 314.9, y: 260.15, width: 385.44, height: 502.24)
+    /// The tail: a line from (668.22, 693.77) to (808.38, 833.93), 146 wide, with butt ends.
+    static let tailStart = CGPoint(x: 668.22, y: 693.77)
+    static let tailEnd = CGPoint(x: 808.38, y: 833.93)
+    static let tailWidth: CGFloat = 146
 
     public init() {}
 

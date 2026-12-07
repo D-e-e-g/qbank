@@ -134,7 +134,7 @@ header .brand::before {
   content: "";
   width: 32px;
   height: 32px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23935073'/%3E%3Cstop offset='1' stop-color='%23502d55'/%3E%3C/linearGradient%3E%3Crect width='1024' height='1024' rx='256' fill='url(%23f)'/%3E%3Cpath fill='%23f7f4ee' fill-rule='evenodd' d='M500 240A235 255 0 1 0 500 750A235 255 0 1 0 500 240ZM500 323A132 172 0 1 1 500 667A132 172 0 1 1 500 323Z'/%3E%3Cpath stroke='%23f7f4ee' stroke-width='100' d='M610 620L706 716'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23935073'/%3E%3Cstop offset='1' stop-color='%23502d55'/%3E%3C/linearGradient%3E%3Crect width='1024' height='1024' rx='256' fill='url(%23f)'/%3E%3Cpath fill='%23f7f4ee' fill-rule='evenodd' d='M507.62 138.97A343.1 372.3 0 1 0 507.62 883.57A343.1 372.3 0 1 0 507.62 138.97ZM507.62 260.15A192.72 251.12 0 1 1 507.62 762.39A192.72 251.12 0 1 1 507.62 260.15Z'/%3E%3Cpath stroke='%23f7f4ee' stroke-width='146' d='M668.22 693.77L808.38 833.93'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* The page links are the app's segmented control: a sunken track with the
