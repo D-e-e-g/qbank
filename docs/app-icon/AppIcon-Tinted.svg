@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- QBank app icon, tinted: the A2 Q in white on a transparent field; iOS maps the grayscale to the user's tint. -->
-  <path fill-rule="evenodd" fill="#FFFFFF" d="M500,240 A235,255 0 1 0 500,750 A235,255 0 1 0 500,240 Z M500,323 A132,172 0 1 1 500,667 A132,172 0 1 1 500,323 Z"/>
-  <line x1="610" y1="620" x2="706" y2="716" stroke="#FFFFFF" stroke-width="100" stroke-linecap="butt"/>
+  <!-- QBank app icon, tinted: the A2 Q at size L in white on a transparent field. -->
+  <path fill-rule="evenodd" fill="#FFFFFF" d="M507.62,138.97 A343.1,372.3 0 1 0 507.62,883.57 A343.1,372.3 0 1 0 507.62,138.97 Z M507.62,260.15 A192.72,251.12 0 1 1 507.62,762.39 A192.72,251.12 0 1 1 507.62,260.15 Z"/>
+  <line x1="668.22" y1="693.77" x2="808.38" y2="833.93" stroke="#FFFFFF" stroke-width="146" stroke-linecap="butt"/>
 </svg>
