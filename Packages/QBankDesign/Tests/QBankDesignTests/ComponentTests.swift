@@ -45,19 +45,19 @@ struct ComponentTests {
     func markGeometry() {
         let icon = QBankMarkShape().path(in: CGRect(x: 0, y: 0, width: 1024, height: 1024))
         let bounds = icon.boundingRect
-        // The bowl's left, top and centre line, and the tail's far corners: (706, 716) pushed 50
-        // to each side of the line.
-        #expect(abs(bounds.minX - 265) < 0.5 && abs(bounds.minY - 240) < 0.5, "\(bounds)")
-        #expect(abs(bounds.maxX - (706 + 50 / 2.squareRoot())) < 0.5, "\(bounds)")
-        #expect(abs(bounds.maxY - (716 + 50 / 2.squareRoot())) < 0.5, "\(bounds)")
-        #expect(icon.contains(CGPoint(x: 290, y: 495)), "the bowl's left side")
-        #expect(!icon.contains(CGPoint(x: 500, y: 495)), "the counter is open")
-        #expect(icon.contains(CGPoint(x: 680, y: 690)), "the tail")
+        // The bowl's left and top, and the tail's far corners: (808.38, 833.93) pushed 73 to each
+        // side of the line.
+        #expect(abs(bounds.minX - 164.52) < 0.5 && abs(bounds.minY - 138.97) < 0.5, "\(bounds)")
+        #expect(abs(bounds.maxX - (808.38 + 73 / 2.squareRoot())) < 0.5, "\(bounds)")
+        #expect(abs(bounds.maxY - (833.93 + 73 / 2.squareRoot())) < 0.5, "\(bounds)")
+        #expect(icon.contains(CGPoint(x: 201, y: 511)), "the bowl's left side")
+        #expect(!icon.contains(CGPoint(x: 507.62, y: 511.27)), "the counter is open")
+        #expect(icon.contains(CGPoint(x: 770, y: 796)), "the tail")
         #expect(!icon.contains(CGPoint(x: 100, y: 100)), "the field around it")
 
         // A 64 point tile scales the same drawing.
         let tile = QBankMarkShape().path(in: CGRect(x: 0, y: 0, width: 64, height: 64)).boundingRect
-        #expect(abs(tile.minX - 265 / 16) < 0.05 && abs(tile.minY - 240 / 16) < 0.05, "\(tile)")
+        #expect(abs(tile.minX - 164.52 / 16) < 0.05 && abs(tile.minY - 138.97 / 16) < 0.05, "\(tile)")
     }
 
     @Test("Button sizes keep the web heights")
