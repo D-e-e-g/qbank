@@ -416,7 +416,8 @@ main() {
       [[ $raw_version =~ $tag_version_re ]] || die "release tags are qbank-vX.Y.Z, not $ref"
       ;;
     *)
-      raw_version="$(xcodebuild -project "$src/QBank.xcodeproj" -target "$SCHEME" -configuration Release -showBuildSettings 2>/dev/null |
+      raw_version="$(xcodebuild -project "$src/QBank.xcodeproj" -scheme "$SCHEME" -configuration Release \
+        -derivedDataPath "$work/DerivedData" -showBuildSettings 2>/dev/null |
         awk '$1 == "MARKETING_VERSION" && !found { print $3; found = 1 }')" ||
         die "could not read MARKETING_VERSION from the project"
       version_source="the project's MARKETING_VERSION"
