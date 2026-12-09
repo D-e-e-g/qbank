@@ -174,7 +174,7 @@ The committed sets are in [app-store-screenshots/](app-store-screenshots/README.
 | 6 | `06-review` | Review: what was missed, partly right or guessed | yes | yes |
 | 7 | `07-exam` | a timed exam in progress | yes | yes |
 
-So the iPhone set has 7 pictures and the iPad set 6. `review/cloud-plans.png` is not a store picture: it is the review screenshot of each QBank Cloud subscription.
+So the iPhone set has 7 pictures and the iPad set 6. Both folders also hold `08-hotspot`, the sample set's compass hot spot question with a mark placed: a candidate to replace one of these, which the owner has yet to choose, and not uploaded until then. `review/cloud-plans.png` is not a store picture: it is the review screenshot of each QBank Cloud subscription.
 
 With the sample set alone the iPhone Home picture (`03-home`) is mostly empty. The owner decides before submission whether to keep it, drop it, or retake the set with more on Home ([app-store-screenshots/README.md](app-store-screenshots/README.md) says how to retake).
 

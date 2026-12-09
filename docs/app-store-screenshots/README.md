@@ -16,6 +16,8 @@ They show a free account's first launch with the sample set the app ships with, 
 
 With the sample set alone, the iPhone `03-home` picture is mostly empty; reconsider it before submission.
 
+`08-hotspot` is a candidate for the 1.0 listing, not yet in it: it is meant to replace one of `01` to `07`, and which one is the owner's choice. Until then, upload `01` to `07` only.
+
 ## What is here
 
 App Store Connect shows each set in file name order.
@@ -35,6 +37,7 @@ App Store Connect shows each set in file name order.
 | `05-result` | the result of the set |
 | `06-review` | Review: what was missed, partly right or guessed |
 | `07-exam` | a timed exam in progress |
+| `08-hotspot` | the sample set's compass hot spot question with a mark placed, before Check answer. A candidate, see above |
 | `cloud-plans` | the plans sheet: both plans, their periods and prices, the renewal terms, the policy links and Restore purchases |
 
 ## What the test checks

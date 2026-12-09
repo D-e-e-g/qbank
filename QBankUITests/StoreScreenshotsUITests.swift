@@ -56,8 +56,10 @@ final class StoreScreenshotsUITests: XCTestCase {
         next(app)
         answer(app, [3])  // 5
         next(app)
-        markSouthwest(app)  // 6: found
-        check(app)
+        // Question 6, the compass hot spot, with its mark placed before Check answer.
+        markSouthwest(app)
+        try take(&camera, "08-hotspot", of: app)
+        check(app)  // found
         next(app)
         answer(app, [0])  // 7: missed
         next(app)
