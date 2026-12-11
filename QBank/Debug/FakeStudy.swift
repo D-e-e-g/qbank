@@ -154,7 +154,7 @@ nonisolated final class FakeStudy: Sendable {
     static let setSizes: [String: Int] = [
         "rights-v1": 17, "communication-v1": 14, "psychosocial-v1": 12, "psychosocial-v2": 12, "depression-v1": 18,
         "anxiety-v1": 13, "mixed-v1": 8, FakePracticeQuestions.findingsSetID: 1, FakePracticeQuestions.allCorrectSetID: 1,
-        FakeHotspotQuestions.setID: 2,
+        FakePracticeQuestions.wideTableSetID: 1, FakeHotspotQuestions.setID: 2,
         "vitals-v1": 43, "safety-v1": 42, "mobility-v1": 61,
     ]
 
@@ -187,7 +187,8 @@ nonisolated final class FakeStudy: Sendable {
     private let now: Date
 
     /// The set Weeks 1-3 holds: the mixed set, unless a scenario replaces it with one question.
-    private static func weeks1to3Set(matrixMulti: Bool, sataAllCorrect: Bool, hotspot: Bool) -> String {
+    private static func weeks1to3Set(matrixMulti: Bool, sataAllCorrect: Bool, hotspot: Bool, wideTable: Bool) -> String {
+        if wideTable { return FakePracticeQuestions.wideTableSetID }
         if hotspot { return FakeHotspotQuestions.setID }
         if sataAllCorrect { return FakePracticeQuestions.allCorrectSetID }
         if matrixMulti { return FakePracticeQuestions.findingsSetID }
@@ -201,9 +202,10 @@ nonisolated final class FakeStudy: Sendable {
     ///   - matrixMultiSet: Weeks 1-3 holds the one-question check-all table instead of the mixed set.
     ///   - sataAllCorrectSet: Weeks 1-3 holds one select-all question whose every option is correct.
     ///   - hotspotSet: Weeks 1-3 holds two hot spot questions on one picture instead of the mixed set.
+    ///   - wideTableSet: Weeks 1-3 holds one question over a five-column table of words.
     init(
         now: Date, examInProgress: Bool = false, examLastQuestionOpen: Bool = false, examEndsIn: TimeInterval? = nil,
-        matrixMultiSet: Bool = false, sataAllCorrectSet: Bool = false, hotspotSet: Bool = false
+        matrixMultiSet: Bool = false, sataAllCorrectSet: Bool = false, hotspotSet: Bool = false, wideTableSet: Bool = false
     ) {
         self.now = now
         let day: TimeInterval = 86_400
@@ -216,7 +218,10 @@ nonisolated final class FakeStudy: Sendable {
                     Folder(id: Self.week3, courseID: mentalHealth, name: "Week 3", examPageID: Self.exam2, sortOrder: 1, sets: ["depression-v1", "anxiety-v1"], bank: Self.ids("bank3", 31)),
                     Folder(
                         id: Self.weeks1to3, courseID: mentalHealth, name: "Weeks 1-3", examPageID: nil, sortOrder: 1,
-                        sets: [Self.weeks1to3Set(matrixMulti: matrixMultiSet, sataAllCorrect: sataAllCorrectSet, hotspot: hotspotSet)], bank: []
+                        sets: [
+                            Self.weeks1to3Set(
+                                matrixMulti: matrixMultiSet, sataAllCorrect: sataAllCorrectSet, hotspot: hotspotSet, wideTable: wideTableSet)
+                        ], bank: []
                     ),
                     Folder(id: "f0000000-0000-4000-8000-000000002201", courseID: fundamentals, name: "Week 1", examPageID: nil, sortOrder: 1, sets: ["vitals-v1"], bank: []),
                     Folder(id: "f0000000-0000-4000-8000-000000002202", courseID: fundamentals, name: "Week 2", examPageID: nil, sortOrder: 2, sets: ["safety-v1"], bank: []),

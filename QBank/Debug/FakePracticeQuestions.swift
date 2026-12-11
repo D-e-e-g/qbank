@@ -18,6 +18,10 @@ nonisolated enum FakePracticeQuestions {
     /// every option is correct.
     static let allCorrectSetID = "sata-all-v1"
 
+    /// The one-question set the `wide-table` scenario puts in Weeks 1-3: a question whose table has
+    /// five columns of words, wider than the reading column on iPhone and on iPad.
+    static let wideTableSetID = "wide-table-v1"
+
     /// The question at `index` of a set, with the id the set listing gives it.
     static func question(setID: String, index: Int) -> [String: Any] {
         let set = specialTemplates(setID: setID) ?? templates
@@ -41,6 +45,7 @@ nonisolated enum FakePracticeQuestions {
         switch setID {
         case findingsSetID: [matrixMulti]
         case allCorrectSetID: [allCorrectSelectAll]
+        case wideTableSetID: [wideTable]
         case FakeHotspotQuestions.setID: FakeHotspotQuestions.templates
         default: nil
         }
@@ -267,6 +272,46 @@ nonisolated enum FakePracticeQuestions {
                     ["t": "Label the tube at the bedside", "ok": true, "why": "Labeling at the bedside keeps the specimen with the client."],
                     ["t": "Hold pressure on the site after the needle comes out", "ok": true, "why": "Pressure stops the bleeding."],
                 ]
+            ],
+            "terms": [],
+        ]
+    }
+
+    /// A single-answer question over a table of five columns, every cell words, so the table is
+    /// wider than the reading column on every device and almost all of it is words.
+    private static var wideTable: [String: Any] {
+        [
+            "type": "single",
+            "topic": "Comparing pain medicines",
+            "cj": "Analyze cues",
+            "stem": "A nurse is reviewing the pain medicines ordered for a client after hip surgery.",
+            "ask": "Which medicine needs the closest watch on the client's breathing?",
+            "rationale": "An opioid can slow breathing, so the nurse checks the rate and depth of breathing and how easily the client wakes.",
+            "takeaway": "Watch breathing and alertness closely with an opioid.",
+            "body": [
+                "table": [
+                    "caption": "Pain medicines ordered",
+                    "head": ["Medicine", "Kind of medicine", "How it is given", "What it can cause", "What the nurse watches"],
+                    "rows": [
+                        [
+                            "Morphine", "Opioid pain reliever", "Through the vein when the client presses a button",
+                            "Slow shallow breathing and deep sleepiness", "Breathing rate and depth and how easily the client wakes",
+                        ],
+                        [
+                            "Ibuprofen", "Anti-inflammatory pain reliever", "By mouth with food every six hours",
+                            "Stomach upset and bleeding in the stomach", "Dark stools, stomach pain, and the kidney blood tests",
+                        ],
+                        [
+                            "Acetaminophen", "Mild pain and fever reliever", "By mouth every six hours, never over the daily limit",
+                            "Liver harm when too much is taken in a day", "The total taken each day from every product",
+                        ],
+                    ],
+                ],
+                "options": [
+                    ["t": "Morphine", "ok": true, "why": "An opioid can slow breathing."],
+                    ["t": "Ibuprofen", "why": "Its main risks are the stomach and the kidneys."],
+                    ["t": "Acetaminophen", "why": "Its main risk is the liver."],
+                ],
             ],
             "terms": [],
         ]

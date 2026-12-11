@@ -7,6 +7,10 @@ import UIKit.UIGestureRecognizerSubclass
 /// swipe that starts on words and sets off mostly sideways marks, and one that sets off up or down
 /// scrolls. The Apple Pencil and the mouse mark in any direction, as a real highlighter is drawn.
 /// A swipe that starts beside the words always scrolls, and so do two fingers.
+///
+/// In a box that scrolls sideways, as a wide table, a sideways swipe is how a finger scrolls the
+/// box, so there a finger's swipe always scrolls and a finger marks by touch and hold: it rests on
+/// a word, and once held it marks the way it then moves. The Pencil and the mouse mark as anywhere.
 nonisolated enum MarkSwipe {
     /// What touches the screen.
     enum Pointer: Equatable, Sendable {
@@ -42,16 +46,29 @@ nonisolated enum MarkSwipe {
     /// The steepest a finger's swipe can set off and still mark: 35 degrees off the line of text.
     static let steepest = 0.7
 
+    /// How long a finger rests on a word, in a box that scrolls sideways, before it marks.
+    static let hold = Duration.milliseconds(350)
+
     /// Reads a swipe from where it started and how far it has gone. Once it says marks or scrolls,
     /// that holds for the rest of the gesture, wherever the swipe goes next.
     /// - Parameters:
     ///   - onWords: the swipe started on the question's words, not beside them.
     ///   - fingers: how many fingers are on the screen.
     ///   - travel: how far it has gone from where it started.
-    static func verdict(pointer: Pointer, onWords: Bool, fingers: Int, travel: CGSize) -> Verdict {
+    ///   - scrollsSideways: the words are in a box that scrolls sideways, so a finger marks only
+    ///     after a hold.
+    ///   - held: the pointer has rested on the words for `hold` without travelling.
+    static func verdict(
+        pointer: Pointer, onWords: Bool, fingers: Int, travel: CGSize, scrollsSideways: Bool = false, held: Bool = false
+    ) -> Verdict {
         guard onWords else { return .scrolls }
         if pointer == .finger, fingers > 1 { return .scrolls }
-        guard hypot(travel.width, travel.height) >= pointer.slop else { return .undecided }
+        let travelled = hypot(travel.width, travel.height) >= pointer.slop
+        if pointer == .finger, scrollsSideways {
+            if travelled { return .scrolls }
+            return held ? .marks : .undecided
+        }
+        guard travelled else { return .undecided }
         if pointer != .finger { return .marks }
         return abs(travel.height) <= abs(travel.width) * steepest ? .marks : .scrolls
     }
@@ -62,12 +79,16 @@ nonisolated enum MarkSwipe {
 final class MarkSwipeRecognizer: UIGestureRecognizer {
     /// Whether a point of the view is on words.
     var isOnWords: (CGPoint) -> Bool = { _ in true }
+    /// The words are in a box that scrolls sideways: a finger marks only after a hold.
+    var scrollsSideways = false
     /// Where the swipe started, in the view.
     private(set) var start = CGPoint.zero
 
     private var tracked: UITouch?
     private var startInWindow = CGPoint.zero
     private var startedOnWords = false
+    private var held = false
+    private var holding: Task<Void, Never>?
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
         guard tracked == nil, touches.count == 1, let touch = touches.first else {
@@ -79,13 +100,22 @@ final class MarkSwipeRecognizer: UIGestureRecognizer {
         start = touch.location(in: view)
         startInWindow = touch.location(in: nil)
         startedOnWords = isOnWords(start)
-        read(touch, event)
+        if scrollsSideways, startedOnWords, touch.type == .direct {
+            holding = Task { [weak self] in
+                try? await Task.sleep(for: MarkSwipe.hold)
+                guard !Task.isCancelled, let self, state == .possible, let tracked else { return }
+                // A second finger fails the swipe as it lands, so one is on the screen here.
+                held = true
+                read(tracked, fingers: 1)
+            }
+        }
+        read(touch, fingers: Self.fingers(event))
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
         guard let tracked, touches.contains(tracked) else { return }
         if state == .possible {
-            read(tracked, event)
+            read(tracked, fingers: Self.fingers(event))
         } else {
             state = .changed
         }
@@ -103,19 +133,27 @@ final class MarkSwipeRecognizer: UIGestureRecognizer {
 
     override func reset() {
         super.reset()
+        holding?.cancel()
+        holding = nil
         tracked = nil
         startedOnWords = false
+        held = false
     }
 
-    private func read(_ touch: UITouch, _ event: UIEvent) {
+    private static func fingers(_ event: UIEvent) -> Int {
+        event.allTouches?.filter { $0.type == .direct && $0.phase != .ended && $0.phase != .cancelled }.count ?? 1
+    }
+
+    private func read(_ touch: UITouch, fingers: Int) {
         // Measured on the screen, so a page still gliding to a stop does not count as travel.
         let now = touch.location(in: nil)
-        let fingers = event.allTouches?.filter { $0.type == .direct && $0.phase != .ended && $0.phase != .cancelled }.count ?? 1
         let verdict = MarkSwipe.verdict(
             pointer: MarkSwipe.Pointer(touch.type),
             onWords: startedOnWords,
             fingers: fingers,
-            travel: CGSize(width: now.x - startInWindow.x, height: now.y - startInWindow.y)
+            travel: CGSize(width: now.x - startInWindow.x, height: now.y - startInWindow.y),
+            scrollsSideways: scrollsSideways,
+            held: held
         )
         switch verdict {
         case .undecided: break

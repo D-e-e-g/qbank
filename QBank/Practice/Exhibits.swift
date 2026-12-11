@@ -33,7 +33,8 @@ struct RationaleImages: View {
 /// Readings such as vital signs. A wide table scrolls sideways inside its own box instead of
 /// squeezing; long cells wrap at a readable width. What is read takes teal, so it looks apart from
 /// what is answered: the caption and the header band. Row labels are semibold. Color never says a
-/// reading is abnormal, since spotting that is often the question. Every cell can be marked.
+/// reading is abnormal, since spotting that is often the question. Every cell can be marked: a
+/// sideways swipe scrolls the table, even across words, so a finger touches and holds a word to mark.
 private struct ExhibitTable: View {
     let table: QuestionTable
     @State private var width: CGFloat = 0
@@ -94,7 +95,7 @@ private struct ExhibitTable: View {
         return MarkableText(
             text: text, part: part, style: .subheadline, weight: isHead || isRowLabel ? .semibold : nil,
             color: isHead ? .exhibit : .text1, monospacedDigits: true, singleLine: isHead,
-            markInset: MarkableText.tightInset, isHeader: isHead
+            markInset: MarkableText.tightInset, isHeader: isHead, scrollsSideways: true
         )
         .fixedSize(horizontal: isHead, vertical: true)
         .frame(maxWidth: isHead ? nil : cellMax, alignment: .leading)
