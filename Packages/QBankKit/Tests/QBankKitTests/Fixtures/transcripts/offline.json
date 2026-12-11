@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "offline",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.425Z",
+      "at": "2026-12-11T21:52:59.089Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:26.425Z"
+          "expiresAt": "2028-01-15T21:52:59.089Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.473Z",
+      "at": "2026-12-11T21:52:59.178Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.479Z",
+      "at": "2026-12-11T21:52:59.202Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.484Z",
+      "at": "2026-12-11T21:52:59.226Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -144,7 +144,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.490Z",
+      "at": "2026-12-11T21:52:59.253Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -181,7 +181,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.495Z",
+      "at": "2026-12-11T21:52:59.272Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -218,7 +218,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.500Z",
+      "at": "2026-12-11T21:52:59.321Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000801",
@@ -304,7 +304,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.505Z",
+      "at": "2026-12-11T21:52:59.397Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000803",
@@ -390,7 +390,7 @@
     {
       "step": "request",
       "name": "practice-set-exam",
-      "at": "2026-12-02T14:20:26.509Z",
+      "at": "2026-12-11T21:52:59.423Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000802",
@@ -484,7 +484,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.513Z",
+      "at": "2026-12-11T21:52:59.459Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -511,7 +511,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:26.513Z",
+          "answeredAt": "2026-12-11T21:52:59.459Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -523,7 +523,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.520Z",
+      "at": "2026-12-11T21:52:59.529Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -550,7 +550,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:26.520Z",
+          "answeredAt": "2026-12-11T21:52:59.529Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -562,7 +562,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.527Z",
+      "at": "2026-12-11T21:52:59.560Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/review",
@@ -591,7 +591,7 @@
               "format": "Single answer",
               "status": "incorrect",
               "guessed": false,
-              "answeredAt": "2026-12-02T14:20:26.520Z",
+              "answeredAt": "2026-12-11T21:52:59.529Z",
               "setTitle": "Week 2 - Set 1: Invented follow-up"
             },
             {
@@ -603,7 +603,7 @@
               "format": "Single answer",
               "status": "incorrect",
               "guessed": false,
-              "answeredAt": "2026-12-02T14:20:26.513Z",
+              "answeredAt": "2026-12-11T21:52:59.459Z",
               "setTitle": "Week 1 - Set 1: Invented basics"
             }
           ]
@@ -613,7 +613,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:26.531Z",
+      "at": "2026-12-11T21:52:59.575Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exams",
@@ -663,7 +663,14 @@
           "rules": {
             "maxQuestions": 40,
             "fullTimeSeconds": 3600,
-            "secondsPerQuestion": 90
+            "secondsPerQuestion": 90,
+            "lengths": [
+              20,
+              40,
+              60,
+              "all"
+            ],
+            "allMaxQuestions": 1000
           },
           "preview": null,
           "courseExams": []
@@ -673,7 +680,7 @@
     {
       "step": "request",
       "name": "exam-pools",
-      "at": "2026-12-02T14:20:26.536Z",
+      "at": "2026-12-11T21:52:59.597Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exam-pools",
@@ -717,7 +724,14 @@
           "rules": {
             "maxQuestions": 40,
             "fullTimeSeconds": 3600,
-            "secondsPerQuestion": 90
+            "secondsPerQuestion": 90,
+            "lengths": [
+              20,
+              40,
+              60,
+              "all"
+            ],
+            "allMaxQuestions": 1000
           }
         }
       }
@@ -725,7 +739,7 @@
     {
       "step": "request",
       "name": "exam-record",
-      "at": "2026-12-02T14:20:26.539Z",
+      "at": "2026-12-11T21:52:59.616Z",
       "request": {
         "method": "PUT",
         "path": "/api/exams/c1000000-0000-4000-8000-000000000003",
@@ -751,8 +765,8 @@
             "00000000-0000-4000-8023-000000000004",
             "00000000-0000-4000-8023-000000000006"
           ],
-          "startedAt": "2026-12-02T14:10:26.539Z",
-          "finishedAt": "2026-12-02T14:14:26.539Z",
+          "startedAt": "2026-12-11T21:42:59.616Z",
+          "finishedAt": "2026-12-11T21:46:59.616Z",
           "endReason": "finished",
           "answers": [
             {
@@ -832,13 +846,13 @@
             "Week 2"
           ],
           "timeLimitSeconds": 360,
-          "startedAt": "2026-12-02T14:10:26.539Z",
-          "endsAt": "2026-12-02T14:16:26.539Z",
+          "startedAt": "2026-12-11T21:42:59.616Z",
+          "endsAt": "2026-12-11T21:48:59.616Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:14:26.539Z",
+          "finishedAt": "2026-12-11T21:46:59.616Z",
           "endReason": "finished",
-          "receivedAt": "2026-12-02T14:20:26.539Z",
-          "serverNow": "2026-12-02T14:20:26.539Z",
+          "receivedAt": "2026-12-11T21:52:59.616Z",
+          "serverNow": "2026-12-11T21:52:59.616Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8023-000000000003",
@@ -1096,7 +1110,7 @@
     {
       "step": "request",
       "name": "exam-record-again",
-      "at": "2026-12-02T14:20:26.549Z",
+      "at": "2026-12-11T21:52:59.686Z",
       "request": {
         "method": "PUT",
         "path": "/api/exams/c1000000-0000-4000-8000-000000000003",
@@ -1122,8 +1136,8 @@
             "00000000-0000-4000-8023-000000000004",
             "00000000-0000-4000-8023-000000000006"
           ],
-          "startedAt": "2026-12-02T14:10:26.539Z",
-          "finishedAt": "2026-12-02T14:14:26.539Z",
+          "startedAt": "2026-12-11T21:42:59.616Z",
+          "finishedAt": "2026-12-11T21:46:59.616Z",
           "endReason": "finished",
           "answers": [
             {
@@ -1203,13 +1217,13 @@
             "Week 2"
           ],
           "timeLimitSeconds": 360,
-          "startedAt": "2026-12-02T14:10:26.539Z",
-          "endsAt": "2026-12-02T14:16:26.539Z",
+          "startedAt": "2026-12-11T21:42:59.616Z",
+          "endsAt": "2026-12-11T21:48:59.616Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:14:26.539Z",
+          "finishedAt": "2026-12-11T21:46:59.616Z",
           "endReason": "finished",
-          "receivedAt": "2026-12-02T14:20:26.539Z",
-          "serverNow": "2026-12-02T14:20:26.549Z",
+          "receivedAt": "2026-12-11T21:52:59.616Z",
+          "serverNow": "2026-12-11T21:52:59.686Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8023-000000000003",
@@ -1467,7 +1481,7 @@
     {
       "step": "request",
       "name": "exam-recorded",
-      "at": "2026-12-02T14:20:26.554Z",
+      "at": "2026-12-11T21:52:59.786Z",
       "request": {
         "method": "GET",
         "path": "/api/exams/c1000000-0000-4000-8000-000000000003",
@@ -1496,13 +1510,13 @@
             "Week 2"
           ],
           "timeLimitSeconds": 360,
-          "startedAt": "2026-12-02T14:10:26.539Z",
-          "endsAt": "2026-12-02T14:16:26.539Z",
+          "startedAt": "2026-12-11T21:42:59.616Z",
+          "endsAt": "2026-12-11T21:48:59.616Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:14:26.539Z",
+          "finishedAt": "2026-12-11T21:46:59.616Z",
           "endReason": "finished",
-          "receivedAt": "2026-12-02T14:20:26.539Z",
-          "serverNow": "2026-12-02T14:20:26.554Z",
+          "receivedAt": "2026-12-11T21:52:59.616Z",
+          "serverNow": "2026-12-11T21:52:59.786Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8023-000000000003",
@@ -1752,7 +1766,7 @@
     {
       "step": "request",
       "name": "exam-setup-recorded",
-      "at": "2026-12-02T14:20:26.559Z",
+      "at": "2026-12-11T21:52:59.818Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exams",
@@ -1817,23 +1831,30 @@
               ],
               "questionCount": 4,
               "timeLimitSeconds": 360,
-              "startedAt": "2026-12-02T14:10:26.539Z",
-              "endsAt": "2026-12-02T14:16:26.539Z",
+              "startedAt": "2026-12-11T21:42:59.616Z",
+              "endsAt": "2026-12-11T21:48:59.616Z",
               "status": "ended",
-              "finishedAt": "2026-12-02T14:14:26.539Z",
+              "finishedAt": "2026-12-11T21:46:59.616Z",
               "endReason": "finished",
               "answeredCount": 2,
               "fullyRight": 1,
               "points": 1,
               "maxPoints": 4,
               "minutesUsed": 4,
-              "receivedAt": "2026-12-02T14:20:26.539Z"
+              "receivedAt": "2026-12-11T21:52:59.616Z"
             }
           ],
           "rules": {
             "maxQuestions": 40,
             "fullTimeSeconds": 3600,
-            "secondsPerQuestion": 90
+            "secondsPerQuestion": 90,
+            "lengths": [
+              20,
+              40,
+              60,
+              "all"
+            ],
+            "allMaxQuestions": 1000
           },
           "preview": null,
           "courseExams": []

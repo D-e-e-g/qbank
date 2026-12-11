@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "agents",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.862Z",
+      "at": "2026-12-11T21:52:29.151Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:13.862Z"
+          "expiresAt": "2028-01-15T21:52:29.151Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.917Z",
+      "at": "2026-12-11T21:52:29.252Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -76,14 +76,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:13.917Z"
+          "expiresAt": "2028-01-15T21:52:29.252Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-keys-empty",
-      "at": "2026-12-02T14:20:13.968Z",
+      "at": "2026-12-11T21:52:29.346Z",
       "request": {
         "method": "GET",
         "path": "/api/agent-keys",
@@ -102,7 +102,7 @@
     {
       "step": "request",
       "name": "agent-pairing-lookup-not-found",
-      "at": "2026-12-02T14:20:13.973Z",
+      "at": "2026-12-11T21:52:29.357Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -124,7 +124,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.978Z",
+      "at": "2026-12-11T21:52:29.366Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings",
@@ -142,9 +142,9 @@
         "status": 201,
         "headers": {},
         "body": {
-          "deviceCode": "m80oj3iAID7RxDpHpk-toxguNj3t1L_0PIT27epI5lg",
+          "deviceCode": "4oyKhWDNJNBjqQo8bfBHyhVq4TKZBfw6xSYMKZN09jw",
           "userCode": "MNQT-XPJQ",
-          "expiresAt": "2026-12-02T14:30:13.978Z",
+          "expiresAt": "2026-12-11T22:02:29.366Z",
           "expiresIn": 600,
           "interval": 5
         }
@@ -153,7 +153,7 @@
     {
       "step": "request",
       "name": "agent-pairing-lookup",
-      "at": "2026-12-02T14:20:13.980Z",
+      "at": "2026-12-11T21:52:29.374Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -183,15 +183,15 @@
             }
           ],
           "status": "pending",
-          "createdAt": "2026-12-02T14:20:13.978Z",
-          "expiresAt": "2026-12-02T14:30:13.978Z"
+          "createdAt": "2026-12-11T21:52:29.366Z",
+          "expiresAt": "2026-12-11T22:02:29.366Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-pairing-approve",
-      "at": "2026-12-02T14:20:13.983Z",
+      "at": "2026-12-11T21:52:29.383Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/approve",
@@ -221,22 +221,22 @@
             }
           ],
           "status": "approved",
-          "createdAt": "2026-12-02T14:20:13.978Z",
-          "expiresAt": "2026-12-02T14:30:13.978Z"
+          "createdAt": "2026-12-11T21:52:29.366Z",
+          "expiresAt": "2026-12-11T22:02:29.366Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.986Z",
+      "at": "2026-12-11T21:52:29.394Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/token",
         "query": {},
         "authorization": null,
         "body": {
-          "deviceCode": "m80oj3iAID7RxDpHpk-toxguNj3t1L_0PIT27epI5lg"
+          "deviceCode": "4oyKhWDNJNBjqQo8bfBHyhVq4TKZBfw6xSYMKZN09jw"
         }
       },
       "response": {
@@ -251,7 +251,7 @@
               "import",
               "read"
             ],
-            "createdAt": "2026-12-02T14:20:13.986Z",
+            "createdAt": "2026-12-11T21:52:29.394Z",
             "lastUsedAt": null,
             "revokedAt": null
           }
@@ -261,7 +261,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.987Z",
+      "at": "2026-12-11T21:52:29.397Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings",
@@ -279,9 +279,9 @@
         "status": 201,
         "headers": {},
         "body": {
-          "deviceCode": "LCtHCTGj3tDSROSo1tp2YCyS4yqifJWL_uKZPA8TjLQ",
+          "deviceCode": "BbvZrDEz7q-l9tHtwiUJoRfG9T_-KsQPHOuAPLty500",
           "userCode": "WHWP-QSTD",
-          "expiresAt": "2026-12-02T14:30:13.987Z",
+          "expiresAt": "2026-12-11T22:02:29.397Z",
           "expiresIn": 600,
           "interval": 5
         }
@@ -290,7 +290,7 @@
     {
       "step": "request",
       "name": "agent-pairing-lookup-manage",
-      "at": "2026-12-02T14:20:13.989Z",
+      "at": "2026-12-11T21:52:29.405Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -320,15 +320,15 @@
             }
           ],
           "status": "pending",
-          "createdAt": "2026-12-02T14:20:13.987Z",
-          "expiresAt": "2026-12-02T14:30:13.987Z"
+          "createdAt": "2026-12-11T21:52:29.397Z",
+          "expiresAt": "2026-12-11T22:02:29.397Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-pairing-deny",
-      "at": "2026-12-02T14:20:13.992Z",
+      "at": "2026-12-11T21:52:29.417Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/deny",
@@ -358,15 +358,15 @@
             }
           ],
           "status": "denied",
-          "createdAt": "2026-12-02T14:20:13.987Z",
-          "expiresAt": "2026-12-02T14:30:13.987Z"
+          "createdAt": "2026-12-11T21:52:29.397Z",
+          "expiresAt": "2026-12-11T22:02:29.397Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-pairing-approve-answered",
-      "at": "2026-12-02T14:20:13.995Z",
+      "at": "2026-12-11T21:52:29.431Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/approve",
@@ -388,7 +388,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.997Z",
+      "at": "2026-12-11T21:52:29.447Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings",
@@ -406,9 +406,9 @@
         "status": 201,
         "headers": {},
         "body": {
-          "deviceCode": "Jw-UE7DXhIaSSgcJ0D_Q9dEIDn0SklipGrw-ShuVwIA",
+          "deviceCode": "G15fvGBGT9tx8GNopkPPcPBs4EgJxr0Y-V9FuUdA5js",
           "userCode": "KLMN-PQRS",
-          "expiresAt": "2026-12-02T14:30:13.997Z",
+          "expiresAt": "2026-12-11T22:02:29.447Z",
           "expiresIn": 600,
           "interval": 5
         }
@@ -417,7 +417,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:13.999Z",
+      "at": "2026-12-11T21:52:29.452Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/approve",
@@ -447,22 +447,22 @@
             }
           ],
           "status": "approved",
-          "createdAt": "2026-12-02T14:20:13.997Z",
-          "expiresAt": "2026-12-02T14:30:13.997Z"
+          "createdAt": "2026-12-11T21:52:29.447Z",
+          "expiresAt": "2026-12-11T22:02:29.447Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.001Z",
+      "at": "2026-12-11T21:52:29.465Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/token",
         "query": {},
         "authorization": null,
         "body": {
-          "deviceCode": "Jw-UE7DXhIaSSgcJ0D_Q9dEIDn0SklipGrw-ShuVwIA"
+          "deviceCode": "G15fvGBGT9tx8GNopkPPcPBs4EgJxr0Y-V9FuUdA5js"
         }
       },
       "response": {
@@ -477,7 +477,7 @@
               "import",
               "manage"
             ],
-            "createdAt": "2026-12-02T14:20:14.001Z",
+            "createdAt": "2026-12-11T21:52:29.465Z",
             "lastUsedAt": null,
             "revokedAt": null
           }
@@ -487,7 +487,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.002Z",
+      "at": "2026-12-11T21:52:29.471Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings",
@@ -504,9 +504,9 @@
         "status": 201,
         "headers": {},
         "body": {
-          "deviceCode": "hsC7u-QXJlqJWLlN_9rdeFQOfaC3LHb8-4srqmwutLs",
+          "deviceCode": "2KpJ_-a5HGwoJGe-TZndkHIOpzGL5VN1_tVsFTDeczM",
           "userCode": "TVWX-ZBCD",
-          "expiresAt": "2026-12-02T14:30:14.002Z",
+          "expiresAt": "2026-12-11T22:02:29.471Z",
           "expiresIn": 600,
           "interval": 5
         }
@@ -515,7 +515,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.004Z",
+      "at": "2026-12-11T21:52:29.477Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/approve",
@@ -540,22 +540,22 @@
             }
           ],
           "status": "approved",
-          "createdAt": "2026-12-02T14:20:14.002Z",
-          "expiresAt": "2026-12-02T14:30:14.002Z"
+          "createdAt": "2026-12-11T21:52:29.471Z",
+          "expiresAt": "2026-12-11T22:02:29.471Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.006Z",
+      "at": "2026-12-11T21:52:29.482Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/token",
         "query": {},
         "authorization": null,
         "body": {
-          "deviceCode": "hsC7u-QXJlqJWLlN_9rdeFQOfaC3LHb8-4srqmwutLs"
+          "deviceCode": "2KpJ_-a5HGwoJGe-TZndkHIOpzGL5VN1_tVsFTDeczM"
         }
       },
       "response": {
@@ -569,7 +569,7 @@
             "scopes": [
               "import"
             ],
-            "createdAt": "2026-12-02T14:20:14.006Z",
+            "createdAt": "2026-12-11T21:52:29.482Z",
             "lastUsedAt": null,
             "revokedAt": null
           }
@@ -579,7 +579,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.008Z",
+      "at": "2026-12-11T21:52:29.485Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -606,7 +606,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.016Z",
+      "at": "2026-12-11T21:52:29.505Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -642,7 +642,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.021Z",
+      "at": "2026-12-11T21:52:29.538Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -679,7 +679,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.032Z",
+      "at": "2026-12-11T21:52:29.612Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -719,7 +719,7 @@
     {
       "step": "request",
       "name": "course-imported-by-agent",
-      "at": "2026-12-02T14:20:14.037Z",
+      "at": "2026-12-11T21:52:29.635Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/5fd870de-aebb-44ac-b6b3-a7aa431a5fb5",
@@ -761,8 +761,8 @@
                   "title": "Week 1 - Set 1: Her own set",
                   "description": "Invented practice set.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-02T14:20:14.021Z",
-                  "activeSince": "2026-12-02T14:20:14.021Z",
+                  "importedAt": "2026-12-11T21:52:29.538Z",
+                  "activeSince": "2026-12-11T21:52:29.538Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -782,8 +782,8 @@
                   "title": "Week 1 - Set 2: From her agent",
                   "description": "Invented practice set.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-02T14:20:14.032Z",
-                  "activeSince": "2026-12-02T14:20:14.032Z",
+                  "importedAt": "2026-12-11T21:52:29.612Z",
+                  "activeSince": "2026-12-11T21:52:29.612Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -817,8 +817,8 @@
                   "title": "Week 1 - Set 1: Her own set",
                   "description": "Invented practice set.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-02T14:20:14.021Z",
-                  "activeSince": "2026-12-02T14:20:14.021Z",
+                  "importedAt": "2026-12-11T21:52:29.538Z",
+                  "activeSince": "2026-12-11T21:52:29.538Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -838,8 +838,8 @@
                   "title": "Week 1 - Set 2: From her agent",
                   "description": "Invented practice set.",
                   "questionCount": 3,
-                  "importedAt": "2026-12-02T14:20:14.032Z",
-                  "activeSince": "2026-12-02T14:20:14.032Z",
+                  "importedAt": "2026-12-11T21:52:29.612Z",
+                  "activeSince": "2026-12-11T21:52:29.612Z",
                   "status": "imported",
                   "canRestore": false,
                   "answeredCount": 0,
@@ -869,7 +869,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.054Z",
+      "at": "2026-12-11T21:52:29.675Z",
       "request": {
         "method": "GET",
         "path": "/api/agent-keys",
@@ -888,7 +888,7 @@
               "scopes": [
                 "import"
               ],
-              "createdAt": "2026-12-02T14:20:14.006Z",
+              "createdAt": "2026-12-11T21:52:29.482Z",
               "lastUsedAt": null,
               "revokedAt": null
             },
@@ -899,7 +899,7 @@
                 "import",
                 "manage"
               ],
-              "createdAt": "2026-12-02T14:20:14.001Z",
+              "createdAt": "2026-12-11T21:52:29.465Z",
               "lastUsedAt": null,
               "revokedAt": null
             },
@@ -910,8 +910,8 @@
                 "import",
                 "read"
               ],
-              "createdAt": "2026-12-02T14:20:13.986Z",
-              "lastUsedAt": "2026-12-02T14:20:14.032Z",
+              "createdAt": "2026-12-11T21:52:29.394Z",
+              "lastUsedAt": "2026-12-11T21:52:29.612Z",
               "revokedAt": null
             }
           ]
@@ -921,7 +921,7 @@
     {
       "step": "request",
       "name": "agent-key-revoke",
-      "at": "2026-12-02T14:20:14.056Z",
+      "at": "2026-12-11T21:52:29.683Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-keys/c925031b-bff0-4153-aca1-ab8ff8648f21/revoke",
@@ -938,16 +938,16 @@
           "scopes": [
             "import"
           ],
-          "createdAt": "2026-12-02T14:20:14.006Z",
+          "createdAt": "2026-12-11T21:52:29.482Z",
           "lastUsedAt": null,
-          "revokedAt": "2026-12-02T14:20:14.056Z"
+          "revokedAt": "2026-12-11T21:52:29.683Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-keys",
-      "at": "2026-12-02T14:20:14.059Z",
+      "at": "2026-12-11T21:52:29.690Z",
       "request": {
         "method": "GET",
         "path": "/api/agent-keys",
@@ -966,9 +966,9 @@
               "scopes": [
                 "import"
               ],
-              "createdAt": "2026-12-02T14:20:14.006Z",
+              "createdAt": "2026-12-11T21:52:29.482Z",
               "lastUsedAt": null,
-              "revokedAt": "2026-12-02T14:20:14.056Z"
+              "revokedAt": "2026-12-11T21:52:29.683Z"
             },
             {
               "id": "00000000-0000-4000-8009-000000000002",
@@ -977,7 +977,7 @@
                 "import",
                 "manage"
               ],
-              "createdAt": "2026-12-02T14:20:14.001Z",
+              "createdAt": "2026-12-11T21:52:29.465Z",
               "lastUsedAt": null,
               "revokedAt": null
             },
@@ -988,8 +988,8 @@
                 "import",
                 "read"
               ],
-              "createdAt": "2026-12-02T14:20:13.986Z",
-              "lastUsedAt": "2026-12-02T14:20:14.032Z",
+              "createdAt": "2026-12-11T21:52:29.394Z",
+              "lastUsedAt": "2026-12-11T21:52:29.612Z",
               "revokedAt": null
             }
           ]
@@ -999,7 +999,7 @@
     {
       "step": "request",
       "name": "agent-key-revoke-not-found",
-      "at": "2026-12-02T14:20:14.061Z",
+      "at": "2026-12-11T21:52:29.698Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-keys/4d1c3f8e-0000-4000-8000-000000000404/revoke",
@@ -1019,7 +1019,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.065Z",
+      "at": "2026-12-11T21:52:29.712Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1041,7 +1041,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.069Z",
+      "at": "2026-12-11T21:52:29.725Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1063,7 +1063,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.072Z",
+      "at": "2026-12-11T21:52:29.734Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1085,7 +1085,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.076Z",
+      "at": "2026-12-11T21:52:29.743Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1107,7 +1107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.079Z",
+      "at": "2026-12-11T21:52:29.751Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1132,7 +1132,7 @@
     {
       "step": "request",
       "name": "agent-pairing-lookup-locked",
-      "at": "2026-12-02T14:20:14.082Z",
+      "at": "2026-12-11T21:52:29.760Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",
@@ -1157,7 +1157,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.085Z",
+      "at": "2026-12-11T21:52:29.767Z",
       "request": {
         "method": "POST",
         "path": "/api/admin/student-password",
@@ -1179,7 +1179,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:14.135Z",
+      "at": "2026-12-11T21:52:29.861Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -1211,14 +1211,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:14.135Z"
+          "expiresAt": "2028-01-15T21:52:29.861Z"
         }
       }
     },
     {
       "step": "request",
       "name": "agent-pairing-lookup-temporary-password",
-      "at": "2026-12-02T14:20:14.184Z",
+      "at": "2026-12-11T21:52:29.953Z",
       "request": {
         "method": "POST",
         "path": "/api/agent-pairings/lookup",

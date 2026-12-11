@@ -44,7 +44,12 @@ import Testing
         #expect(setup["folders"]?.arrayValue?.map { $0["name"]?.stringValue } == ["Week 1", "Week 2"])
         #expect(setup["folders"]?.arrayValue?.map { $0["questionCount"] } == [.number(3), .number(2)] && setup["folders"]?.arrayValue?.first?["source"] == .string("practice"))
         #expect(setup["inProgress"] == .null && setup["exams"] == .array([]) && setup["preview"] == .null && setup["courseExams"] == .array([]))
-        #expect(setup["rules"] == .object(["maxQuestions": .number(40), "fullTimeSeconds": .number(3600), "secondsPerQuestion": .number(90)]))
+        #expect(
+            setup["rules"]
+                == .object([
+                    "maxQuestions": .number(40), "fullTimeSeconds": .number(3600), "secondsPerQuestion": .number(90),
+                    "lengths": .array([.number(20), .number(40), .number(60), .string("all")]), "allMaxQuestions": .number(1000),
+                ]))
         let weeks = try #require(setup["weeks"]?.arrayValue)
         #expect(weeks.map { $0["label"]?.stringValue } == ["Week 1", "Week 2"])
     }
@@ -180,6 +185,39 @@ import Testing
         let byWeek = Dictionary(grouping: questions, by: { $0["weekLabel"]?.stringValue ?? "" }).mapValues(\.count)
         #expect(byWeek == ["Week 1": 15, "Week 2": 25])
         #expect(Set(questions.compactMap { $0["id"]?.stringValue }).count == 40)
+    }
+
+    /// The shorter exams of the `exam-length` recording, whose questions the server picked at random:
+    /// the same folders of 30 and 45 give the server's sizes, splits and times at 20 and 60.
+    @Test(arguments: [(JSONValue.number(20), ["Week 1": 8, "Week 2": 12]), (.number(60), ["Week 1": 24, "Week 2": 36]), (.string("all"), ["Week 1": 30, "Week 2": 45])])
+    func anExamOfTheLengthAskedForDrawsEachFolderInProportion(length: JSONValue, split: [String: Int]) async throws {
+        var world = try await ExamWorld.make()
+        try await world.addFolder("Week 1", questions: 30)
+        try await world.addFolder("Week 2", questions: 45)
+        let started = try await world.start(["Week 1", "Week 2"], extra: ["length": length])
+        #expect(started.status == 201)
+        let questions = try #require(started.body["questions"]?.arrayValue)
+        let count = split.values.reduce(0, +)
+        #expect(questions.count == count && started.body["timeLimitSeconds"] == .number(Double(count * 90)))
+        #expect(Dictionary(grouping: questions, by: { $0["weekLabel"]?.stringValue ?? "" }).mapValues(\.count) == split)
+        #expect(Set(questions.compactMap { $0["id"]?.stringValue }).count == count)
+    }
+
+    @Test func aLengthTheRulesDoNotOfferIsRefusedAndNothingStarts() async throws {
+        var world = try await ExamWorld.make()
+        try await world.addFolder("Week 1", questions: 12)
+        let one = try #require(world.folders["Week 1"])
+        for length: JSONValue in [.number(30), .number(0), .number(40.5), .string("40"), .string("ALL"), .string(""), .null, .bool(true)] {
+            #expect(words(try await world.start(["Week 1"], extra: ["length": length])) == "400 invalid_request Check the fields and try again.", "\(length)")
+        }
+        for length in ["30", "ALL", "forty"] {
+            #expect(try await world.setup("?folderIds=\(one)&length=\(length)").body["error"] == .string("invalid_request"), "\(length)")
+        }
+        #expect(try world.count("study_session") == 0)
+        // Fewer than the length: all 12, at 90 seconds each.
+        #expect(try await world.setup("?folderIds=\(one)&length=60").body["preview"]?["timeLimitSeconds"] == .number(1080))
+        let exam = try await world.start(["Week 1"], extra: ["length": .number(20)]).body
+        #expect(exam["questions"]?.arrayValue?.count == 12 && exam["timeLimitSeconds"] == .number(1080))
     }
 
     @Test func aRunningExamIsNotEndedUnaskedAndReplacingItNeedsItsId() async throws {

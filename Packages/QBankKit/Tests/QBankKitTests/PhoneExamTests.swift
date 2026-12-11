@@ -39,6 +39,36 @@ import Testing
         #expect(drawn([0]) == [0])
     }
 
+    private func plan(_ sizes: [Int], _ length: ExamLength) -> ExamPlanner.Plan {
+        ExamPlanner.plan(sizes.enumerated().map { ExamPlanner.Pool(label: "Week \($0.offset + 1)", questionCount: $0.element) }, length: length)
+    }
+
+    @Test func theServersPlanCasesAtAChosenLengthHold() {
+        #expect(ExamPlanner.rules.lengths == [.questions(20), .questions(40), .questions(60), .all])
+        let twenty = plan([22, 27, 37], .questions(20))
+        #expect(twenty.draws.map(\.drawn) == [5, 6, 9] && twenty.questionCount == 20 && twenty.timeLimitSeconds == 30 * 60)
+        #expect(plan([22, 27, 37], .questions(40)) == ExamPlanner.plan([22, 27, 37].enumerated().map { ExamPlanner.Pool(label: "Week \($0.offset + 1)", questionCount: $0.element) }))
+        #expect(plan([22, 27, 37], .questions(40)).timeLimitSeconds == ExamPlanner.rules.fullTimeSeconds)
+        let sixty = plan([22, 27, 37], .questions(60))
+        #expect(sixty.draws.map(\.drawn) == [15, 19, 26] && sixty.questionCount == 60 && sixty.timeLimitSeconds == 90 * 60)
+        let all = plan([22, 27, 37], .all)
+        #expect(all.draws.map(\.drawn) == [22, 27, 37] && all.questionCount == 86 && all.timeLimitSeconds == 86 * 90)
+
+        let capped = plan([600, 900, 1], .all)
+        #expect(capped.draws.map(\.drawn) == [400, 599, 1] && capped.questionCount == 1000 && capped.timeLimitSeconds == 1000 * 90)
+        #expect(plan([1000], .all).questionCount == 1000)
+
+        let small = plan([45], .questions(60))
+        #expect(small.draws.map(\.drawn) == [45] && small.timeLimitSeconds == 45 * 90)
+
+        let sizes = [3, 41, 7, 19, 1, 88, 2]
+        for length in [20, 60] {
+            let drawn = plan(sizes, .questions(length)).draws.map(\.drawn)
+            #expect(drawn.reduce(0, +) == length)
+            #expect(zip(drawn, sizes).allSatisfy { $0 > 0 && $0 <= $1 })
+        }
+    }
+
     // MARK: A recorded server exam, replayed on the phone
 
     /// The recorded exam's course as the phone saves it: Week 1 has an exam bank, Week 2 does not.
@@ -144,6 +174,7 @@ import Testing
     private struct Course {
         var folders: [CourseExamPools.Folder] = []
         var sets: [PracticeSet] = []
+        var rules = ExamPlanner.rules
 
         /// A folder of `count` practice questions, the first `wrong` of them wrong, with an exam bank of `bank` when that is above 0.
         mutating func add(_ name: String, count: Int, wrong: Int = 0, bank: Int = 0, step: String? = "Analyze cues") throws {
@@ -160,13 +191,15 @@ import Testing
                 .init(id: folderID, name: name, examPageID: nil, source: bank > 0 ? .exam : .practice, questionIDs: pool.map(\.id), wrongQuestionIDs: pool.prefix(wrong).map(\.id)))
         }
 
-        var pools: CourseExamPools { CourseExamPools(courseID: "c0000000-0000-4000-8000-000000000001", folders: folders, rules: ExamPlanner.rules) }
+        var pools: CourseExamPools { CourseExamPools(courseID: "c0000000-0000-4000-8000-000000000001", folders: folders, rules: rules) }
 
-        func start(_ names: [String], pool: ExamPool = .all, sets: [PracticeSet]? = nil, random: (Int) -> Int = { $0 - 1 }) throws(PhoneExamRefusal) -> PhoneExam {
+        func start(
+            _ names: [String], pool: ExamPool = .all, length: ExamLength? = nil, sets: [PracticeSet]? = nil, random: (Int) -> Int = { $0 - 1 }
+        ) throws(PhoneExamRefusal) -> PhoneExam {
             let ids = names.map { name in folders.first { $0.name == name }?.id ?? "f0000000-0000-4000-8000-999999999999" }
             return try PhoneExamDraw.start(
                 id: "e0000000-0000-4000-8000-000000000001", courseCode: "NURS 101", courseTitle: "Invented Nursing Basics", pools: pools, folderIDs: ids, pool: pool,
-                sets: sets ?? self.sets, now: PhoneExamTests.start, random: random)
+                length: length, sets: sets ?? self.sets, now: PhoneExamTests.start, random: random)
         }
 
         func folder(_ name: String) -> String { folders.first { $0.name == name }!.id }
@@ -186,6 +219,44 @@ import Testing
         #expect(exam.practiceWeeks == nil, "a course without an exam bank names no practice weeks")
         #expect(exam.items.allSatisfy { item in item.weekLabel == course.folders.first { $0.id == item.folderID }?.name })
         #expect(exam.status(at: Self.start) == .running && exam.answers.isEmpty && exam.finishedAt == nil)
+    }
+
+    /// Offline, the length chosen draws as the server would at it, by the rules the server
+    /// published: 90 seconds a question, all of them when the folders hold fewer, and `all` capped.
+    @Test func anExamDrawsTheLengthChosenInProportionAndPreviewsTheSame() throws {
+        var course = Course()
+        try course.add("Week 1", count: 22)
+        try course.add("Week 2", count: 27)
+        try course.add("Week 3", count: 37)
+        let names = ["Week 1", "Week 2", "Week 3"]
+        let cases: [(ExamLength, [Int], Int)] = [(.questions(20), [5, 6, 9], 1800), (.questions(40), [10, 13, 17], 3600), (.questions(60), [15, 19, 26], 5400), (.all, [22, 27, 37], 7740)]
+        for (length, split, seconds) in cases {
+            let exam = try course.start(names, length: length)
+            #expect(names.map { name in exam.items.count { $0.folderID == course.folder(name) } } == split, "\(length)")
+            #expect(exam.timeLimitSeconds == seconds && Set(exam.items.map(\.question.id)).count == split.reduce(0, +), "\(length)")
+            let preview = PhoneExamDraw.preview(course.pools, folderIDs: names.map(course.folder), pool: .all, length: length)
+            #expect(preview.folders.map(\.drawn) == split && preview.questionCount == exam.items.count && preview.timeLimitSeconds == seconds, "\(length)")
+        }
+        #expect(try course.start(names).items.count == 40, "no length is the default length")
+    }
+
+    @Test func aFolderHoldingFewerThanTheLengthGivesAllOfItsQuestions() throws {
+        var course = Course()
+        try course.add("Week 1", count: 45)
+        let exam = try course.start(["Week 1"], length: .questions(60))
+        #expect(exam.items.count == 45 && exam.timeLimitSeconds == 45 * 90)
+        #expect(PhoneExamDraw.preview(course.pools, folderIDs: [course.folder("Week 1")], pool: .all, length: .questions(60)).questionCount == 45)
+    }
+
+    @Test func allIsCappedAtTheMostThePublishedRulesAllow() throws {
+        var course = Course()
+        course.rules = ExamRules(
+            maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90, lengths: [.questions(20), .questions(40), .questions(60), .all], allMaxQuestions: 50)
+        try course.add("Week 1", count: 30)
+        try course.add("Week 2", count: 45)
+        let exam = try course.start(["Week 1", "Week 2"], length: .all)
+        #expect(exam.items.count == 50 && exam.timeLimitSeconds == 50 * 90)
+        #expect(["Week 1", "Week 2"].map { name in exam.items.count { $0.folderID == course.folder(name) } } == [20, 30])
     }
 
     @Test func theDrawIsTheServersShuffleWithinEachFolderAndOfTheWhole() throws {
@@ -573,7 +644,8 @@ import Testing
         // not pinned to a recording yet: the contract is recorded once the phone saves it.
         let body = Data(
             """
-            {"courseId":"c0000000-0000-4000-8000-000000000001","rules":{"maxQuestions":40,"fullTimeSeconds":3600,"secondsPerQuestion":90},
+            {"courseId":"c0000000-0000-4000-8000-000000000001","rules":{"maxQuestions":40,"fullTimeSeconds":3600,"secondsPerQuestion":90,
+             "lengths":[20,40,60,"all"],"allMaxQuestions":1000},
              "folders":[{"id":"f0000000-0000-4000-8000-000000000001","name":"Week 1","examPageId":null,"source":"exam",
                "questionIds":["00000000-0000-4000-8000-000000000001","00000000-0000-4000-8000-000000000002"],"wrongQuestionIds":["00000000-0000-4000-8000-000000000002"]}]}
             """.utf8)

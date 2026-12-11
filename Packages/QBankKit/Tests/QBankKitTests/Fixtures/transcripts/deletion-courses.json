@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "deletion-courses",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.008Z",
+      "at": "2026-12-11T21:52:46.722Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:21.008Z"
+          "expiresAt": "2028-01-15T21:52:46.722Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.060Z",
+      "at": "2026-12-11T21:52:46.799Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.068Z",
+      "at": "2026-12-11T21:52:46.817Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.073Z",
+      "at": "2026-12-11T21:52:46.835Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -148,7 +148,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.082Z",
+      "at": "2026-12-11T21:52:46.865Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -188,7 +188,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.088Z",
+      "at": "2026-12-11T21:52:46.885Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/00000000-0000-4000-8016-000000000001",
@@ -324,7 +324,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.095Z",
+      "at": "2026-12-11T21:52:46.909Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -351,7 +351,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:21.095Z",
+          "answeredAt": "2026-12-11T21:52:46.909Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -363,7 +363,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.104Z",
+      "at": "2026-12-11T21:52:46.938Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/exams",
@@ -393,22 +393,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 450,
-          "startedAt": "2026-12-02T14:20:21.104Z",
-          "endsAt": "2026-12-02T14:27:51.104Z",
+          "startedAt": "2026-12-11T21:52:46.938Z",
+          "endsAt": "2026-12-11T22:00:16.938Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
           "receivedAt": null,
-          "serverNow": "2026-12-02T14:20:21.104Z",
+          "serverNow": "2026-12-11T21:52:46.938Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8016-000000000005",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8016-000000000008",
+              "publicId": "Q1",
               "position": 1,
               "type": "single",
-              "topic": "Fundamentals A topic 2",
+              "topic": "Fundamentals B topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Fundamentals A topic 2.",
+              "stem": "An invented client presents with a finding about Fundamentals B topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -439,7 +439,7 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8016-000000000008",
+              "id": "00000000-0000-4000-8016-000000000009",
               "publicId": "Q2",
               "position": 2,
               "type": "single",
@@ -476,13 +476,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8016-000000000009",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8016-000000000005",
+              "publicId": "Q2",
               "position": 3,
               "type": "single",
-              "topic": "Fundamentals B topic 1",
+              "topic": "Fundamentals A topic 2",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Fundamentals B topic 1.",
+              "stem": "An invented client presents with a finding about Fundamentals A topic 2.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -595,7 +595,7 @@
     {
       "step": "request",
       "name": "course-delete-preview-in-use",
-      "at": "2026-12-02T14:20:21.112Z",
+      "at": "2026-12-11T21:52:46.957Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/delete-preview",
@@ -630,7 +630,7 @@
             "body": "You can bring it back for 30 days."
           },
           "refusal": "An exam in NURS 220 is still going. Finish or leave that exam first.",
-          "confirm": "bd58343467822cda",
+          "confirm": "4a01b0139fbb740a",
           "undoDays": 30
         }
       }
@@ -638,12 +638,12 @@
     {
       "step": "request",
       "name": "course-delete-in-use",
-      "at": "2026-12-02T14:20:21.119Z",
+      "at": "2026-12-11T21:52:46.978Z",
       "request": {
         "method": "DELETE",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801",
         "query": {
-          "confirm": "bd58343467822cda"
+          "confirm": "4a01b0139fbb740a"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -660,7 +660,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.125Z",
+      "at": "2026-12-11T21:52:46.995Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/00000000-0000-4000-8016-000000000007/finish",
@@ -687,22 +687,22 @@
           "pool": "all",
           "practiceWeeks": null,
           "timeLimitSeconds": 450,
-          "startedAt": "2026-12-02T14:20:21.104Z",
-          "endsAt": "2026-12-02T14:27:51.104Z",
+          "startedAt": "2026-12-11T21:52:46.938Z",
+          "endsAt": "2026-12-11T22:00:16.938Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:20:21.125Z",
+          "finishedAt": "2026-12-11T21:52:46.995Z",
           "endReason": "finished",
           "receivedAt": null,
-          "serverNow": "2026-12-02T14:20:21.125Z",
+          "serverNow": "2026-12-11T21:52:46.995Z",
           "questions": [
             {
-              "id": "00000000-0000-4000-8016-000000000005",
-              "publicId": "Q2",
+              "id": "00000000-0000-4000-8016-000000000008",
+              "publicId": "Q1",
               "position": 1,
               "type": "single",
-              "topic": "Fundamentals A topic 2",
+              "topic": "Fundamentals B topic 1",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Fundamentals A topic 2.",
+              "stem": "An invented client presents with a finding about Fundamentals B topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -733,7 +733,7 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8016-000000000008",
+              "id": "00000000-0000-4000-8016-000000000009",
               "publicId": "Q2",
               "position": 2,
               "type": "single",
@@ -770,13 +770,13 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8016-000000000009",
-              "publicId": "Q1",
+              "id": "00000000-0000-4000-8016-000000000005",
+              "publicId": "Q2",
               "position": 3,
               "type": "single",
-              "topic": "Fundamentals B topic 1",
+              "topic": "Fundamentals A topic 2",
               "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Fundamentals B topic 1.",
+              "stem": "An invented client presents with a finding about Fundamentals A topic 2.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -919,16 +919,6 @@
             ],
             "items": [
               {
-                "questionId": "00000000-0000-4000-8016-000000000005",
-                "status": "unanswered",
-                "label": "Not answered",
-                "points": 0,
-                "maxPoints": 1,
-                "guessed": false,
-                "response": null,
-                "shuffle": null
-              },
-              {
                 "questionId": "00000000-0000-4000-8016-000000000008",
                 "status": "unanswered",
                 "label": "Not answered",
@@ -940,6 +930,16 @@
               },
               {
                 "questionId": "00000000-0000-4000-8016-000000000009",
+                "status": "unanswered",
+                "label": "Not answered",
+                "points": 0,
+                "maxPoints": 1,
+                "guessed": false,
+                "response": null,
+                "shuffle": null
+              },
+              {
+                "questionId": "00000000-0000-4000-8016-000000000005",
                 "status": "unanswered",
                 "label": "Not answered",
                 "points": 0,
@@ -976,7 +976,7 @@
     {
       "step": "request",
       "name": "course-delete-preview",
-      "at": "2026-12-02T14:20:21.134Z",
+      "at": "2026-12-11T21:52:47.028Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/delete-preview",
@@ -1011,7 +1011,7 @@
             "body": "You can bring it back for 30 days."
           },
           "refusal": null,
-          "confirm": "bd58343467822cda",
+          "confirm": "4a01b0139fbb740a",
           "undoDays": 30
         }
       }
@@ -1019,12 +1019,12 @@
     {
       "step": "request",
       "name": "course-delete",
-      "at": "2026-12-02T14:20:21.141Z",
+      "at": "2026-12-11T21:52:47.052Z",
       "request": {
         "method": "DELETE",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801",
         "query": {
-          "confirm": "bd58343467822cda"
+          "confirm": "4a01b0139fbb740a"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -1038,7 +1038,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.147Z",
+      "at": "2026-12-11T21:52:47.095Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -1074,7 +1074,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.154Z",
+      "at": "2026-12-11T21:52:47.117Z",
       "request": {
         "method": "POST",
         "path": "/api/topics",
@@ -1108,7 +1108,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.159Z",
+      "at": "2026-12-11T21:52:47.133Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -1149,7 +1149,7 @@
     {
       "step": "request",
       "name": "topic-delete-preview",
-      "at": "2026-12-02T14:20:21.165Z",
+      "at": "2026-12-11T21:52:47.147Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000802/delete-preview",
@@ -1180,7 +1180,7 @@
             "body": "You can bring it back for 30 days."
           },
           "refusal": null,
-          "confirm": "b0ccac58537e7caf",
+          "confirm": "c67faa89a57aeb32",
           "undoDays": 30
         }
       }
@@ -1188,12 +1188,12 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:21.171Z",
+      "at": "2026-12-11T21:52:47.157Z",
       "request": {
         "method": "DELETE",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000802",
         "query": {
-          "confirm": "b0ccac58537e7caf"
+          "confirm": "c67faa89a57aeb32"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -1207,7 +1207,7 @@
     {
       "step": "request",
       "name": "deleted-courses",
-      "at": "2026-12-02T14:20:21.177Z",
+      "at": "2026-12-11T21:52:47.166Z",
       "request": {
         "method": "GET",
         "path": "/api/deleted-courses",
@@ -1228,8 +1228,8 @@
               "title": "Pharmacology",
               "semester": null,
               "questionCount": 3,
-              "deletedAt": "2026-12-02T14:20:21.171Z",
-              "undoUntil": "2027-01-01T14:20:21.171Z",
+              "deletedAt": "2026-12-11T21:52:47.157Z",
+              "undoUntil": "2027-01-10T21:52:47.157Z",
               "undoRefusal": null,
               "deletedByAgent": null
             },
@@ -1244,8 +1244,8 @@
                 "name": "Semester 2"
               },
               "questionCount": 5,
-              "deletedAt": "2026-12-02T14:20:21.141Z",
-              "undoUntil": "2027-01-01T14:20:21.141Z",
+              "deletedAt": "2026-12-11T21:52:47.052Z",
+              "undoUntil": "2027-01-10T21:52:47.052Z",
               "undoRefusal": "Semester 2 already has a course with the code NURS 220. Rename one of them, then bring this one back.",
               "deletedByAgent": null
             }
@@ -1256,7 +1256,7 @@
     {
       "step": "request",
       "name": "course-undo-delete",
-      "at": "2026-12-02T14:20:21.183Z",
+      "at": "2026-12-11T21:52:47.184Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000802/undo-delete",
@@ -1288,7 +1288,7 @@
     {
       "step": "request",
       "name": "course-undo-delete-code-taken",
-      "at": "2026-12-02T14:20:21.191Z",
+      "at": "2026-12-11T21:52:47.215Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000801/undo-delete",

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/course-exams/ce000000-0000-4000-8000-000000000902/delete-preview",
@@ -66,7 +66,7 @@
         "body": "Its 2 folders stay, with their sets and your progress, under Folders: Week 3 and Week 4. Your 1 past exam over it stays. You can undo this for 30 days."
       },
       "refusal": null,
-      "confirm": "07661481a14b257d",
+      "confirm": "7d4a57dc6e83531c",
       "undoDays": 30
     }
   }

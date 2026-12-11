@@ -22,7 +22,8 @@ struct ExamContractTests {
 
     @Test func setupCarriesTheServersRules() throws {
         let setup = try Fixture.load("exam-setup").decodeBody(ExamSetup.self)
-        #expect(setup.rules == ExamRules(maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90))
+        #expect(setup.rules == ExamPlanner.rules)
+        #expect(setup.rules.lengths == [.questions(20), .questions(40), .questions(60), .all] && setup.rules.allMaxQuestions == 1000)
         #expect(setup.preview == nil, "read without folders")
         #expect(setup.courseExams.isEmpty, "the course has no exam pages")
     }
@@ -177,7 +178,7 @@ struct ExamContractTests {
         let pools = try await client.examPools(courseID: courseID(of: fixture))
         try expectRequest(transport.requests.first, matches: fixture)
         #expect(pools.courseID == courseID(of: fixture))
-        #expect(pools.rules == ExamRules(maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90))
+        #expect(pools.rules == ExamPlanner.rules)
         #expect(pools.folders.map(\.name) == ["Week 1", "Week 2"])
         #expect(pools.folders.map(\.source) == [.exam, .practice])
         #expect(pools.folders.map(\.questionIDs.count) == [2, 2])

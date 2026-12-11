@@ -1,0 +1,26 @@
+{
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
+  "request": {
+    "method": "POST",
+    "path": "/api/courses/c0000000-0000-4000-8000-000000000a01/exams",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000a01",
+        "f0000000-0000-4000-8000-000000000a02"
+      ],
+      "pool": "all",
+      "length": 30,
+      "replaces": null
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {},
+    "body": {
+      "error": "invalid_request",
+      "message": "Check the fields and try again."
+    }
+  }
+}

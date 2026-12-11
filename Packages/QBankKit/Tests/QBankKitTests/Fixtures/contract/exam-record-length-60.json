@@ -1,0 +1,2569 @@
+{
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
+  "request": {
+    "method": "PUT",
+    "path": "/api/exams/e1000000-0000-4000-8000-000000000251",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000a01",
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000a01",
+        "f0000000-0000-4000-8000-000000000a02"
+      ],
+      "weeks": [
+        "Week 1",
+        "Week 2"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "questionIds": [
+        "00000000-0000-4000-8025-000000000001",
+        "00000000-0000-4000-8025-000000000002",
+        "00000000-0000-4000-8025-000000000003",
+        "00000000-0000-4000-8025-000000000004",
+        "00000000-0000-4000-8025-000000000005",
+        "00000000-0000-4000-8025-000000000006",
+        "00000000-0000-4000-8025-000000000007",
+        "00000000-0000-4000-8025-000000000008",
+        "00000000-0000-4000-8025-000000000009",
+        "00000000-0000-4000-8025-000000000010",
+        "00000000-0000-4000-8025-000000000011",
+        "00000000-0000-4000-8025-000000000012",
+        "00000000-0000-4000-8025-000000000013",
+        "00000000-0000-4000-8025-000000000014",
+        "00000000-0000-4000-8025-000000000015",
+        "00000000-0000-4000-8025-000000000016",
+        "00000000-0000-4000-8025-000000000017",
+        "00000000-0000-4000-8025-000000000018",
+        "00000000-0000-4000-8025-000000000019",
+        "00000000-0000-4000-8025-000000000020",
+        "00000000-0000-4000-8025-000000000021",
+        "00000000-0000-4000-8025-000000000022",
+        "00000000-0000-4000-8025-000000000023",
+        "00000000-0000-4000-8025-000000000024",
+        "00000000-0000-4000-8025-000000000031",
+        "00000000-0000-4000-8025-000000000032",
+        "00000000-0000-4000-8025-000000000033",
+        "00000000-0000-4000-8025-000000000034",
+        "00000000-0000-4000-8025-000000000035",
+        "00000000-0000-4000-8025-000000000036",
+        "00000000-0000-4000-8025-000000000037",
+        "00000000-0000-4000-8025-000000000038",
+        "00000000-0000-4000-8025-000000000039",
+        "00000000-0000-4000-8025-000000000040",
+        "00000000-0000-4000-8025-000000000041",
+        "00000000-0000-4000-8025-000000000042",
+        "00000000-0000-4000-8025-000000000043",
+        "00000000-0000-4000-8025-000000000044",
+        "00000000-0000-4000-8025-000000000045",
+        "00000000-0000-4000-8025-000000000046",
+        "00000000-0000-4000-8025-000000000047",
+        "00000000-0000-4000-8025-000000000048",
+        "00000000-0000-4000-8025-000000000049",
+        "00000000-0000-4000-8025-000000000050",
+        "00000000-0000-4000-8025-000000000051",
+        "00000000-0000-4000-8025-000000000052",
+        "00000000-0000-4000-8025-000000000053",
+        "00000000-0000-4000-8025-000000000054",
+        "00000000-0000-4000-8025-000000000055",
+        "00000000-0000-4000-8025-000000000056",
+        "00000000-0000-4000-8025-000000000057",
+        "00000000-0000-4000-8025-000000000058",
+        "00000000-0000-4000-8025-000000000059",
+        "00000000-0000-4000-8025-000000000060",
+        "00000000-0000-4000-8025-000000000061",
+        "00000000-0000-4000-8025-000000000062",
+        "00000000-0000-4000-8025-000000000063",
+        "00000000-0000-4000-8025-000000000064",
+        "00000000-0000-4000-8025-000000000065",
+        "00000000-0000-4000-8025-000000000066"
+      ],
+      "startedAt": "2026-12-11T20:43:04.234Z",
+      "finishedAt": "2026-12-11T21:43:04.234Z",
+      "endReason": "finished",
+      "answers": []
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "id": "e1000000-0000-4000-8000-000000000251",
+      "courseId": "c0000000-0000-4000-8000-000000000a01",
+      "courseCode": "NURS 301",
+      "courseTitle": "Invented Exam Lengths",
+      "weeks": [
+        "Week 1",
+        "Week 2"
+      ],
+      "folderIds": [
+        "f0000000-0000-4000-8000-000000000a01",
+        "f0000000-0000-4000-8000-000000000a02"
+      ],
+      "pool": "all",
+      "practiceWeeks": null,
+      "timeLimitSeconds": 5400,
+      "startedAt": "2026-12-11T20:43:04.234Z",
+      "endsAt": "2026-12-11T22:13:04.234Z",
+      "status": "ended",
+      "finishedAt": "2026-12-11T21:43:04.234Z",
+      "endReason": "finished",
+      "receivedAt": "2026-12-11T21:53:04.234Z",
+      "serverNow": "2026-12-11T21:53:04.234Z",
+      "questions": [
+        {
+          "id": "00000000-0000-4000-8025-000000000001",
+          "publicId": "A1",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented Week 1 topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000002",
+          "publicId": "A2",
+          "position": 2,
+          "type": "single",
+          "topic": "Invented Week 1 topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000003",
+          "publicId": "A3",
+          "position": 3,
+          "type": "single",
+          "topic": "Invented Week 1 topic 3",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000004",
+          "publicId": "A4",
+          "position": 4,
+          "type": "single",
+          "topic": "Invented Week 1 topic 4",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000005",
+          "publicId": "A5",
+          "position": 5,
+          "type": "single",
+          "topic": "Invented Week 1 topic 5",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000006",
+          "publicId": "A6",
+          "position": 6,
+          "type": "single",
+          "topic": "Invented Week 1 topic 6",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000007",
+          "publicId": "A7",
+          "position": 7,
+          "type": "single",
+          "topic": "Invented Week 1 topic 7",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000008",
+          "publicId": "A8",
+          "position": 8,
+          "type": "single",
+          "topic": "Invented Week 1 topic 8",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000009",
+          "publicId": "A9",
+          "position": 9,
+          "type": "single",
+          "topic": "Invented Week 1 topic 9",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000010",
+          "publicId": "A10",
+          "position": 10,
+          "type": "single",
+          "topic": "Invented Week 1 topic 10",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000011",
+          "publicId": "A11",
+          "position": 11,
+          "type": "single",
+          "topic": "Invented Week 1 topic 11",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000012",
+          "publicId": "A12",
+          "position": 12,
+          "type": "single",
+          "topic": "Invented Week 1 topic 12",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000013",
+          "publicId": "A13",
+          "position": 13,
+          "type": "single",
+          "topic": "Invented Week 1 topic 13",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000014",
+          "publicId": "A14",
+          "position": 14,
+          "type": "single",
+          "topic": "Invented Week 1 topic 14",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000015",
+          "publicId": "A15",
+          "position": 15,
+          "type": "single",
+          "topic": "Invented Week 1 topic 15",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000016",
+          "publicId": "A16",
+          "position": 16,
+          "type": "single",
+          "topic": "Invented Week 1 topic 16",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000017",
+          "publicId": "A17",
+          "position": 17,
+          "type": "single",
+          "topic": "Invented Week 1 topic 17",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000018",
+          "publicId": "A18",
+          "position": 18,
+          "type": "single",
+          "topic": "Invented Week 1 topic 18",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000019",
+          "publicId": "A19",
+          "position": 19,
+          "type": "single",
+          "topic": "Invented Week 1 topic 19",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000020",
+          "publicId": "A20",
+          "position": 20,
+          "type": "single",
+          "topic": "Invented Week 1 topic 20",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000021",
+          "publicId": "A21",
+          "position": 21,
+          "type": "single",
+          "topic": "Invented Week 1 topic 21",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000022",
+          "publicId": "A22",
+          "position": 22,
+          "type": "single",
+          "topic": "Invented Week 1 topic 22",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000023",
+          "publicId": "A23",
+          "position": 23,
+          "type": "single",
+          "topic": "Invented Week 1 topic 23",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000024",
+          "publicId": "A24",
+          "position": 24,
+          "type": "single",
+          "topic": "Invented Week 1 topic 24",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000031",
+          "publicId": "B1",
+          "position": 25,
+          "type": "single",
+          "topic": "Invented Week 2 topic 1",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000032",
+          "publicId": "B2",
+          "position": 26,
+          "type": "single",
+          "topic": "Invented Week 2 topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000033",
+          "publicId": "B3",
+          "position": 27,
+          "type": "single",
+          "topic": "Invented Week 2 topic 3",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000034",
+          "publicId": "B4",
+          "position": 28,
+          "type": "single",
+          "topic": "Invented Week 2 topic 4",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000035",
+          "publicId": "B5",
+          "position": 29,
+          "type": "single",
+          "topic": "Invented Week 2 topic 5",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000036",
+          "publicId": "B6",
+          "position": 30,
+          "type": "single",
+          "topic": "Invented Week 2 topic 6",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000037",
+          "publicId": "B7",
+          "position": 31,
+          "type": "single",
+          "topic": "Invented Week 2 topic 7",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000038",
+          "publicId": "B8",
+          "position": 32,
+          "type": "single",
+          "topic": "Invented Week 2 topic 8",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000039",
+          "publicId": "B9",
+          "position": 33,
+          "type": "single",
+          "topic": "Invented Week 2 topic 9",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000040",
+          "publicId": "B10",
+          "position": 34,
+          "type": "single",
+          "topic": "Invented Week 2 topic 10",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000041",
+          "publicId": "B11",
+          "position": 35,
+          "type": "single",
+          "topic": "Invented Week 2 topic 11",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000042",
+          "publicId": "B12",
+          "position": 36,
+          "type": "single",
+          "topic": "Invented Week 2 topic 12",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000043",
+          "publicId": "B13",
+          "position": 37,
+          "type": "single",
+          "topic": "Invented Week 2 topic 13",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000044",
+          "publicId": "B14",
+          "position": 38,
+          "type": "single",
+          "topic": "Invented Week 2 topic 14",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000045",
+          "publicId": "B15",
+          "position": 39,
+          "type": "single",
+          "topic": "Invented Week 2 topic 15",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000046",
+          "publicId": "B16",
+          "position": 40,
+          "type": "single",
+          "topic": "Invented Week 2 topic 16",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000047",
+          "publicId": "B17",
+          "position": 41,
+          "type": "single",
+          "topic": "Invented Week 2 topic 17",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000048",
+          "publicId": "B18",
+          "position": 42,
+          "type": "single",
+          "topic": "Invented Week 2 topic 18",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000049",
+          "publicId": "B19",
+          "position": 43,
+          "type": "single",
+          "topic": "Invented Week 2 topic 19",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000050",
+          "publicId": "B20",
+          "position": 44,
+          "type": "single",
+          "topic": "Invented Week 2 topic 20",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000051",
+          "publicId": "B21",
+          "position": 45,
+          "type": "single",
+          "topic": "Invented Week 2 topic 21",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000052",
+          "publicId": "B22",
+          "position": 46,
+          "type": "single",
+          "topic": "Invented Week 2 topic 22",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000053",
+          "publicId": "B23",
+          "position": 47,
+          "type": "single",
+          "topic": "Invented Week 2 topic 23",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000054",
+          "publicId": "B24",
+          "position": 48,
+          "type": "single",
+          "topic": "Invented Week 2 topic 24",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000055",
+          "publicId": "B25",
+          "position": 49,
+          "type": "single",
+          "topic": "Invented Week 2 topic 25",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000056",
+          "publicId": "B26",
+          "position": 50,
+          "type": "single",
+          "topic": "Invented Week 2 topic 26",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000057",
+          "publicId": "B27",
+          "position": 51,
+          "type": "single",
+          "topic": "Invented Week 2 topic 27",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000058",
+          "publicId": "B28",
+          "position": 52,
+          "type": "single",
+          "topic": "Invented Week 2 topic 28",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000059",
+          "publicId": "B29",
+          "position": 53,
+          "type": "single",
+          "topic": "Invented Week 2 topic 29",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000060",
+          "publicId": "B30",
+          "position": 54,
+          "type": "single",
+          "topic": "Invented Week 2 topic 30",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000061",
+          "publicId": "B31",
+          "position": 55,
+          "type": "single",
+          "topic": "Invented Week 2 topic 31",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000062",
+          "publicId": "B32",
+          "position": 56,
+          "type": "single",
+          "topic": "Invented Week 2 topic 32",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000063",
+          "publicId": "B33",
+          "position": 57,
+          "type": "single",
+          "topic": "Invented Week 2 topic 33",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000064",
+          "publicId": "B34",
+          "position": 58,
+          "type": "single",
+          "topic": "Invented Week 2 topic 34",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000065",
+          "publicId": "B35",
+          "position": 59,
+          "type": "single",
+          "topic": "Invented Week 2 topic 35",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        },
+        {
+          "id": "00000000-0000-4000-8025-000000000066",
+          "publicId": "B36",
+          "position": 60,
+          "type": "single",
+          "topic": "Invented Week 2 topic 36",
+          "cj": "Analyze cues",
+          "stem": "An invented stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented rationale.",
+          "takeaway": "Invented takeaway.",
+          "body": {
+            "options": [
+              {
+                "t": "Right",
+                "ok": true
+              },
+              {
+                "t": "Wrong"
+              },
+              {
+                "t": "Also wrong"
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 2"
+        }
+      ],
+      "answeredQuestionIds": [],
+      "result": {
+        "questionCount": 60,
+        "answered": 0,
+        "unanswered": 60,
+        "fullyRight": 0,
+        "partial": 0,
+        "missed": 0,
+        "guessed": 0,
+        "points": 0,
+        "maxPoints": 60,
+        "minutesUsed": 60,
+        "reviewCount": 0,
+        "examBankWrong": 0,
+        "byFolder": [
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000a01",
+            "label": "Week 1",
+            "right": 0,
+            "total": 24
+          },
+          {
+            "folderId": "f0000000-0000-4000-8000-000000000a02",
+            "label": "Week 2",
+            "right": 0,
+            "total": 36
+          }
+        ],
+        "byWeek": [
+          {
+            "label": "Week 1",
+            "right": 0,
+            "total": 24
+          },
+          {
+            "label": "Week 2",
+            "right": 0,
+            "total": 36
+          }
+        ],
+        "byStep": [
+          {
+            "label": "Analyze cues",
+            "right": 0,
+            "total": 60
+          }
+        ],
+        "items": [
+          {
+            "questionId": "00000000-0000-4000-8025-000000000001",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000002",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000003",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000004",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000005",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000006",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000007",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000008",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000009",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000010",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000011",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000012",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000013",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000014",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000015",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000016",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000017",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000018",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000019",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000020",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000021",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000022",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000023",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000024",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000031",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000032",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000033",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000034",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000035",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000036",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000037",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000038",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000039",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000040",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000041",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000042",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000043",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000044",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000045",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000046",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000047",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000048",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000049",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000050",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000051",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000052",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000053",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000054",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000055",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000056",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000057",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000058",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000059",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000060",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000061",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000062",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000063",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000064",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000065",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          },
+          {
+            "questionId": "00000000-0000-4000-8025-000000000066",
+            "status": "unanswered",
+            "label": "Not answered",
+            "points": 0,
+            "maxPoints": 1,
+            "guessed": false,
+            "response": null,
+            "shuffle": null
+          }
+        ]
+      },
+      "leftOutAnswers": []
+    }
+  }
+}

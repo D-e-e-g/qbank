@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "make-questions-not-allowed",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:24.159Z",
+      "at": "2026-12-11T21:52:54.478Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:24.159Z"
+          "expiresAt": "2028-01-15T21:52:54.478Z"
         }
       }
     },
     {
       "step": "request",
       "name": "question-maker-not-allowed",
-      "at": "2026-12-02T14:20:24.209Z",
+      "at": "2026-12-11T21:52:54.549Z",
       "request": {
         "method": "GET",
         "path": "/api/question-maker",
@@ -106,7 +106,7 @@
     {
       "step": "request",
       "name": "question-jobs-not-allowed",
-      "at": "2026-12-02T14:20:24.213Z",
+      "at": "2026-12-11T21:52:54.563Z",
       "request": {
         "method": "GET",
         "path": "/api/question-jobs",

@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "POST",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000201/exams",
@@ -35,18 +35,52 @@
         "Week 2"
       ],
       "timeLimitSeconds": 360,
-      "startedAt": "2026-12-02T14:20:15.086Z",
-      "endsAt": "2026-12-02T14:26:15.086Z",
+      "startedAt": "2026-12-11T21:52:32.593Z",
+      "endsAt": "2026-12-11T21:58:32.593Z",
       "status": "running",
       "finishedAt": null,
       "endReason": null,
       "receivedAt": null,
-      "serverNow": "2026-12-02T14:20:15.086Z",
+      "serverNow": "2026-12-11T21:52:32.593Z",
       "questions": [
+        {
+          "id": "00000000-0000-4000-8010-000000000013",
+          "publicId": "E2",
+          "position": 1,
+          "type": "single",
+          "topic": "Invented exam topic 2",
+          "cj": "Analyze cues",
+          "stem": "An invented exam stem.",
+          "ask": "Which is right?",
+          "rationale": "Invented exam rationale.",
+          "takeaway": "Invented exam takeaway.",
+          "body": {
+            "twinOf": "Q2",
+            "options": [
+              {
+                "t": "Right",
+                "ok": true,
+                "why": "Yes."
+              },
+              {
+                "t": "Wrong",
+                "why": "No."
+              },
+              {
+                "t": "Also wrong",
+                "why": "No."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 1"
+        },
         {
           "id": "00000000-0000-4000-8010-000000000011",
           "publicId": "R1",
-          "position": 1,
+          "position": 2,
           "type": "single",
           "topic": "Invented week 2 topic 1",
           "cj": "Analyze cues",
@@ -76,7 +110,7 @@
         {
           "id": "00000000-0000-4000-8010-000000000012",
           "publicId": "R2",
-          "position": 2,
+          "position": 3,
           "type": "single",
           "topic": "Invented week 2 topic 2",
           "cj": "Analyze cues",
@@ -104,9 +138,9 @@
           "weekLabel": "Week 2"
         },
         {
-          "id": "00000000-0000-4000-8010-000000000013",
+          "id": "00000000-0000-4000-8010-000000000014",
           "publicId": "E1",
-          "position": 3,
+          "position": 4,
           "type": "single",
           "topic": "Invented exam topic 1",
           "cj": "Analyze cues",
@@ -116,40 +150,6 @@
           "takeaway": "Invented exam takeaway.",
           "body": {
             "twinOf": "Q1",
-            "options": [
-              {
-                "t": "Right",
-                "ok": true,
-                "why": "Yes."
-              },
-              {
-                "t": "Wrong",
-                "why": "No."
-              },
-              {
-                "t": "Also wrong",
-                "why": "No."
-              }
-            ]
-          },
-          "table": null,
-          "images": [],
-          "terms": [],
-          "weekLabel": "Week 1"
-        },
-        {
-          "id": "00000000-0000-4000-8010-000000000014",
-          "publicId": "E2",
-          "position": 4,
-          "type": "single",
-          "topic": "Invented exam topic 2",
-          "cj": "Analyze cues",
-          "stem": "An invented exam stem.",
-          "ask": "Which is right?",
-          "rationale": "Invented exam rationale.",
-          "takeaway": "Invented exam takeaway.",
-          "body": {
-            "twinOf": "Q2",
             "options": [
               {
                 "t": "Right",

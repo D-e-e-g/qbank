@@ -140,14 +140,15 @@ public actor PhoneExams {
     /// new exam is. Otherwise the start is refused with the open exam named, and nothing changes. An
     /// exam whose time is up is not open: it ends as a timeout whatever `replaces` says.
     public func start(
-        courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool, sets: [PracticeSet], replaces: Bool,
-        id: String = UUID().uuidString.lowercased(), random: @Sendable (Int) -> Int = { Int.random(in: 0..<$0) }
+        courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool, length: ExamLength? = nil, sets: [PracticeSet],
+        replaces: Bool, id: String = UUID().uuidString.lowercased(), random: @Sendable (Int) -> Int = { Int.random(in: 0..<$0) }
     ) throws(PhoneExamError) -> PhoneExam {
         let at = now()
         let exam: PhoneExam
         do {
             exam = try PhoneExamDraw.start(
-                id: id, courseCode: courseCode, courseTitle: courseTitle, pools: pools, folderIDs: folderIDs, pool: pool, sets: sets, now: at, random: random)
+                id: id, courseCode: courseCode, courseTitle: courseTitle, pools: pools, folderIDs: folderIDs, pool: pool, length: length, sets: sets, now: at,
+                random: random)
         } catch {
             throw .refused(error)
         }

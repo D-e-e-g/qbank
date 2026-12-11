@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "organize-imports",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.193Z",
+      "at": "2026-12-11T21:52:43.018Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:19.193Z"
+          "expiresAt": "2028-01-15T21:52:43.018Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.249Z",
+      "at": "2026-12-11T21:52:43.106Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.258Z",
+      "at": "2026-12-11T21:52:43.131Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.265Z",
+      "at": "2026-12-11T21:52:43.142Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301/folders",
@@ -134,7 +134,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.274Z",
+      "at": "2026-12-11T21:52:43.164Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301/folders",
@@ -161,7 +161,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:19.281Z",
+      "at": "2026-12-11T21:52:43.184Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000301/course-exams",
@@ -195,7 +195,7 @@
     {
       "step": "request",
       "name": "import-check",
-      "at": "2026-12-02T14:20:19.291Z",
+      "at": "2026-12-11T21:52:43.217Z",
       "request": {
         "method": "POST",
         "path": "/api/imports/check",
@@ -236,7 +236,7 @@
     {
       "step": "request",
       "name": "import-check-errors",
-      "at": "2026-12-02T14:20:19.295Z",
+      "at": "2026-12-11T21:52:43.225Z",
       "request": {
         "method": "POST",
         "path": "/api/imports/check",
@@ -279,7 +279,7 @@
     {
       "step": "request",
       "name": "import-check-not-json",
-      "at": "2026-12-02T14:20:19.298Z",
+      "at": "2026-12-11T21:52:43.231Z",
       "request": {
         "method": "POST",
         "path": "/api/imports/check",
@@ -319,7 +319,7 @@
     {
       "step": "request",
       "name": "import-check-exam",
-      "at": "2026-12-02T14:20:19.301Z",
+      "at": "2026-12-11T21:52:43.240Z",
       "request": {
         "method": "POST",
         "path": "/api/imports/check",
@@ -355,7 +355,7 @@
     {
       "step": "request",
       "name": "import",
-      "at": "2026-12-02T14:20:19.304Z",
+      "at": "2026-12-11T21:52:43.249Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -391,7 +391,7 @@
     {
       "step": "request",
       "name": "import-folder",
-      "at": "2026-12-02T14:20:19.314Z",
+      "at": "2026-12-11T21:52:43.284Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -429,7 +429,7 @@
     {
       "step": "request",
       "name": "import-new-folder",
-      "at": "2026-12-02T14:20:19.323Z",
+      "at": "2026-12-11T21:52:43.307Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -466,7 +466,7 @@
     {
       "step": "request",
       "name": "import-new-course",
-      "at": "2026-12-02T14:20:19.332Z",
+      "at": "2026-12-11T21:52:43.332Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -506,7 +506,7 @@
     {
       "step": "request",
       "name": "import-conflict",
-      "at": "2026-12-02T14:20:19.341Z",
+      "at": "2026-12-11T21:52:43.354Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -540,7 +540,7 @@
     {
       "step": "request",
       "name": "import-replace",
-      "at": "2026-12-02T14:20:19.346Z",
+      "at": "2026-12-11T21:52:43.372Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -577,7 +577,7 @@
     {
       "step": "request",
       "name": "import-separate",
-      "at": "2026-12-02T14:20:19.354Z",
+      "at": "2026-12-11T21:52:43.397Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -614,7 +614,7 @@
     {
       "step": "request",
       "name": "import-invalid",
-      "at": "2026-12-02T14:20:19.363Z",
+      "at": "2026-12-11T21:52:43.417Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -642,7 +642,7 @@
     {
       "step": "request",
       "name": "import-exam",
-      "at": "2026-12-02T14:20:19.367Z",
+      "at": "2026-12-11T21:52:43.427Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",

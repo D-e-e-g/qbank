@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/question-jobs",
@@ -85,9 +85,9 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-02 09:20:23.552-05",
-          "updatedAt": "2026-12-02 09:20:23.559-05",
-          "finishedAt": "2026-12-02 09:20:23.559-05",
+          "createdAt": "2026-12-11 16:52:52.704-05",
+          "updatedAt": "2026-12-11 16:52:52.728-05",
+          "finishedAt": "2026-12-11 16:52:52.728-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -161,9 +161,9 @@
               "kind": "exam"
             }
           ],
-          "createdAt": "2026-12-02 09:20:23.514-05",
-          "updatedAt": "2026-12-02 09:20:23.549-05",
-          "finishedAt": "2026-12-02 09:20:23.549-05",
+          "createdAt": "2026-12-11 16:52:52.602-05",
+          "updatedAt": "2026-12-11 16:52:52.698-05",
+          "finishedAt": "2026-12-11 16:52:52.698-05",
           "failure": null,
           "warnings": [],
           "usage": {
@@ -240,8 +240,8 @@
           "title": null,
           "photoCount": 0,
           "sets": [],
-          "createdAt": "2026-12-02 09:20:23.505-05",
-          "updatedAt": "2026-12-02 09:20:23.514-05",
+          "createdAt": "2026-12-11 16:52:52.568-05",
+          "updatedAt": "2026-12-11 16:52:52.6-05",
           "finishedAt": null,
           "failure": null,
           "warnings": [
@@ -346,9 +346,9 @@
               "kind": "exam"
             }
           ],
-          "createdAt": "2026-12-02 09:20:23.421-05",
-          "updatedAt": "2026-12-02 09:20:23.496-05",
-          "finishedAt": "2026-12-02 09:20:23.496-05",
+          "createdAt": "2026-12-11 16:52:52.364-05",
+          "updatedAt": "2026-12-11 16:52:52.545-05",
+          "finishedAt": "2026-12-11 16:52:52.545-05",
           "failure": null,
           "warnings": [],
           "usage": {

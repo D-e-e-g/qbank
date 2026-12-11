@@ -170,6 +170,46 @@ struct ExamSetupOnPhoneTests {
         #expect(model.running.exam?.id == started.id, "Exam setup offers Resume")
     }
 
+    /// Offline, the length chosen is drawn on the phone as the server would draw it, by the rules
+    /// saved with the pools: in proportion, 90 seconds a question, and All of them.
+    @Test func withoutAConnectionTheLengthChosenIsPlannedAndDrawnOnThePhone() async throws {
+        let app = ExamModelTests.phoneApp(try await PhoneExamCourse.storage(sizes: (30, 45)))
+        let model = model(app)
+        await model.load()
+        #expect(model.isOnPhone && model.lengths == [.questions(20), .questions(40), .questions(60), .all])
+        #expect(model.length == .questions(40))
+        model.toggle(try folder(model, "Week 1"))
+        model.toggle(try folder(model, "Week 2"))
+        #expect(model.summaryCount == "40 questions" && model.summaryTime == "in 60 minutes" && model.summarySplit == "16 from Week 1 · 24 from Week 2")
+        model.length = .questions(20)
+        #expect(model.summaryCount == "20 questions" && model.summaryTime == "in 30 minutes" && model.summarySplit == "8 from Week 1 · 12 from Week 2")
+        model.length = .all
+        #expect(model.summaryCount == "75 questions" && model.summaryTime == "in 112.5 minutes")
+        #expect(model.summarySplit == "30 from Week 1 · 45 from Week 2 · All of them at 1.5 minutes each.")
+        model.length = .questions(60)
+        #expect(model.summaryCount == "60 questions" && model.summaryTime == "in 90 minutes" && model.summarySplit == "24 from Week 1 · 36 from Week 2")
+        #expect(!model.isPlanUpdating, "worked out on the phone, with nothing to wait for")
+
+        let started = try #require(await model.start())
+        #expect(started.questions.count == 60 && started.timeLimitSeconds == 60 * 90)
+        #expect(started.questions.count { $0.id.hasPrefix("set1-") } == 24)
+        let held = try #require(app.offline?.phoneExams.first { $0.id == started.id })
+        #expect(held.items.count == 60 && held.timeLimitSeconds == 5400, "the exam waiting to be sent is the one the server would have drawn")
+    }
+
+    @Test func offlineFoldersHoldingFewerThanTheLengthGiveAllOfThem() async throws {
+        let app = ExamModelTests.phoneApp(try await PhoneExamCourse.storage())
+        let model = model(app)
+        await model.load()
+        model.toggle(try folder(model, "Week 1"))
+        model.toggle(try folder(model, "Week 2"))
+        model.length = .questions(60)
+        #expect(model.summaryCount == "5 questions" && model.summaryTime == "in 7.5 minutes")
+        #expect(model.summarySplit == "3 from Week 1 · 2 from Week 2 · Fewer than 60, so it’s all of them at 1.5 minutes each.")
+        let started = try #require(await model.start())
+        #expect(started.questions.count == 5 && started.timeLimitSeconds == 5 * 90)
+    }
+
     @Test func aFolderNotAllSavedCannotBeTickedAndSaysSo() async throws {
         let app = ExamModelTests.phoneApp(try await PhoneExamCourse.storage(savesWeekTwo: false))
         let model = model(app)

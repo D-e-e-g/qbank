@@ -21,6 +21,20 @@ enum ExamRoutes {
 
     private static let poolNames = ["all", "wrong"]
 
+    /// The length a start or a preview asks for, as the server takes it: one of the rules' lengths,
+    /// a number in a body and text in a query. Anything else is refused.
+    private static func length(_ value: JSONValue?) throws -> ExamLength? {
+        guard let value else { return nil }
+        guard let length = ExamLength(value), ExamPlanner.rules.lengths.contains(length) else { throw BankRefusal.invalidRequest }
+        return length
+    }
+
+    private static func length(query: String?) throws -> ExamLength? {
+        guard let query else { return nil }
+        guard let length = ExamPlanner.rules.lengths.first(where: { $0.queryValue == query }) else { throw BankRefusal.invalidRequest }
+        return length
+    }
+
     // MARK: Exam setup
 
     /// The course's folders with what an exam over each draws from, the running exam and the past
@@ -48,8 +62,9 @@ enum ExamRoutes {
             guard poolNames.contains(sent) else { throw BankRefusal.invalidRequest }
             pool = sent
         }
+        let length = try length(query: call.query["length"])
         guard folderIDs != nil || weeks != nil else { return nil }
-        return ExamViews.Selection(folderIDs: folderIDs, weeks: weeks, pool: pool)
+        return ExamViews.Selection(folderIDs: folderIDs, weeks: weeks, pool: pool, length: length)
     }
 
     // MARK: What a phone draws an exam from
@@ -73,8 +88,9 @@ enum ExamRoutes {
 
     // MARK: Starting an exam
 
-    /// Starts an exam over the folders ticked: questions drawn only from the sets in those folders,
-    /// in proportion to each folder's size, in a shuffled order. A folder with an exam bank gives its
+    /// Starts an exam over the folders ticked: as many questions as the length asked for (the
+    /// default length when none), or all of them up to the most an exam asks, drawn only from the
+    /// sets in those folders, in proportion to each folder's size, in a shuffled order. A folder with an exam bank gives its
     /// exam-bank questions, and a folder without one its practice questions. The `wrong` pool keeps
     /// only the questions last answered not fully right, and refuses a folder that has none.
     ///
@@ -87,7 +103,7 @@ enum ExamRoutes {
         let fields = try BankBody(call.body)
         let selection = ExamViews.Selection(
             folderIDs: try fields.optionalUUIDs("folderIds", max: 200), weeks: try fields.optionalStrings("weeks", max: 200),
-            pool: try fields.optionalChoice("pool", poolNames) ?? "all")
+            pool: try fields.optionalChoice("pool", poolNames) ?? "all", length: try length(fields.value("length")))
         let replaces = try fields.nullableUUID("replaces")
         let courseID = try BankBody.pathID(call)
         let tx = call.tx
@@ -109,7 +125,7 @@ enum ExamRoutes {
         }
         let drawing = ticked.filter { !drawFrom($0.id).isEmpty }
         // Every folder left holds questions in the pool, so the plan covers them all.
-        let plan = ExamViews.plan(course, folderIDs: drawing.map(\.id), pool: selection.pool)
+        let plan = ExamViews.plan(course, folderIDs: drawing.map(\.id), pool: selection.pool, length: selection.length)
         let drawn = call.shuffled(plan.draws.flatMap { draw in Array(call.shuffled(drawFrom(draw.id)).prefix(draw.drawn)) })
         // The names as seen: the folders' names in the course's order, or the weeks ticked.
         var names: [String] = []

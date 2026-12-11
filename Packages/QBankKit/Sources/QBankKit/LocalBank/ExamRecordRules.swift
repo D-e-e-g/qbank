@@ -90,7 +90,7 @@ enum ExamRecordRules {
 
     private static func read(_ body: JSONValue?) throws -> Sent {
         let fields = try BankBody(body)
-        guard case .array(let answers)? = fields.value("answers"), answers.count <= 200 else { throw BankRefusal.invalidRequest }
+        guard case .array(let answers)? = fields.value("answers"), answers.count <= ExamPlanner.rules.allMaxQuestions else { throw BankRefusal.invalidRequest }
         let practiceWeeks: [String]? =
             switch fields.value("practiceWeeks") {
             case .null?: nil
@@ -102,7 +102,7 @@ enum ExamRecordRules {
         else { throw BankRefusal.invalidRequest }
         return Sent(
             courseId: try fields.uuid("courseId"), folderIds: try fields.uuids("folderIds", max: 200), weeks: try strings(fields, "weeks", max: 200), pool: pool,
-            practiceWeeks: practiceWeeks, questionIds: try fields.uuids("questionIds", max: 200), startedAt: try time(fields, "startedAt"),
+            practiceWeeks: practiceWeeks, questionIds: try fields.uuids("questionIds", max: ExamPlanner.rules.allMaxQuestions), startedAt: try time(fields, "startedAt"),
             finishedAt: try time(fields, "finishedAt"), endReason: endReason, answers: try answers.map(answer))
     }
 
@@ -145,7 +145,8 @@ enum ExamRecordRules {
             }
         }
 
-        let limit = ExamPlanner.plan([ExamPlanner.Pool(label: "", questionCount: sent.questionIds.count)]).timeLimitSeconds
+        // Every question it asks, as an exam of length `all` over them: 90 seconds each, whatever length the phone drew.
+        let limit = ExamPlanner.plan([ExamPlanner.Pool(label: "", questionCount: sent.questionIds.count)], length: .all).timeLimitSeconds
         let times = settle(startedAt: sent.startedAt, finishedAt: sent.finishedAt, endReason: sent.endReason, limitSeconds: limit, now: ExamClock.milliseconds(call.now))
         try tx.execute(
             """
@@ -208,7 +209,7 @@ enum ExamRecordRules {
     private static func check(_ tx: StoreTransaction, _ sent: Sent) throws -> [String: Question] {
         if try tx.rows("SELECT id FROM course WHERE id = ?", [.text(sent.courseId)]).isEmpty { throw BankRefusal.courseNotFound }
         let count = sent.questionIds.count
-        let most = ExamPlanner.rules.maxQuestions
+        let most = ExamPlanner.rules.allMaxQuestions
         if count < 1 || count > most {
             throw BankRefusal.study(400, "exam_size", "An exam asks 1 to \(most) questions, and this one asks \(count). Nothing was saved.")
         }

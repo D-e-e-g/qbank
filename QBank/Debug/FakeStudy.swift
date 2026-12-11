@@ -334,7 +334,8 @@ nonisolated final class FakeStudy: Sendable {
             case ("POST", "review/clear"): return clearReview(courseID, confirmed: body["confirmed"] as? Bool ?? false)
             case ("GET", "exams"):
                 let folderIDs = query["folderIds"].map { $0.split(separator: ",").map(String.init) } ?? []
-                return (200, setup(courseID, folderIDs: folderIDs, pool: query["pool"].flatMap(ExamPool.init(rawValue:)) ?? .all))
+                guard case .success(let length) = ExamPlan.length(query: query["length"]) else { return Self.failure(400, "invalid_request", "Check the fields and try again.") }
+                return (200, setup(courseID, folderIDs: folderIDs, pool: query["pool"].flatMap(ExamPool.init(rawValue:)) ?? .all, length: length))
             case ("GET", "exam-pools"): return (200, examPools(courseID))
             case ("POST", "exams"): return start(courseID, body: body)
             case ("POST", "course-exams"): return saveCourseExam(courseID: courseID, id: nil, body: body)

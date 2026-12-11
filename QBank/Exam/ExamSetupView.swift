@@ -16,7 +16,7 @@ enum ExamExit {
 }
 
 /// Exam setup: Resume her running exam, Wrong questions only, the folders to tick by exam page,
-/// the summary of what Start draws, Start exam, Write exam twins and her twin jobs for the account
+/// the exam's length, the summary of what Start draws, Start exam, Write exam twins and her twin jobs for the account
 /// that may make questions, and her past exams.
 struct ExamSetupView: View {
     let app: AppModel
@@ -30,6 +30,7 @@ struct ExamSetupView: View {
     /// The pick whose plan is taking a moment, so the last plan is dimmed rather than read as its.
     @State private var slowPick: ExamSetupModel.Pick?
     @Environment(HomeNavigator.self) private var navigator: HomeNavigator?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(app: AppModel, route: ExamSetupRoute) {
         self.app = app
@@ -128,6 +129,9 @@ struct ExamSetupView: View {
             } else {
                 wrongOnlySwitch
                 folderPicker
+                if model.lengths.count > 1 {
+                    lengthPicker
+                }
                 summary
             }
             if let jobs = model.twinJobs, !jobs.isEmpty {
@@ -227,12 +231,31 @@ struct ExamSetupView: View {
         }
     }
 
+    /// 20, 40, 60 or All, in the order the rules offer them. The summary under it shows the plan at
+    /// the length chosen.
+    private var lengthPicker: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            QBankSectionHeader("Exam length")
+                .padding(.horizontal, QBankSpacing.space5)
+            QBankSegmentedControl(
+                "Exam length",
+                selection: Binding(get: { model.length }, set: { length in app.frozen.perform { model.length = length } }),
+                options: model.lengths.map { .init($0, ExamSetupModel.label($0)) }
+            )
+            .accessibilityIdentifier("exam.length")
+        }
+    }
+
     private var summary: some View {
         QBankCard {
             VStack(alignment: .leading, spacing: QBankSpacing.space3) {
                 VStack(alignment: .leading, spacing: QBankSpacing.space3) {
                     if let count = model.summaryCount, let time = model.summaryTime {
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        // At the accessibility sizes the time goes under the count, so neither breaks inside a word.
+                        let layout =
+                            dynamicTypeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                        layout {
                             Text(count)
                                 .qbankFont(.title3, weight: .bold)
                                 .foregroundStyle(.qbank(.text1))

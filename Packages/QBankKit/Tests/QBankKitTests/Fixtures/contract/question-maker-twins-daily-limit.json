@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/question-maker",
@@ -15,7 +15,7 @@
       "reason": "You have started 3 sets in the last 24 hours, the most for one day.",
       "dailyLimit": 3,
       "startedToday": 3,
-      "nextAvailableAt": "2026-12-03T14:20:25.684Z",
+      "nextAvailableAt": "2026-12-12T21:52:57.313Z",
       "levels": [
         {
           "level": "exam",

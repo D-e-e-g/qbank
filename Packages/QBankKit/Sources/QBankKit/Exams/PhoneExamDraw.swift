@@ -2,7 +2,7 @@ import Foundation
 
 /// Draws an exam on the phone from the saved copy, by the server's own rules
 /// (`POST /api/courses/{id}/exams`): the ticked folders in the course's order, the plan in
-/// proportion to each folder's pool, then a shuffle within each folder and of the whole, with the
+/// proportion to each folder's pool at the length chosen, then a shuffle within each folder and of the whole, with the
 /// server's shuffle. A folder with an exam bank gives its exam-bank questions, and the `wrong` pool
 /// refuses a folder that has none, as the server does. The pools are the server's
 /// (`CourseExamPools`), so the exam is one the server could have started.
@@ -13,10 +13,12 @@ public enum PhoneExamDraw {
     ///   - id: the exam's id, a new lowercase UUID; it becomes its id on the server.
     ///   - sets: the saved sets of the course, practice and exam banks. Every question in the pool of
     ///     a ticked folder must be among them, so the draw is over the whole pool.
+    ///   - length: how many questions it draws, as the server would at that length; nil for the
+    ///     default length.
     ///   - random: the shuffle's source, a whole number below the one given; a test sets it.
     public static func start(
         id: String = UUID().uuidString.lowercased(), courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool,
-        sets: [PracticeSet], now: Date, random: (Int) -> Int = { Int.random(in: 0..<$0) }
+        length: ExamLength? = nil, sets: [PracticeSet], now: Date, random: (Int) -> Int = { Int.random(in: 0..<$0) }
     ) throws(PhoneExamRefusal) -> PhoneExam {
         var wanted: [String] = []
         for folderID in folderIDs where !wanted.contains(folderID) { wanted.append(folderID) }
@@ -36,7 +38,7 @@ public enum PhoneExamDraw {
         for folder in ticked where folder.questions(pool).contains(where: { saved[$0] == nil }) && !missing.contains(folder.name) { missing.append(folder.name) }
         if !missing.isEmpty { throw .notSaved(missing) }
 
-        let plan = ExamPlanner.plan(ticked.map { ExamPlanner.Pool(label: $0.id, questionCount: $0.questions(pool).count) }, rules: pools.rules)
+        let plan = ExamPlanner.plan(ticked.map { ExamPlanner.Pool(label: $0.id, questionCount: $0.questions(pool).count) }, length: length, rules: pools.rules)
         let drawn = ServerShuffle.shuffled(
             zip(plan.draws, ticked).flatMap { draw, folder in ServerShuffle.shuffled(folder.questions(pool), random: random).prefix(draw.drawn) }, random: random)
         let items = drawn.compactMap { questionID -> PhoneExam.Item? in
@@ -69,12 +71,12 @@ extension PhoneExamDraw {
         return Set(pools.folders.filter { $0.questions(pool).allSatisfy(saved.contains) }.map(\.id))
     }
 
-    /// What starting over these folders would give, as the server's preview plans it: the ticked
-    /// folders in the course's order, one with nothing in the pool left out, and the plan's
-    /// numbers. The same plan `start` draws by, so Exam setup shows what Start gives.
-    public static func preview(_ pools: CourseExamPools, folderIDs: [String], pool: ExamPool) -> ExamPreview {
+    /// What starting over these folders at `length` would give, as the server's preview plans it:
+    /// the ticked folders in the course's order, one with nothing in the pool left out, and the
+    /// plan's numbers. The same plan `start` draws by, so Exam setup shows what Start gives.
+    public static func preview(_ pools: CourseExamPools, folderIDs: [String], pool: ExamPool, length: ExamLength? = nil) -> ExamPreview {
         let drawing = pools.folders.filter { folderIDs.contains($0.id) && !$0.questions(pool).isEmpty }
-        let plan = ExamPlanner.plan(drawing.map { ExamPlanner.Pool(label: $0.id, questionCount: $0.questions(pool).count) }, rules: pools.rules)
+        let plan = ExamPlanner.plan(drawing.map { ExamPlanner.Pool(label: $0.id, questionCount: $0.questions(pool).count) }, length: length, rules: pools.rules)
         let banked = pools.folders.contains { $0.source == .exam }
         var practiceWeeks: [String] = []
         for folder in drawing where folder.source == .practice && !practiceWeeks.contains(folder.name) { practiceWeeks.append(folder.name) }

@@ -2,13 +2,16 @@ import Foundation
 
 /// How many questions an exam takes from each folder it is over, and its time: the server's `planExam`.
 ///
-/// Up to 40 questions in 60 minutes. When the folders hold fewer than 40, the exam is all of them at
-/// 1.5 minutes each. A larger pool is split in proportion to each folder's size by largest remainder,
-/// so folders holding 22, 27 and 37 give 10 + 13 + 17. A folder with questions always gives at
-/// least one, so every ticked folder stays represented.
+/// The exam takes the length chosen (40 when none is), at 1.5 minutes a question, so 40 get 60
+/// minutes. Length `all` is every question, up to `allMaxQuestions` (1000). When the folders hold no
+/// more than the length, the exam is all of them. A larger pool is split in proportion to each
+/// folder's size by largest remainder, so folders holding 22, 27 and 37 give 10 + 13 + 17 of 40. A
+/// folder with questions gives at least one while the length allows, so every ticked folder stays
+/// represented.
 public enum ExamPlanner {
     /// The rules every exam keeps, as Exam setup sends them.
-    public static let rules = ExamRules(maxQuestions: 40, fullTimeSeconds: 60 * 60, secondsPerQuestion: 90)
+    public static let rules = ExamRules(
+        maxQuestions: 40, fullTimeSeconds: 40 * 90, secondsPerQuestion: 90, lengths: [.questions(20), .questions(40), .questions(60), .all], allMaxQuestions: 1000)
 
     /// A ticked folder and how many questions it holds in the pool.
     public struct Pool: Sendable, Equatable {
@@ -36,11 +39,16 @@ public enum ExamPlanner {
         public let draws: [Draw]
     }
 
-    /// The plan for these folders under `rules`, which are the server's unless a test plays another server.
-    public static func plan(_ pools: [Pool], rules: ExamRules = ExamPlanner.rules) -> Plan {
+    /// The plan for these folders at `length` (the default length when nil) under `rules`, which
+    /// are the server's unless a test plays another server.
+    public static func plan(_ pools: [Pool], length: ExamLength? = nil, rules: ExamRules = ExamPlanner.rules) -> Plan {
         let sizes = pools.map { max(0, $0.questionCount) }
         let pool = sizes.reduce(0, +)
-        let most = rules.maxQuestions
+        let most =
+            switch length ?? rules.defaultLength {
+            case .questions(let count): count
+            case .all: min(pool, rules.allMaxQuestions)
+            }
         guard pool > most else {
             return Plan(
                 questionCount: pool, timeLimitSeconds: pool * rules.secondsPerQuestion,
@@ -62,7 +70,7 @@ public enum ExamPlanner {
         }
 
         // A small folder next to large ones can round to 0. It borrows one from the folder that is
-        // furthest over its share, so the total stays 40.
+        // furthest over its share, so the total stays the length.
         let surplus = { (index: Int) in Double(drawn[index]) - quotas[index] }
         for index in drawn.indices where sizes[index] != 0 && drawn[index] == 0 {
             var lender: Int?
@@ -75,7 +83,7 @@ public enum ExamPlanner {
             drawn[index] = 1
         }
         return Plan(
-            questionCount: most, timeLimitSeconds: rules.fullTimeSeconds,
+            questionCount: most, timeLimitSeconds: most * rules.secondsPerQuestion,
             draws: pools.indices.map { Draw(label: pools[$0].label, questionCount: sizes[$0], drawn: drawn[$0]) })
     }
 }

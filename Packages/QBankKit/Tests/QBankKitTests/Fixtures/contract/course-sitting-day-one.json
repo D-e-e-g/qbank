@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000301",
@@ -41,13 +41,13 @@
               "title": "Week 1 - Set 1: Invented basics",
               "description": "Invented practice questions.",
               "questionCount": 3,
-              "importedAt": "2026-12-02T14:20:16.720Z",
-              "activeSince": "2026-12-02T14:20:16.720Z",
+              "importedAt": "2026-12-11T21:52:36.696Z",
+              "activeSince": "2026-12-11T21:52:36.696Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 1,
               "fullyRightCount": 1,
-              "lastAnsweredAt": "2026-12-02T14:20:16.733Z",
+              "lastAnsweredAt": "2026-12-11T21:52:36.728Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 1
@@ -75,13 +75,13 @@
               "title": "Week 1 - Set 1: Invented basics",
               "description": "Invented practice questions.",
               "questionCount": 3,
-              "importedAt": "2026-12-02T14:20:16.720Z",
-              "activeSince": "2026-12-02T14:20:16.720Z",
+              "importedAt": "2026-12-11T21:52:36.696Z",
+              "activeSince": "2026-12-11T21:52:36.696Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 1,
               "fullyRightCount": 1,
-              "lastAnsweredAt": "2026-12-02T14:20:16.733Z",
+              "lastAnsweredAt": "2026-12-11T21:52:36.728Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 1

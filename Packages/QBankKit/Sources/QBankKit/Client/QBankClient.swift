@@ -674,9 +674,10 @@ public struct QBankClient: Sendable {
 
     /// The folder picker with per-folder wrong counts, her running exam, her ended exams, and the
     /// server's exam rules. With `folderIDs`, its `preview` is the exam that starting over them from
-    /// `pool` would give.
-    public func examSetup(courseID: String, folderIDs: [String] = [], pool: ExamPool = .all) async throws(QBankError) -> ExamSetup {
-        let query = folderIDs.isEmpty ? [] : folderIDs.map { ("folderIds", $0) } + [("pool", pool.rawValue)]
+    /// `pool` at `length` would give (the server's default length when nil).
+    public func examSetup(courseID: String, folderIDs: [String] = [], pool: ExamPool = .all, length: ExamLength? = nil) async throws(QBankError) -> ExamSetup {
+        let lengthQuery = length.map { [("length", $0.queryValue)] } ?? []
+        let query = folderIDs.isEmpty ? [] : folderIDs.map { ("folderIds", $0) } + [("pool", pool.rawValue)] + lengthQuery
         return try await send(Request(.get, "/api/courses/\(courseID)/exams", query: query))
     }
 
@@ -686,14 +687,16 @@ public struct QBankClient: Sendable {
         try await send(Request(.get, "/api/courses/\(courseID)/exam-pools"))
     }
 
-    /// Starts an exam over the ticked folders, sized and timed by the server's rules and drawn from
-    /// their sets in proportion to each folder's size. With `.wrong`, only the questions she last
-    /// answered not fully right; a ticked folder with none is refused with 400 `no_wrong_questions`.
+    /// Starts an exam over the ticked folders, `length` questions (the server's default when nil) or
+    /// all of them, timed by the server's rules and drawn from their sets in proportion to each
+    /// folder's size. With `.wrong`, only the questions she last answered not fully right; a ticked
+    /// folder with none is refused with 400 `no_wrong_questions`.
     ///
     /// `replaces` is the running exam she agreed to end, or nil when the app knows of none. When
     /// another exam is running, nothing starts or ends, and the answer is `.examInProgress` with it.
-    public func startExam(courseID: String, folderIDs: [String], pool: ExamPool = .all, replaces: String?) async throws(QBankError) -> ExamStart {
-        try await startExam(Request(.post, "/api/courses/\(courseID)/exams", body: StartExamRequest(folderIds: folderIDs, pool: pool, replaces: replaces)))
+    public func startExam(courseID: String, folderIDs: [String], pool: ExamPool = .all, length: ExamLength? = nil, replaces: String?) async throws(QBankError) -> ExamStart {
+        try await startExam(
+            Request(.post, "/api/courses/\(courseID)/exams", body: StartExamRequest(folderIds: folderIDs, pool: pool, length: length, replaces: replaces)))
     }
 
     /// Starts the exam a finished twin job names, on its twins, sending its body as the server
