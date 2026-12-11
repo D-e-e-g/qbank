@@ -319,39 +319,57 @@ private struct SelectRow: View {
 
 /// A practice set in its folder: its title and how far she got. A replaced set offers its previous
 /// version back, with Restore beside the row rather than inside it, so each is its own button.
-/// Restore asks first.
+/// Restore asks first, and a note under it says the earlier version is kept, so it reads as an
+/// option rather than something she has to do.
 private struct SetRow: View {
+    static let restoreNote = "An earlier version is kept."
+
     let set: PracticeSetSummary
     let isRestoring: Bool
     let frozen: FrozenView
     let open: () -> Void
     let restore: () -> Void
     @State private var asksToRestore = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: 0) {
+        // At accessibility text sizes Restore and its note go under the set, where the note has
+        // the row's width instead of a narrow column beside a title that wraps a word a line.
+        let stacks = dynamicTypeSize.isAccessibilitySize
+        let layout = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
             Button(action: open) {
                 label(showsChevron: !set.canRestore)
             }
             .buttonStyle(.qbankRow)
             .accessibilityIdentifier("course.set.\(set.title)")
             if set.canRestore {
-                Button("Restore") { frozen.perform { asksToRestore = true } }
-                    .buttonStyle(.qbank(.secondary, size: .small))
-                    .disabled(isRestoring)
-                    .padding(.trailing, QBankSpacing.rowPaddingHorizontal)
-                    .accessibilityLabel("Restore the previous version of \(set.title)")
-                    .accessibilityIdentifier("course.restore")
-                    .confirmationDialog(
-                        "Restore the previous “\(set.title)”?",
-                        isPresented: $asksToRestore,
-                        titleVisibility: .visible
-                    ) {
-                        Button("Restore", action: restore)
-                        Button("Cancel", role: .cancel) {}
-                    } message: {
-                        Text("The set you are looking at stays saved. Restoring brings the previous version back, and you can swap again.")
-                    }
+                VStack(alignment: stacks ? .leading : .trailing, spacing: QBankSpacing.space1) {
+                    Button("Restore") { frozen.perform { asksToRestore = true } }
+                        .buttonStyle(.qbank(.secondary, size: .small))
+                        .disabled(isRestoring)
+                        .accessibilityLabel("Restore the previous version of \(set.title)")
+                    Text(Self.restoreNote)
+                        .qbankFont(.footnote, design: .default)
+                        .foregroundStyle(.qbank(.text3))
+                        .multilineTextAlignment(stacks ? .leading : .trailing)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: stacks ? .infinity : 140, alignment: stacks ? .leading : .trailing)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("course.restore")
+                .padding(stacks ? .horizontal : .trailing, QBankSpacing.rowPaddingHorizontal)
+                .padding(.bottom, stacks ? 10 : 0)
+                .confirmationDialog(
+                    "Restore the previous “\(set.title)”?",
+                    isPresented: $asksToRestore,
+                    titleVisibility: .visible
+                ) {
+                    Button("Restore", action: restore)
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("The set you are looking at stays saved. Restoring brings the previous version back, and you can swap again.")
+                }
             }
         }
     }
