@@ -90,6 +90,8 @@ final class QBankUITests: XCTestCase {
         openFolder(app, "Week 2", on: "Exam 1")
         let restore = app.buttons["course.restore"]
         reveal(restore, in: app)
+        XCTAssertTrue(restore.label.contains("An earlier version is kept."), "VoiceOver reads the note with the button")
+        attach(app, "1a-3 restore with its note")
         XCTAssertTrue(app.staticTexts["Replaced \(Self.shortDate(daysAgo: 6)) · 12 questions"].exists)
         restore.tap()
 
