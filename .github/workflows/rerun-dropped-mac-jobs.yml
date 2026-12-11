@@ -1,0 +1,54 @@
+name: Rerun dropped Mac jobs
+
+# TEMPORARY: remove this workflow, test/rerun-dropped-mac-jobs.sh,
+# test/rerun-dropped-mac-jobs-checks.sh and their lines in
+# test/release-checks.sh and docs/ci.md once the fix on the Mac has been
+# proven by 24 runner hand-overs with a waiting job and no drop.
+#
+# The shared Mac sometimes drops a queued Xcode job: GitHub hands it to the
+# QBank runner in the same second the runner stops for another app's turn,
+# nothing picks it up, and GitHub cancels it with "The job was not acquired by
+# Runner of type self-hosted even after multiple attempts". When an Xcode run
+# that failed or was cancelled completes, this reruns its failed jobs, and only
+# them, if every one of them was dropped that way (see docs/ci.md).
+# test/rerun-dropped-mac-jobs.sh decides and leaves alone a run with any other
+# failure, a fork's run, a run that a newer one covers, and a run already on
+# its fourth attempt, so one run is rerun at most three times.
+#
+# A workflow_run job runs main's copy of this file with a token that can write,
+# which is why zizmor warns about the trigger. This one runs on GitHub's Linux,
+# checks out main, never the run's code, and reads only the run's id and
+# attempt number from the event. A rerun puts back on the Mac only jobs of
+# this repository's own branches that the Mac never started.
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] - see above
+    workflows: [Xcode]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: Rerun dropped Mac jobs
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository
+      && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # read the run and its jobs, and rerun its failed jobs
+      checks: read # read the jobs' annotations
+      contents: read # check out main
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rerun the failed jobs if every one was dropped at hand-off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: ./test/rerun-dropped-mac-jobs.sh
