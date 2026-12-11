@@ -4,7 +4,7 @@ import Foundation
 /// server's rules. The bank on the phone takes one when QBank Cloud hands a bank back while a finished
 /// exam was still waiting to be sent: it becomes an ordinary past exam of the bank.
 ///
-/// The exam is checked, not drawn again: its course is the bank's, deleted or not; it asks 1 to 40
+/// The exam is checked, not drawn again: its course is the bank's, deleted or not; it asks 1 to 1000
 /// questions, none twice, even as two versions of one question; each is in a set of that course, of
 /// any version, deleted or not; each folder is the course's; and each answer is for a question on the
 /// exam, one per question, with an attempt id of its own. Its times are settled on the bank's clock
