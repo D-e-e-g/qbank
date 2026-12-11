@@ -503,6 +503,17 @@ ruby_check "a pull request cannot force the quick check, and a manual run can" "
   abort "the iPad step does not ask pr-suite.sh for its flags" unless runs.any? { |r| r.include?("pr-suite.sh --flags ipad") }
 '
 
+# --- rerun-dropped-mac-jobs.yml: TEMPORARY -----------------------------------
+# Remove with the workflow and its script once the fix on the Mac is proven
+# (see docs/ci.md). The checks script reads the workflow's trigger,
+# permissions, runner and steps, and drives the script against a fake gh.
+
+if ./test/rerun-dropped-mac-jobs-checks.sh; then
+  pass "rerun-dropped-mac-jobs.yml and its script rerun only what docs/ci.md says"
+else
+  fail "rerun-dropped-mac-jobs.yml and its script rerun only what docs/ci.md says"
+fi
+
 # --- Simulators only through test/sim.sh -------------------------------------
 
 for workflow in "${WORKFLOWS[@]}"; do

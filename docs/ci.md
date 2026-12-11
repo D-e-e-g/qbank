@@ -1,6 +1,6 @@
 # CI
 
-Three workflows run; two of them have a trust boundary between them, and the third only publishes static pages. `test/release-checks.sh` enforces every rule on this page that a file can show.
+Four workflows run; two of them have a trust boundary between them, the third only publishes static pages, and the fourth, a temporary one, reruns Mac jobs that were dropped at hand-off (see [Mac jobs dropped at hand-off](#mac-jobs-dropped-at-hand-off-temporary)). `test/release-checks.sh` enforces every rule on this page that a file can show.
 
 ## Pull requests and `main`: `ci.yml`
 
@@ -105,6 +105,21 @@ The `xcode-mac` group replaces only a run that is waiting for the group. A build
 Everything else is kept: a build that has a runner or a step, a tag build, a manual full-suite run, a named-tests run, a pull request, and a run that has not queued its `Build and test` job yet. Nothing is cancelled once the newer run's own build has completed, for example because another run replaced it in the group. A cancelled commit gets no result of its own: its tests run on the newer commit.
 
 GitHub has no call that cancels a run only while a job has not started, so the script reads each job right before it cancels that run. This job alone has `actions: write`, which cancelling a run needs; the rest of the workflow only reads the repository. A failed listing or a refused cancel fails this job, and so marks that run failed, while its `Build and test` result stands on its own. `test/cancel-stale-main-checks.sh`, run by `test/release-checks.sh`, drives the script against synthetic runs and a fake `gh`.
+
+### Mac jobs dropped at hand-off (temporary)
+
+The MacBook Pro 14 is shared with other apps' CI, and a turn-taking script stops the QBank runner for another app's turn. When GitHub hands a waiting job to the runner in the same second the runner stops, nothing picks the job up, and GitHub cancels it with the annotation "The job was not acquired by Runner of type self-hosted even after multiple attempts". That job has runner id 0, no runner name and no step, and its pull request or `main` commit gets no Mac result.
+
+Until the fix on the Mac is proven, `rerun-dropped-mac-jobs.yml` puts such a job back. When an `Xcode` run of a branch of this repository fails or is cancelled, the workflow starts on GitHub's Linux and runs `test/rerun-dropped-mac-jobs.sh`. The script reruns the run's failed jobs, never the whole run, only when all of these are true:
+
+- the run ran `xcode.yml` for a branch of this repository, never a fork's
+- every job of that attempt that did not succeed or skip has no runner, no step, and that annotation. A run that failed a test, a build cancelled after it started, a build the concurrency group replaced, or any other failure is left alone
+- the attempt is the third or earlier, so one run is rerun at most three times and a Mac that keeps dropping jobs cannot loop
+- nothing has rerun the run since, and no newer `xcode.yml` run exists for the same event and branch: that run covers a newer commit, and a rerun of the older one would cancel or replace its build in the concurrency group
+
+A `workflow_run` job runs `main`'s copy of the workflow with a token that can write. So the workflow grants nothing at the top, and its one job has `actions: write` to read the run and rerun its jobs, `checks: read` to read the annotations, and `contents: read` to check out `main`. It never checks out the run's code, and it takes only the run's id and attempt from the event. The run's summary says what the script reran or why it left the run alone. `test/rerun-dropped-mac-jobs-checks.sh`, run by `test/release-checks.sh`, checks the workflow's trigger, permissions, runner and steps, and drives the script against synthetic runs and a fake `gh`.
+
+Remove the workflow, `test/rerun-dropped-mac-jobs.sh`, its checks, their block in `test/release-checks.sh` and this section once the fix on the Mac is proven: 24 runner hand-overs with a waiting job and no drop.
 
 ### Which Mac
 
