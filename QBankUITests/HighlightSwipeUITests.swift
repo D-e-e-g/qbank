@@ -163,10 +163,11 @@ final class HighlightSwipeUITests: XCTestCase {
         attach(app, "swipe, largest text, marked")
     }
 
-    /// A table wider than the screen scrolls sideways in its own box. A sideways swipe that starts
-    /// on a cell's words marks them; one that starts in the room around the words, in a cell's
-    /// padding or in the room a shorter reading leaves in its column, still scrolls the table.
-    /// On iPad the invented table fits the reading column at every text size, so this runs on iPhone.
+    /// A table wider than the screen scrolls sideways in its own box, from a cell's padding and from
+    /// the room a shorter reading leaves in its column. A finger marks a cell's words by touch and
+    /// hold, and the table stays. `WideTableUITests` swipes across the words of a wider table, on
+    /// iPad too. On iPad this invented table fits the reading column at every text size, so this
+    /// runs on iPhone.
     @MainActor
     func testAWideTableStillScrollsSidewaysFromBesideItsWords() throws {
         try skipOnIPad()
@@ -210,8 +211,9 @@ final class HighlightSwipeUITests: XCTestCase {
         expectNoMarks(reading)
         expectNoMarks(short)
 
-        // On a cell's words, sideways: the words are marked and the table stays.
-        swipe(from: point(reading, reading.frame.width - 8, line: reading.frame.height / 2), to: point(reading, 6, line: reading.frame.height / 2))
+        // Touch and hold on a cell's words, then along them: the words are marked and the table stays.
+        point(reading, reading.frame.width - 8, line: reading.frame.height / 2)
+            .press(forDuration: 0.8, thenDragTo: point(reading, 6, line: reading.frame.height / 2), withVelocity: 300, thenHoldForDuration: 0.1)
         waitForLabel(reading, valueContaining: "Yellow highlight: 1315")
         XCTAssertEqual(reading.frame.minX, left, accuracy: 1, "marking does not scroll the table")
         attach(app, "swipe, wide table, cell marked")

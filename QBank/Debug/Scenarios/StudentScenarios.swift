@@ -75,5 +75,14 @@ nonisolated extension DebugScenario {
             session: FakeQBankServer.storedStudentSession()
         )
     }
+
+    /// Signed in, with Weeks 1-3 holding one question over a five-column table of words, wider than
+    /// the reading column on iPhone and on iPad.
+    static let wideTable = DebugScenario("wide-table") { context in
+        context.model(
+            server: FakeQBankServer(signedIn: true, wideTableSet: true, answersFile: context.answersFile),
+            session: FakeQBankServer.storedStudentSession()
+        )
+    }
 }
 #endif

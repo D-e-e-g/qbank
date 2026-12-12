@@ -90,7 +90,8 @@ final class HighlightUITests: XCTestCase {
         XCTAssertTrue((stem.value as? String ?? "").contains("Pink highlight: "), "marks stay after Check answer")
         attachLooks(app, "highlight, checked")
 
-        // The next question starts clean, and its table's cells are marked the same way.
+        // The next question starts clean. A table's cell is marked by touch and hold, since a
+        // sideways swipe scrolls the table.
         app.buttons["practice.next"].tap()
         let counter = app.staticTexts["practice.count"]
         let second = NSPredicate(format: "label BEGINSWITH %@", "2 of 8,")
@@ -98,7 +99,7 @@ final class HighlightUITests: XCTestCase {
         expectNoMarks(app.staticTexts["practice.stem"])
         let reading = app.staticTexts["93%"]
         reveal(reading, in: app)
-        markWords(reading, from: 4, to: 20, line: reading.frame.height / 2)
+        markWords(reading, from: 4, to: 20, line: reading.frame.height / 2, holdingFirst: true)
         waitForLabel(reading, valueContaining: "Pink highlight: 93%")
         attachLooks(app, "highlight, table")
     }
@@ -229,11 +230,13 @@ final class HighlightUITests: XCTestCase {
         element.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y))
     }
 
-    /// Swipe along the line with no hold first, and lift.
+    /// Swipe along the line, with no hold first unless told to touch and hold, as in a table, and lift.
     @MainActor
-    private func markWords(_ element: XCUIElement, from: CGFloat, to: CGFloat, line y: CGFloat = 14) {
+    private func markWords(_ element: XCUIElement, from: CGFloat, to: CGFloat, line y: CGFloat = 14, holdingFirst: Bool = false) {
         wordPoint(element, from, line: y)
-            .press(forDuration: 0.02, thenDragTo: wordPoint(element, to, line: y), withVelocity: 500, thenHoldForDuration: 0.1)
+            .press(
+                forDuration: holdingFirst ? 0.8 : 0.02, thenDragTo: wordPoint(element, to, line: y), withVelocity: holdingFirst ? 300 : 500,
+                thenHoldForDuration: 0.1)
     }
 
     @MainActor

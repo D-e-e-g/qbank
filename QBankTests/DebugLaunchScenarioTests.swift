@@ -498,6 +498,19 @@ struct DebugLaunchScenarioTests {
         #expect(folder.sets.map(\.id) == [FakePracticeQuestions.allCorrectSetID])
     }
 
+    @Test func wideTableScenarioServesAFiveColumnTableOfWords() async throws {
+        let app = try #require(Self.launch("wide-table"))
+        let set = try await app.client.practiceSet(id: FakePracticeQuestions.wideTableSetID)
+        #expect(set.questions.count == 1)
+        let table = try #require(set.questions[0].table)
+        #expect(table.head.count == 5)
+        #expect(table.rows.allSatisfy { $0.count == 5 })
+        #expect(table.rows.joined().allSatisfy { $0.contains { $0.isLetter } }, "every cell is words")
+        let course = try await app.client.course(id: FakeQBankServer.mentalHealthID)
+        let folder = try #require(course.folders.first { $0.id == FakeStudy.weeks1to3 })
+        #expect(folder.sets.map(\.id) == [FakePracticeQuestions.wideTableSetID])
+    }
+
     @Test func matrixMultiScenarioServesTheCheckAllTable() async throws {
         let app = try #require(Self.launch("matrix-multi"))
         let set = try await app.client.practiceSet(id: FakePracticeQuestions.findingsSetID)

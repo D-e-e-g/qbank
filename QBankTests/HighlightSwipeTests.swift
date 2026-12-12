@@ -5,7 +5,8 @@ import UIKit
 
 /// Marking with no hold first: a swipe along the words marks them, a swipe up or down scrolls, and
 /// one that starts beside the words scrolls. The Apple Pencil and the mouse mark in any direction.
-/// The eraser takes marks off the words it swipes over. XCTest cannot make a Pencil's touch, so the
+/// In a box that scrolls sideways, as a wide table, a finger's swipe scrolls and a finger marks
+/// after touch and hold. The eraser takes marks off the words it swipes over. XCTest cannot make a Pencil's touch, so the
 /// Pencil is tested here, from the reading of its swipe to the words it marks. Invented text only.
 @MainActor
 struct HighlightSwipeTests {
@@ -63,6 +64,32 @@ struct HighlightSwipeTests {
         #expect(MarkSwipe.Pointer(.indirectPointer) == .mouse)
         #expect(MarkSwipe.Pointer(.direct) == .finger)
         #expect(MarkSwipe.Pointer.pencil.slop < MarkSwipe.Pointer.finger.slop, "the Pencil's tip is steadier than a finger")
+    }
+
+    @Test func inABoxThatScrollsSidewaysAFingerSwipeScrolls() {
+        for travel in [CGSize(width: 12, height: 0), CGSize(width: -12, height: 2), CGSize(width: 1, height: 12)] {
+            let verdict = MarkSwipe.verdict(pointer: .finger, onWords: true, fingers: 1, travel: travel, scrollsSideways: true)
+            #expect(verdict == .scrolls, "a finger going \(travel) scrolls the box")
+        }
+        let resting = MarkSwipe.verdict(pointer: .finger, onWords: true, fingers: 1, travel: CGSize(width: 3, height: 1), scrollsSideways: true)
+        #expect(resting == .undecided, "a finger that has not travelled or held yet is not read")
+    }
+
+    @Test func inABoxThatScrollsSidewaysAFingerMarksAfterAHold() {
+        let held = MarkSwipe.verdict(pointer: .finger, onWords: true, fingers: 1, travel: CGSize(width: 2, height: 1), scrollsSideways: true, held: true)
+        #expect(held == .marks)
+        let beside = MarkSwipe.verdict(pointer: .finger, onWords: false, fingers: 1, travel: .zero, scrollsSideways: true, held: true)
+        #expect(beside == .scrolls, "a hold beside the words marks nothing")
+        let two = MarkSwipe.verdict(pointer: .finger, onWords: true, fingers: 2, travel: .zero, scrollsSideways: true, held: true)
+        #expect(two == .scrolls)
+        #expect(MarkSwipe.hold >= .milliseconds(300) && MarkSwipe.hold <= .milliseconds(500), "long enough not to catch a swipe, short enough not to wait on")
+    }
+
+    @Test func inABoxThatScrollsSidewaysThePencilAndTheMouseStillMarkAtOnce() {
+        for pointer in [MarkSwipe.Pointer.pencil, .mouse] {
+            let verdict = MarkSwipe.verdict(pointer: pointer, onWords: true, fingers: 0, travel: CGSize(width: 5, height: 0), scrollsSideways: true)
+            #expect(verdict == .marks, "\(pointer)")
+        }
     }
 
     // MARK: The words a swipe marks

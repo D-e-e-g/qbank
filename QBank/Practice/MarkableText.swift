@@ -22,8 +22,9 @@ extension EnvironmentValues {
 
 /// A question's words that the user can mark: swipe along them, lift, and the words take the pen's
 /// color, or lose their marks to the eraser; a tap on a mark erases it. `MarkSwipe` tells that swipe
-/// from one that scrolls. A plain tap passes through, so a choice under it is still picked. Without
-/// `highlighting` in the environment it is plain text in the same style.
+/// from one that scrolls; in a box that scrolls sideways a finger touches and holds a word first.
+/// A plain tap passes through, so a choice under it is still picked. Without `highlighting` in the
+/// environment it is plain text in the same style.
 struct MarkableText: View {
     let text: String
     let part: MarkablePart
@@ -41,6 +42,9 @@ struct MarkableText: View {
     var isAccessibilityElement = true
     var identifier: String?
     var isHeader = false
+    /// In a box that scrolls sideways, as a wide table: a finger's swipe scrolls the box, and a
+    /// finger marks after touch and hold.
+    var scrollsSideways = false
 
     /// The room a mark takes in a table cell or a choice.
     static let tightInset = CGSize(width: 2, height: 2)
@@ -72,6 +76,7 @@ struct MarkableText: View {
                     identifier: identifier,
                     isHeader: isHeader
                 ),
+                scrollsSideways: scrollsSideways,
                 swipe: { highlighting.swipe($0, part) },
                 erase: { highlighting.erase($0, part) }
             )
@@ -148,6 +153,7 @@ private struct MonospacedDigits: ViewModifier {
 
 private struct MarkableTextRepresentable: UIViewRepresentable {
     let content: MarkableTextView.Content
+    let scrollsSideways: Bool
     let swipe: (Range<Int>) -> Void
     let erase: (Int) -> Void
 
@@ -163,6 +169,7 @@ private struct MarkableTextRepresentable: UIViewRepresentable {
 
     private func update(_ view: MarkableTextView) {
         view.content = content
+        view.scrollsSideways = scrollsSideways
         view.onSwipe = swipe
         view.onErase = erase
     }
@@ -214,6 +221,11 @@ final class MarkableTextView: UIView, UIGestureRecognizerDelegate {
         }
     }
 
+    /// In a box that scrolls sideways: a finger marks only after touch and hold.
+    var scrollsSideways: Bool {
+        get { swipe.scrollsSideways }
+        set { swipe.scrollsSideways = newValue }
+    }
     /// The words a swipe covered, on lifting.
     var onSwipe: ((Range<Int>) -> Void)?
     /// A character of the mark a tap landed on.
