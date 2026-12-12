@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "POST",
     "path": "/api/agent-keys/c925031b-bff0-4153-aca1-ab8ff8648f21/revoke",
@@ -16,9 +16,9 @@
       "scopes": [
         "import"
       ],
-      "createdAt": "2026-12-02T14:20:14.006Z",
+      "createdAt": "2026-12-11T21:52:29.482Z",
       "lastUsedAt": null,
-      "revokedAt": "2026-12-02T14:20:14.056Z"
+      "revokedAt": "2026-12-11T21:52:29.683Z"
     }
   }
 }

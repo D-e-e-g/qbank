@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/deleted-courses",
@@ -20,8 +20,8 @@
           "title": "Pharmacology",
           "semester": null,
           "questionCount": 3,
-          "deletedAt": "2026-12-02T14:20:21.171Z",
-          "undoUntil": "2027-01-01T14:20:21.171Z",
+          "deletedAt": "2026-12-11T21:52:47.157Z",
+          "undoUntil": "2027-01-10T21:52:47.157Z",
           "undoRefusal": null,
           "deletedByAgent": null
         },
@@ -36,8 +36,8 @@
             "name": "Semester 2"
           },
           "questionCount": 5,
-          "deletedAt": "2026-12-02T14:20:21.141Z",
-          "undoUntil": "2027-01-01T14:20:21.141Z",
+          "deletedAt": "2026-12-11T21:52:47.052Z",
+          "undoUntil": "2027-01-10T21:52:47.052Z",
           "undoRefusal": "Semester 2 already has a course with the code NURS 220. Rename one of them, then bring this one back.",
           "deletedByAgent": null
         }

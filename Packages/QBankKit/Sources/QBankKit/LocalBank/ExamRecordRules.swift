@@ -4,7 +4,7 @@ import Foundation
 /// server's rules. The bank on the phone takes one when QBank Cloud hands a bank back while a finished
 /// exam was still waiting to be sent: it becomes an ordinary past exam of the bank.
 ///
-/// The exam is checked, not drawn again: its course is the bank's, deleted or not; it asks 1 to 40
+/// The exam is checked, not drawn again: its course is the bank's, deleted or not; it asks 1 to 1000
 /// questions, none twice, even as two versions of one question; each is in a set of that course, of
 /// any version, deleted or not; each folder is the course's; and each answer is for a question on the
 /// exam, one per question, with an attempt id of its own. Its times are settled on the bank's clock
@@ -90,7 +90,7 @@ enum ExamRecordRules {
 
     private static func read(_ body: JSONValue?) throws -> Sent {
         let fields = try BankBody(body)
-        guard case .array(let answers)? = fields.value("answers"), answers.count <= 200 else { throw BankRefusal.invalidRequest }
+        guard case .array(let answers)? = fields.value("answers"), answers.count <= ExamPlanner.rules.allMaxQuestions else { throw BankRefusal.invalidRequest }
         let practiceWeeks: [String]? =
             switch fields.value("practiceWeeks") {
             case .null?: nil
@@ -102,7 +102,7 @@ enum ExamRecordRules {
         else { throw BankRefusal.invalidRequest }
         return Sent(
             courseId: try fields.uuid("courseId"), folderIds: try fields.uuids("folderIds", max: 200), weeks: try strings(fields, "weeks", max: 200), pool: pool,
-            practiceWeeks: practiceWeeks, questionIds: try fields.uuids("questionIds", max: 200), startedAt: try time(fields, "startedAt"),
+            practiceWeeks: practiceWeeks, questionIds: try fields.uuids("questionIds", max: ExamPlanner.rules.allMaxQuestions), startedAt: try time(fields, "startedAt"),
             finishedAt: try time(fields, "finishedAt"), endReason: endReason, answers: try answers.map(answer))
     }
 
@@ -145,7 +145,8 @@ enum ExamRecordRules {
             }
         }
 
-        let limit = ExamPlanner.plan([ExamPlanner.Pool(label: "", questionCount: sent.questionIds.count)]).timeLimitSeconds
+        // Every question it asks, as an exam of length `all` over them: 90 seconds each, whatever length the phone drew.
+        let limit = ExamPlanner.plan([ExamPlanner.Pool(label: "", questionCount: sent.questionIds.count)], length: .all).timeLimitSeconds
         let times = settle(startedAt: sent.startedAt, finishedAt: sent.finishedAt, endReason: sent.endReason, limitSeconds: limit, now: ExamClock.milliseconds(call.now))
         try tx.execute(
             """
@@ -208,7 +209,7 @@ enum ExamRecordRules {
     private static func check(_ tx: StoreTransaction, _ sent: Sent) throws -> [String: Question] {
         if try tx.rows("SELECT id FROM course WHERE id = ?", [.text(sent.courseId)]).isEmpty { throw BankRefusal.courseNotFound }
         let count = sent.questionIds.count
-        let most = ExamPlanner.rules.maxQuestions
+        let most = ExamPlanner.rules.allMaxQuestions
         if count < 1 || count > most {
             throw BankRefusal.study(400, "exam_size", "An exam asks 1 to \(most) questions, and this one asks \(count). Nothing was saved.")
         }

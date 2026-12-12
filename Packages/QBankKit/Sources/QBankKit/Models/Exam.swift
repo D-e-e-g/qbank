@@ -68,19 +68,90 @@ public enum ExamStatus: String, Codable, Sendable, Comparable {
     }
 }
 
+/// How many questions an exam draws, chosen when it starts (`ExamRules.lengths`): a number of
+/// them, or all of the ticked folders' questions up to `ExamRules.allMaxQuestions`. Sent and read
+/// as the server writes it: 20, 40 or 60 as a number, `all` as text.
+public enum ExamLength: Codable, Sendable, Hashable {
+    case questions(Int)
+    case all
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        guard let length = ExamLength(try container.decode(JSONValue.self)) else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "An exam length is a number of questions or \"all\".")
+        }
+        self = length
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(json)
+    }
+
+    /// As the server writes it: a number, or `all`.
+    var json: JSONValue {
+        switch self {
+        case .questions(let count): .int(count)
+        case .all: .string("all")
+        }
+    }
+
+    /// The length a JSON value names, or nil for one this app does not know.
+    init?(_ value: JSONValue) {
+        switch value {
+        case .number(let count) where count == count.rounded() && count > 0 && count < Double(Int32.max): self = .questions(Int(count))
+        case .string("all"): self = .all
+        default: return nil
+        }
+    }
+
+    /// As the preview's query sends it: `20`, `40`, `60` or `all`.
+    public var queryValue: String {
+        switch self {
+        case .questions(let count): String(count)
+        case .all: "all"
+        }
+    }
+}
+
 /// How the server sizes and times an exam (`ExamSetup.rules`), as its `planExam` uses them.
 public struct ExamRules: Codable, Sendable, Equatable {
-    /// The most questions an exam draws.
+    /// The most questions an exam started without a length draws: the default length (40).
     public let maxQuestions: Int
     /// The time for an exam of `maxQuestions`.
     public let fullTimeSeconds: Int
-    /// The time per question when the folders hold fewer than `maxQuestions`, so the exam is all of them.
+    /// The time each question drawn gets, whatever the length.
     public let secondsPerQuestion: Int
+    /// The lengths an exam can start with, in the order to offer them. From a server, or a copy
+    /// saved on the phone, from before the choice: only the default length.
+    public let lengths: [ExamLength]
+    /// The most questions an exam of length `all` draws, and the most any exam asks. From before
+    /// the choice: `maxQuestions`.
+    public let allMaxQuestions: Int
 
-    public init(maxQuestions: Int, fullTimeSeconds: Int, secondsPerQuestion: Int) {
+    public init(maxQuestions: Int, fullTimeSeconds: Int, secondsPerQuestion: Int, lengths: [ExamLength]? = nil, allMaxQuestions: Int? = nil) {
         self.maxQuestions = maxQuestions
         self.fullTimeSeconds = fullTimeSeconds
         self.secondsPerQuestion = secondsPerQuestion
+        self.lengths = lengths ?? [.questions(maxQuestions)]
+        self.allMaxQuestions = allMaxQuestions ?? maxQuestions
+    }
+
+    /// The length an exam started without one has.
+    public var defaultLength: ExamLength { .questions(maxQuestions) }
+
+    enum CodingKeys: String, CodingKey {
+        case maxQuestions, fullTimeSeconds, secondsPerQuestion, lengths, allMaxQuestions
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            maxQuestions: try container.decode(Int.self, forKey: .maxQuestions), fullTimeSeconds: try container.decode(Int.self, forKey: .fullTimeSeconds),
+            secondsPerQuestion: try container.decode(Int.self, forKey: .secondsPerQuestion),
+            // A length this app does not know is left out rather than failing the setup.
+            lengths: try container.decodeIfPresent([JSONValue].self, forKey: .lengths).map { $0.compactMap(ExamLength.init) },
+            allMaxQuestions: try container.decodeIfPresent(Int.self, forKey: .allMaxQuestions))
     }
 }
 
@@ -450,16 +521,19 @@ public enum ExamStart: Sendable, Equatable {
 struct StartExamRequest: Encodable {
     let folderIds: [String]
     let pool: ExamPool
+    /// Left out when nil, so the server draws its default length.
+    let length: ExamLength?
     let replaces: String?
 
     enum CodingKeys: String, CodingKey {
-        case folderIds, pool, replaces
+        case folderIds, pool, length, replaces
     }
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(folderIds, forKey: .folderIds)
         try container.encode(pool, forKey: .pool)
+        try container.encodeIfPresent(length, forKey: .length)
         // Null, not left out: a missing field asks for the old start, which ends any running exam.
         try container.encode(replaces, forKey: .replaces)
     }

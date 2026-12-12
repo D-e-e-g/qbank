@@ -26,9 +26,9 @@ nonisolated extension FakeStudy {
         latest[id].map { $0 != .correct } ?? wrongAtStart.contains(id)
     }
 
-    /// The setup, with the server's rules, its plan over `folderIDs` from `pool` when some were
-    /// asked for, and its plan over each exam page's folders.
-    func setup(_ courseID: String, folderIDs: [String], pool: ExamPool) -> [String: Any] {
+    /// The setup, with the server's rules, its plan over `folderIDs` from `pool` at `length` when
+    /// some were asked for, and its plan over each exam page's folders.
+    func setup(_ courseID: String, folderIDs: [String], pool: ExamPool, length: ExamLength? = nil) -> [String: Any] {
         settleExpired()
         return state.withLock { state in
             let course = Self.ordered(state, courseID: courseID)
@@ -62,7 +62,7 @@ nonisolated extension FakeStudy {
                 "inProgress": exams.firstIndex { $0.isOpen(at: .now) }.map { summaries[$0] } ?? NSNull(),
                 "exams": exams.indices.filter { !exams[$0].isOpen(at: .now) }.map { summaries[$0] },
                 "rules": Self.rulesJSON,
-                "preview": folderIDs.isEmpty ? NSNull() : Self.preview(course.filter { folderIDs.contains($0.id) }, in: course, draw: draw),
+                "preview": folderIDs.isEmpty ? NSNull() : Self.preview(course.filter { folderIDs.contains($0.id) }, in: course, length: length, draw: draw),
                 "courseExams": pages.map { page in
                     ["courseExamId": page.id, "preview": Self.preview(course.filter { $0.examPageID == page.id }, in: course, draw: all)]
                 },
@@ -89,14 +89,23 @@ nonisolated extension FakeStudy {
 
     private static var rulesJSON: [String: Any] {
         let rules = ExamPlan.rules
-        return ["maxQuestions": rules.maxQuestions, "fullTimeSeconds": rules.fullTimeSeconds, "secondsPerQuestion": rules.secondsPerQuestion]
+        let lengths = rules.lengths.map { length -> Any in
+            switch length {
+            case .questions(let count): count
+            case .all: "all"
+            }
+        }
+        return [
+            "maxQuestions": rules.maxQuestions, "fullTimeSeconds": rules.fullTimeSeconds, "secondsPerQuestion": rules.secondsPerQuestion, "lengths": lengths,
+            "allMaxQuestions": rules.allMaxQuestions,
+        ]
     }
 
     /// The exam that starting over these folders would give, as the server's preview plans it: a
     /// folder with nothing to draw is left out.
-    static func preview(_ ticked: [Folder], in course: [Folder], draw: (Folder) -> [String]) -> [String: Any] {
+    static func preview(_ ticked: [Folder], in course: [Folder], length: ExamLength? = nil, draw: (Folder) -> [String]) -> [String: Any] {
         let drawing = ticked.filter { !draw($0).isEmpty }
-        let plan = ExamPlan(drawing.map { ExamPlan.Pool(id: $0.id, name: $0.name, questionCount: draw($0).count) })
+        let plan = ExamPlan(drawing.map { ExamPlan.Pool(id: $0.id, name: $0.name, questionCount: draw($0).count) }, length: length)
         let rows = zip(drawing, plan.draws).map { folder, row -> [String: Any] in
             ["id": folder.id, "name": folder.name, "questionCount": row.questionCount, "drawn": row.drawn, "source": folder.bank.isEmpty ? "practice" : "exam"]
         }
@@ -153,8 +162,9 @@ nonisolated extension FakeStudy {
     func start(_ courseID: String, body: [String: Any]) -> Reply {
         let folderIDs = body["folderIds"] as? [String] ?? []
         let pool = (body["pool"] as? String).flatMap(ExamPool.init(rawValue:)) ?? .all
+        guard case .success(let length) = ExamPlan.length(body: body["length"]) else { return Self.failure(400, "invalid_request", "Check the fields and try again.") }
         let replaces: Replaces = body.keys.contains("replaces") ? .exam(body["replaces"] as? String) : .unsaid
-        switch begin(courseID: courseID, folderIDs: folderIDs, pool: pool, at: .now, endingRunning: true, replaces: replaces) {
+        switch begin(courseID: courseID, folderIDs: folderIDs, pool: pool, length: length, at: .now, endingRunning: true, replaces: replaces) {
         case .success(let id): return examView(id, status: 201)
         case .failure(let refusal):
             guard let runningID = refusal.runningID, let running = state.withLock({ state in state.exams.first { $0.id == runningID }.map { summaryJSON($0, in: state) } }) else {
@@ -182,7 +192,7 @@ nonisolated extension FakeStudy {
     /// Draws an exam as the server does, folder by folder in her order and without shuffling, so a
     /// test knows which question comes when.
     func begin(
-        courseID: String, folderIDs: [String], pool: ExamPool, at startedAt: Date, endingRunning: Bool, replaces: Replaces = .unsaid
+        courseID: String, folderIDs: [String], pool: ExamPool, length: ExamLength? = nil, at startedAt: Date, endingRunning: Bool, replaces: Replaces = .unsaid
     ) -> Result<String, Refusal> {
         let (course, latest, twinOf, sizes) = state.withLock { (Self.ordered($0, courseID: courseID), $0.latest, $0.twinOf, $0.sizes) }
         guard !folderIDs.isEmpty else { return .failure(Refusal(code: "no_folders", message: "Tick at least one folder.")) }
@@ -204,7 +214,7 @@ nonisolated extension FakeStudy {
                         : "\(Self.listText(empty)) \(one ? "has" : "have") no questions."
                 ))
         }
-        let plan = ExamPlan(ticked.map { ExamPlan.Pool(id: $0.id, name: $0.name, questionCount: draw($0).count) })
+        let plan = ExamPlan(ticked.map { ExamPlan.Pool(id: $0.id, name: $0.name, questionCount: draw($0).count) }, length: length)
         let questions = zip(ticked, plan.draws).flatMap { folder, row in
             draw(folder).prefix(row.drawn).map { (id: $0, folder: folder.id, name: folder.name) }
         }
@@ -286,13 +296,14 @@ nonisolated extension FakeStudy {
             guard let folder = course.0.first(where: { Self.pool($0, sizes: course.1).contains(questionID) }) else { return nil }
             return (questionID, folder.id, folder.name)
         }
-        guard (1...ExamPlan.rules.maxQuestions).contains(questionIDs.count), Set(questionIDs).count == questionIDs.count, served.count == questionIDs.count,
+        guard (1...ExamPlan.rules.allMaxQuestions).contains(questionIDs.count), Set(questionIDs).count == questionIDs.count, served.count == questionIDs.count,
             let startedAt = (body["startedAt"] as? String).flatMap(QBankJSON.parseDate), let finishedAt = (body["finishedAt"] as? String).flatMap(QBankJSON.parseDate),
             let endReason = (body["endReason"] as? String).flatMap(ExamEndReason.init(rawValue:))
         else {
             return Self.failure(400, "invalid_request", "A question on this exam is not in its course. Nothing was saved.")
         }
-        let limit = ExamPlan([ExamPlan.Pool(id: "", name: "", questionCount: questionIDs.count)]).timeLimitSeconds
+        // 90 seconds for each question it asks, whatever length the phone drew.
+        let limit = ExamPlan([ExamPlan.Pool(id: "", name: "", questionCount: questionIDs.count)], length: .all).timeLimitSeconds
         // The server's clock settles the times: a finish past the limit is a timeout at its end, and
         // one in the server's future moves the exam back.
         var finish = max(startedAt, finishedAt)

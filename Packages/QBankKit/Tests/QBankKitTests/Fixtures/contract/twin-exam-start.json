@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "POST",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000501/exams",
@@ -30,18 +30,61 @@
       "pool": "wrong",
       "practiceWeeks": [],
       "timeLimitSeconds": 270,
-      "startedAt": "2026-12-02T14:20:25.720Z",
-      "endsAt": "2026-12-02T14:24:55.720Z",
+      "startedAt": "2026-12-11T21:52:57.399Z",
+      "endsAt": "2026-12-11T21:57:27.399Z",
       "status": "running",
       "finishedAt": null,
       "endReason": null,
       "receivedAt": null,
-      "serverNow": "2026-12-02T14:20:25.720Z",
+      "serverNow": "2026-12-11T21:52:57.399Z",
       "questions": [
         {
           "id": "00000000-0000-4000-8021-000000000009",
-          "publicId": "XA03",
+          "publicId": "XB02",
           "position": 1,
+          "type": "sata",
+          "topic": "Harder B 2",
+          "cj": "Recognize cues",
+          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
+          "ask": "Which findings need a report? Select all that apply.",
+          "rationale": "Invented twin rationale for Harder B 2.",
+          "takeaway": "Report changes.",
+          "body": {
+            "twinOf": "B02",
+            "options": [
+              {
+                "t": "Heart rate of 124",
+                "ok": true,
+                "why": "Invented: fast."
+              },
+              {
+                "t": "New confusion",
+                "ok": true,
+                "why": "Invented: a change."
+              },
+              {
+                "t": "Mild thirst",
+                "why": "Invented: expected."
+              },
+              {
+                "t": "Soreness at the site",
+                "why": "Invented: expected."
+              },
+              {
+                "t": "Tired after walking",
+                "why": "Invented: expected."
+              }
+            ]
+          },
+          "table": null,
+          "images": [],
+          "terms": [],
+          "weekLabel": "Week 5"
+        },
+        {
+          "id": "00000000-0000-4000-8021-000000000010",
+          "publicId": "XA03",
+          "position": 2,
           "type": "sata",
           "topic": "Harder A 3",
           "cj": "Recognize cues",
@@ -82,9 +125,9 @@
           "weekLabel": "Week 5"
         },
         {
-          "id": "00000000-0000-4000-8021-000000000010",
+          "id": "00000000-0000-4000-8021-000000000011",
           "publicId": "XA01",
-          "position": 2,
+          "position": 3,
           "type": "sata",
           "topic": "Harder A 1",
           "cj": "Recognize cues",
@@ -94,49 +137,6 @@
           "takeaway": "Report changes.",
           "body": {
             "twinOf": "A01",
-            "options": [
-              {
-                "t": "Heart rate of 124",
-                "ok": true,
-                "why": "Invented: fast."
-              },
-              {
-                "t": "New confusion",
-                "ok": true,
-                "why": "Invented: a change."
-              },
-              {
-                "t": "Mild thirst",
-                "why": "Invented: expected."
-              },
-              {
-                "t": "Soreness at the site",
-                "why": "Invented: expected."
-              },
-              {
-                "t": "Tired after walking",
-                "why": "Invented: expected."
-              }
-            ]
-          },
-          "table": null,
-          "images": [],
-          "terms": [],
-          "weekLabel": "Week 5"
-        },
-        {
-          "id": "00000000-0000-4000-8021-000000000011",
-          "publicId": "XB02",
-          "position": 3,
-          "type": "sata",
-          "topic": "Harder B 2",
-          "cj": "Recognize cues",
-          "stem": "On a later shift a different invented person shows signs linked to Harder B 2.",
-          "ask": "Which findings need a report? Select all that apply.",
-          "rationale": "Invented twin rationale for Harder B 2.",
-          "takeaway": "Report changes.",
-          "body": {
-            "twinOf": "B02",
             "options": [
               {
                 "t": "Heart rate of 124",

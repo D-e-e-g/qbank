@@ -61,7 +61,7 @@ Review what you missed
 - Look up every term your sets define in one searchable list.
 
 Timed exams
-- Build an exam from the folders you choose: up to 40 questions in 60 minutes, or 1.5 minutes a question when there are fewer.
+- Build an exam from the folders you choose: 20, 40 or 60 questions, or all of them, at 1.5 minutes a question.
 - Or make it only from the questions you last got wrong.
 - See your score by folder when you finish.
 
@@ -94,7 +94,7 @@ About 3,000 characters. What each claim rests on:
 | Guess, rationale, takeaway | `QBank/Practice/` ("I'm guessing", "Check answer"); a rationale or takeaway shows only when the question has one |
 | Review leaves on a fully right answer without a guess | `QBank/Review/ReviewView.swift` |
 | Terms | the topic's Terms list (`QBank/Terms/TermsView.swift`) |
-| Exam size and time | `ExamPlanner.rules`: 40 questions, 60 minutes, 90 seconds a question; "Wrong questions only" on Exam setup; the result by folder |
+| Exam size and time | `ExamPlanner.rules`: lengths 20, 40 (the default), 60 and all (up to 1000), 90 seconds a question; the length control and "Wrong questions only" on Exam setup; the result by folder |
 | Lock, Export, Delete account | `QBank/Lock/`; Settings > Export my bank; Settings > Delete account |
 | QBank Cloud text | the plans sheet's own words (`QBank/Cloud/CloudWording.swift`), the combine's (`CloudCombineWording.swift`), the hand-back's (`CloudReturnWording.swift`) and the delete screen's (`QBank/Settings/AccountDeletionWording.swift`) |
 

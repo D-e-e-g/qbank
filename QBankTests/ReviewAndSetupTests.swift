@@ -239,7 +239,7 @@ struct ExamSetupModelTests {
                     ))
             ])
         await model.readPlan()
-        #expect(setupQueries(server) == ["", "folderIds=f1&folderIds=f3&pool=all"])
+        #expect(setupQueries(server) == ["", "folderIds=f1&folderIds=f3&pool=all&length=40"])
         #expect(model.drawn(model.folders[0]) == 10)
         #expect(model.drawn(model.folders[1]) == nil)
         #expect(model.summaryCount == "30 questions")
@@ -312,6 +312,99 @@ struct ExamSetupModelTests {
         #expect(model.drawn(model.folders[2]) == 13)
     }
 
+    // MARK: The exam's length
+
+    @Test func theLengthsAreTheRulesOnesAndEachSetupStartsAtTheDefault() async throws {
+        let server = server()
+        let first = model(server)
+        #expect(first.lengths.isEmpty, "none until the rules are read")
+        await first.load()
+        #expect(first.lengths == [.questions(20), .questions(40), .questions(60), .all])
+        #expect(first.lengths.map(ExamSetupModel.label) == ["20", "40", "60", "All"])
+        #expect(first.length == .questions(40))
+        first.length = .questions(60)
+        #expect(first.length == .questions(60))
+        let next = model(server)
+        await next.load()
+        #expect(next.length == .questions(40), "like Wrong questions only, the length is not kept for the next setup")
+    }
+
+    /// Each length asks the server for its plan at that length; the summary under the control says
+    /// what Start draws.
+    @Test func eachLengthShowsTheServersPlanAtIt() async throws {
+        let server = server()
+        let model = model(server)
+        await model.load()
+        for folder in model.folders { model.toggle(folder) }
+        let pools: [(String, String, Int, String)] = [("f1", "Week 1", 10, "practice"), ("f2", "Week 2", 10, "practice"), ("f3", "Week 3", 20, "exam")]
+        func answer(_ drawn: [Int], seconds: Int) {
+            let draws = zip(pools, drawn).map { pool, drawn in (pool.0, pool.1, pool.2, drawn, pool.3) as StudyBodies.Draw }
+            server.script("GET /api/courses/c1/exams", [planned(StudyBodies.preview(draws, seconds: seconds, practice: ["Week 1", "Week 2"]))])
+        }
+        answer([10, 10, 20], seconds: 3600)
+        await model.readPlan()
+        #expect(model.summaryCount == "40 questions" && model.summaryTime == "in 60 minutes")
+        #expect(model.summarySplit == "10 from Week 1 · 10 from Week 2 · 20 from Week 3")
+
+        model.length = .questions(20)
+        #expect(model.isPlanUpdating && model.summarySplit == "10 from Week 1 · 10 from Week 2 · 20 from Week 3", "the plan at 40 stays until the one at 20 arrives")
+        answer([5, 5, 10], seconds: 1800)
+        await model.readPlan()
+        #expect(setupQueries(server).last == "folderIds=f1&folderIds=f2&folderIds=f3&pool=all&length=20")
+        #expect(model.summaryCount == "20 questions" && model.summaryTime == "in 30 minutes")
+        #expect(model.summarySplit == "5 from Week 1 · 5 from Week 2 · 10 from Week 3")
+        #expect(model.drawn(model.folders[2]) == 10)
+
+        model.length = .questions(60)
+        answer([10, 10, 20], seconds: 3600)
+        await model.readPlan()
+        #expect(setupQueries(server).last == "folderIds=f1&folderIds=f2&folderIds=f3&pool=all&length=60")
+        #expect(model.summaryCount == "40 questions" && model.summaryTime == "in 60 minutes")
+        #expect(model.summarySplit == "10 from Week 1 · 10 from Week 2 · 20 from Week 3 · Fewer than 60, so it’s all of them at 1.5 minutes each.")
+
+        model.length = .all
+        answer([10, 10, 20], seconds: 3600)
+        await model.readPlan()
+        #expect(setupQueries(server).last == "folderIds=f1&folderIds=f2&folderIds=f3&pool=all&length=all")
+        #expect(model.summarySplit == "10 from Week 1 · 10 from Week 2 · 20 from Week 3 · All of them at 1.5 minutes each.")
+    }
+
+    @Test func allOverMoreThanItsMostSaysHowManyItTakes() async throws {
+        let pools: [StudyBodies.Pool] = [("f1", "Week 1", nil, 600, 0, "practice"), ("f2", "Week 2", nil, 500, 0, "practice")]
+        let server = server(pools: pools)
+        let model = model(server)
+        await model.load()
+        for folder in model.folders { model.toggle(folder) }
+        model.length = .all
+        server.script(
+            "GET /api/courses/c1/exams",
+            [planned(StudyBodies.preview([("f1", "Week 1", 600, 545, "practice"), ("f2", "Week 2", 500, 455, "practice")], seconds: 90_000, practice: nil), pools: pools)])
+        await model.readPlan()
+        #expect(model.summaryCount == "1000 questions" && model.summaryTime == "in 1500 minutes")
+        #expect(model.summarySplit == "545 from Week 1 · 455 from Week 2 · All takes at most 1000 questions, at 1.5 minutes each.")
+    }
+
+    @Test func startSendsTheLengthChosen() async throws {
+        let server = server()
+        server["POST /api/courses/c1/exams"] = StubServer.Reply(status: 201, body: StudyBodies.exam())
+        let model = model(server)
+        await model.load()
+        model.toggle(model.folders[0])
+        model.length = .all
+        _ = await model.start()
+        let body = try #require(server.requests.last?.httpBody)
+        #expect(String(decoding: body, as: UTF8.self) == #"{"folderIds":["f1"],"length":"all","pool":"all","replaces":null}"#)
+    }
+
+    /// A setup saved before the choice, or a server from before it, offers no choice: the control
+    /// hides, and the exam is the default length.
+    @Test func rulesWithoutLengthsOfferNoChoice() async throws {
+        let old = StudyBodies.setup(folders: StudyBodies.threePools).replacingOccurrences(of: #","lengths":[20,40,60,"all"],"allMaxQuestions":1000"#, with: "")
+        let model = model(StubServer(["GET /api/courses/c1/exams": .ok(old)]))
+        await model.load()
+        #expect(model.lengths == [.questions(40)] && model.length == .questions(40))
+    }
+
     @Test func wrongQuestionsOnlyCountsHerWrongOnesAndLocksEmptyFolders() async throws {
         let server = server()
         let model = model(server)
@@ -330,7 +423,7 @@ struct ExamSetupModelTests {
         model.toggle(model.folders[1])
         server.script("GET /api/courses/c1/exams", [planned(StudyBodies.preview([("f1", "Week 1", 2, 2, "practice"), ("f2", "Week 2", 3, 3, "practice")], seconds: 450))])
         await model.readPlan()
-        #expect(setupQueries(server).last == "folderIds=f1&folderIds=f2&pool=wrong")
+        #expect(setupQueries(server).last == "folderIds=f1&folderIds=f2&pool=wrong&length=40")
         #expect(model.summaryCount == "5 questions")
         #expect(model.summaryTime == "in 7.5 minutes")
         model.wrongOnly = false
@@ -383,14 +476,14 @@ struct ExamSetupModelTests {
         await model.load()
         #expect(model.picked.map(\.name) == ["Week 1", "Week 2"], "a folder the setup does not have is left out")
         #expect(model.preselectedLine == "Exam 1 · 2 folders ticked for you")
-        #expect(setupQueries(server) == ["folderIds=f1&folderIds=f2&folderIds=gone&pool=all"], "the first read asks for the page's plan")
+        #expect(setupQueries(server) == ["folderIds=f1&folderIds=f2&folderIds=gone&pool=all&length=40"], "the first read asks for the page's plan")
         #expect(model.summaryCount == "20 questions")
         await model.readPlan()
         #expect(setupQueries(server).count == 1, "the plan read first is already for the ticked folders")
         model.toggle(model.folders[0])
         await model.load()
         #expect(model.picked.map(\.name) == ["Week 2"], "a reload keeps what she changed")
-        #expect(setupQueries(server).last == "folderIds=f2&pool=all")
+        #expect(setupQueries(server).last == "folderIds=f2&pool=all&length=40")
     }
 
     @Test func startSendsTheTickedFoldersAndThePool() async throws {
@@ -404,7 +497,7 @@ struct ExamSetupModelTests {
         let exam = await model.start()
         #expect(exam?.id == "e1")
         let body = try #require(server.requests.last?.httpBody)
-        #expect(String(decoding: body, as: UTF8.self) == #"{"folderIds":["f1","f2"],"pool":"wrong","replaces":null}"#, "no exam is known to run")
+        #expect(String(decoding: body, as: UTF8.self) == #"{"folderIds":["f1","f2"],"length":40,"pool":"wrong","replaces":null}"#, "no exam is known to run")
     }
 
     // MARK: Starting over a running exam
@@ -441,7 +534,7 @@ struct ExamSetupModelTests {
         model.asksToReplace = false
         #expect(await model.startReplacing()?.id == "e1")
         let body = try #require(server.requests.last?.httpBody)
-        #expect(String(decoding: body, as: UTF8.self) == #"{"folderIds":["f2"],"pool":"all","replaces":"run"}"#)
+        #expect(String(decoding: body, as: UTF8.self) == #"{"folderIds":["f2"],"length":40,"pool":"all","replaces":"run"}"#)
         #expect(model.running == .unknown, "the new exam runs; the setup is read again when it closes")
     }
 

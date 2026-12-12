@@ -26,13 +26,13 @@ enum ExamViews {
         let practiceWeeks: [String]?
     }
 
-    static func plan(_ course: CoursePools, folderIDs: [String], pool: String) -> Plan {
+    static func plan(_ course: CoursePools, folderIDs: [String], pool: String, length: ExamLength? = nil) -> Plan {
         let wanted = Set(folderIDs)
         let chosen = course.folders.compactMap { folder -> (folder: FolderRow, pool: FolderPool)? in
             guard wanted.contains(folder.id), let folderPool = course.pools[folder.id], !folderPool.questions(pool).isEmpty else { return nil }
             return (folder, folderPool)
         }
-        let plan = ExamPlanner.plan(chosen.map { ExamPlanner.Pool(label: $0.folder.id, questionCount: $0.pool.questions(pool).count) })
+        let plan = ExamPlanner.plan(chosen.map { ExamPlanner.Pool(label: $0.folder.id, questionCount: $0.pool.questions(pool).count) }, length: length)
         let draws = zip(plan.draws, chosen).map { draw, item in
             Draw(id: item.folder.id, name: item.folder.name, questionCount: draw.questionCount, drawn: draw.drawn, source: item.pool.source)
         }
@@ -41,8 +41,8 @@ enum ExamViews {
         return Plan(draws: draws, plan: plan, practiceWeeks: banked ? unique(draws.filter { $0.source == "practice" }.map(\.name)) : nil)
     }
 
-    static func preview(_ course: CoursePools, folderIDs: [String], pool: String) -> JSONValue {
-        let plan = plan(course, folderIDs: folderIDs, pool: pool)
+    static func preview(_ course: CoursePools, folderIDs: [String], pool: String, length: ExamLength? = nil) -> JSONValue {
+        let plan = plan(course, folderIDs: folderIDs, pool: pool, length: length)
         return .object([
             "folders": .array(plan.draws.map(\.json)), "weeks": .array(byName(plan.draws).map(\.weekJSON)), "questionCount": .int(plan.plan.questionCount),
             "timeLimitSeconds": .int(plan.plan.timeLimitSeconds), "practiceWeeks": plan.practiceWeeks.map { .array($0.map(JSONValue.string)) } ?? .null,
@@ -118,7 +118,7 @@ enum ExamViews {
             "inProgress": summaries.first { $0.status != "ended" }?.json ?? .null,
             "exams": .array(summaries.filter { $0.status == "ended" }.map(\.json)),
             "rules": rulesJSON,
-            "preview": try selection.map { preview(course, folderIDs: try chosenFolders(course, $0, strict: false), pool: $0.pool) } ?? .null,
+            "preview": try selection.map { preview(course, folderIDs: try chosenFolders(course, $0, strict: false), pool: $0.pool, length: $0.length) } ?? .null,
             "courseExams": .array(
                 pages.map { .object(["courseExamId": .string($0.row.id), "preview": preview(course, folderIDs: $0.folders.map(\.id), pool: "all")]) }),
         ])
@@ -128,6 +128,8 @@ enum ExamViews {
     static let rulesJSON: JSONValue = .object([
         "maxQuestions": .int(ExamPlanner.rules.maxQuestions), "fullTimeSeconds": .int(ExamPlanner.rules.fullTimeSeconds),
         "secondsPerQuestion": .int(ExamPlanner.rules.secondsPerQuestion),
+        "lengths": .array(ExamPlanner.rules.lengths.map(\.json)),
+        "allMaxQuestions": .int(ExamPlanner.rules.allMaxQuestions),
     ])
 
     private static func folderJSON(_ item: (folder: FolderRow, pool: FolderPool)) -> JSONValue {
@@ -155,6 +157,8 @@ enum ExamViews {
         var folderIDs: [String]?
         var weeks: [String]?
         var pool: String
+        /// The length asked for; nil for the default length.
+        var length: ExamLength?
     }
 
     /// The folders a selection names. `folderIds` name them directly; legacy `weeks` name every folder

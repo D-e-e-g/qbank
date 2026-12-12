@@ -1,0 +1,122 @@
+{
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
+  "request": {
+    "method": "GET",
+    "path": "/api/courses/c0000000-0000-4000-8000-000000000a01/exams",
+    "query": {},
+    "authorization": "Bearer synthetic-session-token",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000a01",
+      "folders": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000a01",
+          "name": "Week 1",
+          "examPageId": null,
+          "questionCount": 30,
+          "wrongCount": 0,
+          "source": "practice"
+        },
+        {
+          "id": "f0000000-0000-4000-8000-000000000a02",
+          "name": "Week 2",
+          "examPageId": null,
+          "questionCount": 45,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "weeks": [
+        {
+          "label": "Week 1",
+          "questionCount": 30,
+          "wrongCount": 0,
+          "source": "practice"
+        },
+        {
+          "label": "Week 2",
+          "questionCount": 45,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "inProgress": null,
+      "exams": [
+        {
+          "id": "00000000-0000-4000-8025-000000000076",
+          "courseId": "c0000000-0000-4000-8000-000000000a01",
+          "weeks": [
+            "Week 1",
+            "Week 2"
+          ],
+          "folderIds": [
+            "f0000000-0000-4000-8000-000000000a01",
+            "f0000000-0000-4000-8000-000000000a02"
+          ],
+          "courseExamId": null,
+          "pool": "all",
+          "practiceWeeks": null,
+          "questionCount": 75,
+          "timeLimitSeconds": 6750,
+          "startedAt": "2026-12-11T21:53:04.180Z",
+          "endsAt": "2026-12-11T23:45:34.180Z",
+          "status": "ended",
+          "finishedAt": "2026-12-11T21:53:04.206Z",
+          "endReason": "left",
+          "answeredCount": 0,
+          "fullyRight": 0,
+          "points": 0,
+          "maxPoints": 75,
+          "minutesUsed": 1,
+          "receivedAt": null
+        },
+        {
+          "id": "e1000000-0000-4000-8000-000000000251",
+          "courseId": "c0000000-0000-4000-8000-000000000a01",
+          "weeks": [
+            "Week 1",
+            "Week 2"
+          ],
+          "folderIds": [
+            "f0000000-0000-4000-8000-000000000a01",
+            "f0000000-0000-4000-8000-000000000a02"
+          ],
+          "courseExamId": null,
+          "pool": "all",
+          "practiceWeeks": null,
+          "questionCount": 60,
+          "timeLimitSeconds": 5400,
+          "startedAt": "2026-12-11T20:43:04.234Z",
+          "endsAt": "2026-12-11T22:13:04.234Z",
+          "status": "ended",
+          "finishedAt": "2026-12-11T21:43:04.234Z",
+          "endReason": "finished",
+          "answeredCount": 0,
+          "fullyRight": 0,
+          "points": 0,
+          "maxPoints": 60,
+          "minutesUsed": 60,
+          "receivedAt": "2026-12-11T21:53:04.234Z"
+        }
+      ],
+      "rules": {
+        "maxQuestions": 40,
+        "fullTimeSeconds": 3600,
+        "secondsPerQuestion": 90,
+        "lengths": [
+          20,
+          40,
+          60,
+          "all"
+        ],
+        "allMaxQuestions": 1000
+      },
+      "preview": null,
+      "courseExams": []
+    }
+  }
+}

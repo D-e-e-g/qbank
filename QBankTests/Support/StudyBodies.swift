@@ -25,7 +25,7 @@ enum StudyBodies {
 
     /// What a save reads of a course beside its sets: its exam pools, its Exam setup, and its Review list.
     static func examAndReviewReads(_ course: String = "c1") -> [String: StubServer.Reply] {
-        let ruleField = #""rules":{"maxQuestions":40,"fullTimeSeconds":3600,"secondsPerQuestion":90}"#
+        let ruleField = #""rules":{"maxQuestions":40,"fullTimeSeconds":3600,"secondsPerQuestion":90,"lengths":[20,40,60,"all"],"allMaxQuestions":1000}"#
         return [
             "GET /api/courses/\(course)/exam-pools": .ok(#"{"courseId":"\#(course)","folders":[],\#(ruleField)}"#),
             "GET /api/courses/\(course)/exams": .ok(setup(folders: []).replacingOccurrences(of: #""courseId":"c1""#, with: #""courseId":"\#(course)""#)),
@@ -129,7 +129,7 @@ enum StudyBodies {
     ) -> String {
         let weekList = folders.map { #"{"label":"\#($0.name)","questionCount":\#($0.count),"wrongCount":\#($0.wrong),"source":"\#($0.source)"}"# }
         let folderList = folders.map { #"{"id":"\#($0.id)","name":"\#($0.name)","examPageId":\#($0.page.map { "\"\($0)\"" } ?? "null"),"questionCount":\#($0.count),"wrongCount":\#($0.wrong),"source":"\#($0.source)"}"# }
-        let ruleField = #""rules":{"maxQuestions":\#(rules.max),"fullTimeSeconds":\#(rules.full),"secondsPerQuestion":\#(rules.each)}"#
+        let ruleField = #""rules":{"maxQuestions":\#(rules.max),"fullTimeSeconds":\#(rules.full),"secondsPerQuestion":\#(rules.each),"lengths":[20,40,60,"all"],"allMaxQuestions":1000}"#
         let pageList = pages.map { #"{"courseExamId":"\#($0.id)","preview":\#($0.preview)}"# }
         return #"{"courseId":"c1","weeks":[\#(weekList.joined(separator: ","))],"folders":[\#(folderList.joined(separator: ","))],"inProgress":\#(inProgress ?? "null"),"exams":[\#(exams.joined(separator: ","))],\#(ruleField),"preview":\#(preview ?? "null"),"courseExams":[\#(pageList.joined(separator: ","))]}"#
     }

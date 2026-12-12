@@ -19,6 +19,7 @@ import { recordAccountDeletion } from "./account";
 import { recordAdmin } from "./admin";
 import { recordAgents } from "./agents";
 import { recordDeletion } from "./deletion";
+import { recordExamLength } from "./exam-length";
 import { recordSentExams } from "./exams-sent";
 import { recordMakeQuestions } from "./make-questions";
 import { recordOffline } from "./offline";
@@ -48,9 +49,10 @@ const IMAGES: Record<string, string> = {
   "0c1df0051099818db12920f7b1d22a035a495dc5": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:bc8a254986352974a0ed686175d9cc5ef04656724a74165c16e8106726e3a097",
   "9a3e5efeb2f8418db88080cfcf77051e0e94fe23": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:07efe69adbc878619705a0ad4f0f6eee363944f608d022811e7d46421b2696af",
   "01462dc0615fa742318dc1aab9c8e4e5cb3341dc": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:6c5af77d1c2d8fc2690fde29d8db1265a0baf2212d10947bbec30ede281a320e",
+  "9d37f3a36bbfc0600704feb321e7edb929785af9": "ghcr.io/d-e-e-g/nclex-qbank-api@sha256:4deaf66f41dac0e68370fdde73786a4908d361c90998afdf7e5986965dc55430",
 };
 
-const SCENARIOS: (() => Promise<World[]>)[] = [recordAdmin, recordSessions, recordAccountDeletion, recordAgents, recordPractice, recordOrganizing, recordDeletion, recordTopics, recordMakeQuestions, recordTwins, recordOffline, recordSentExams];
+const SCENARIOS: (() => Promise<World[]>)[] = [recordAdmin, recordSessions, recordAccountDeletion, recordAgents, recordPractice, recordOrganizing, recordDeletion, recordTopics, recordMakeQuestions, recordTwins, recordOffline, recordSentExams, recordExamLength];
 
 const [commit, fixturesDir, openapiPath] = process.argv.slice(2);
 if (commit === undefined || fixturesDir === undefined || openapiPath === undefined || !/^[0-9a-f]{40}$/.test(commit)) {

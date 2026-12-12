@@ -51,14 +51,29 @@ struct ExamPlanTests {
         #expect(plan([30, 30, 30]).draws.map(\.drawn) == [14, 13, 13])
     }
 
+    /// Every question drawn gets the rules' time per question, whatever the length.
     @Test func plansByTheRulesItIsGiven() {
-        let rules = ExamRules(maxQuestions: 25, fullTimeSeconds: 1800, secondsPerQuestion: 60)
+        let rules = ExamRules(maxQuestions: 25, fullTimeSeconds: 1500, secondsPerQuestion: 60, lengths: [.questions(25), .all], allMaxQuestions: 35)
         let pools = [10, 30].enumerated().map { ExamPlan.Pool(id: "f\($0.offset + 1)", name: "Week \($0.offset + 1)", questionCount: $0.element) }
         let plan = ExamPlan(pools, rules: rules)
         #expect(plan.draws.map(\.drawn) == [6, 19])
         #expect(plan.questionCount == 25)
-        #expect(plan.timeLimitSeconds == 1800)
+        #expect(plan.timeLimitSeconds == 1500)
         #expect(ExamPlan(Array(pools.prefix(1)), rules: rules).timeLimitSeconds == 600)
+        let all = ExamPlan(pools, length: .all, rules: rules)
+        #expect(all.draws.map(\.drawn) == [9, 26] && all.questionCount == 35 && all.timeLimitSeconds == 35 * 60)
+    }
+
+    /// The fake server's plan at each length the real server offers, as its `planExam` cases.
+    @Test func plansAtEachLengthTheServerOffers() {
+        let pools = [22, 27, 37].enumerated().map { ExamPlan.Pool(id: "f\($0.offset + 1)", name: "Week \($0.offset + 1)", questionCount: $0.element) }
+        #expect(ExamPlan(pools, length: .questions(20)).draws.map(\.drawn) == [5, 6, 9])
+        #expect(ExamPlan(pools, length: .questions(40)) == ExamPlan(pools))
+        #expect(ExamPlan(pools, length: .questions(60)).timeLimitSeconds == 90 * 60)
+        #expect(ExamPlan(pools, length: .all).questionCount == 86)
+        #expect(ExamPlan.length(query: "60") == .success(.questions(60)) && ExamPlan.length(query: nil) == .success(nil))
+        #expect((try? ExamPlan.length(query: "30").get()) == nil && (try? ExamPlan.length(body: true).get()) == nil && (try? ExamPlan.length(body: "40").get()) == nil)
+        #expect(ExamPlan.length(body: 20) == .success(.questions(20)) && ExamPlan.length(body: "all") == .success(.all))
     }
 
     @Test func drawsNothingFromNothing() {

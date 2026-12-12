@@ -1,0 +1,90 @@
+{
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
+  "request": {
+    "method": "GET",
+    "path": "/api/courses/c0000000-0000-4000-8000-000000000a01/exams",
+    "query": {
+      "folderIds": "f0000000-0000-4000-8000-000000000a02",
+      "pool": "all",
+      "length": "60"
+    },
+    "authorization": "Bearer synthetic-session-token",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "courseId": "c0000000-0000-4000-8000-000000000a01",
+      "folders": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000a01",
+          "name": "Week 1",
+          "examPageId": null,
+          "questionCount": 30,
+          "wrongCount": 0,
+          "source": "practice"
+        },
+        {
+          "id": "f0000000-0000-4000-8000-000000000a02",
+          "name": "Week 2",
+          "examPageId": null,
+          "questionCount": 45,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "weeks": [
+        {
+          "label": "Week 1",
+          "questionCount": 30,
+          "wrongCount": 0,
+          "source": "practice"
+        },
+        {
+          "label": "Week 2",
+          "questionCount": 45,
+          "wrongCount": 0,
+          "source": "practice"
+        }
+      ],
+      "inProgress": null,
+      "exams": [],
+      "rules": {
+        "maxQuestions": 40,
+        "fullTimeSeconds": 3600,
+        "secondsPerQuestion": 90,
+        "lengths": [
+          20,
+          40,
+          60,
+          "all"
+        ],
+        "allMaxQuestions": 1000
+      },
+      "preview": {
+        "folders": [
+          {
+            "id": "f0000000-0000-4000-8000-000000000a02",
+            "name": "Week 2",
+            "questionCount": 45,
+            "drawn": 45,
+            "source": "practice"
+          }
+        ],
+        "weeks": [
+          {
+            "label": "Week 2",
+            "questionCount": 45,
+            "drawn": 45,
+            "source": "practice"
+          }
+        ],
+        "questionCount": 45,
+        "timeLimitSeconds": 4050,
+        "practiceWeeks": null
+      },
+      "courseExams": []
+    }
+  }
+}

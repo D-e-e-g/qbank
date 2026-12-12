@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "POST",
     "path": "/api/twin-jobs/a0b00000-0000-4000-8000-000000000502/cancel",
@@ -57,9 +57,9 @@
       "note": "QBank writes exam twins of 3 questions in Week 6.",
       "sets": [],
       "exam": null,
-      "createdAt": "2026-12-02 09:20:25.744-05",
-      "updatedAt": "2026-12-02 09:20:25.753-05",
-      "finishedAt": "2026-12-02 09:20:25.753-05",
+      "createdAt": "2026-12-11 16:52:57.446-05",
+      "updatedAt": "2026-12-11 16:52:57.462-05",
+      "finishedAt": "2026-12-11 16:52:57.462-05",
       "failure": null,
       "warnings": [],
       "usage": {

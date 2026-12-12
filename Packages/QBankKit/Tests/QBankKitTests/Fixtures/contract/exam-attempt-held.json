@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "POST",
     "path": "/api/attempts",
@@ -7,14 +7,14 @@
     "authorization": "Bearer synthetic-session-token",
     "body": {
       "clientAttemptId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-      "questionId": "00000000-0000-4000-8010-000000000013",
+      "questionId": "00000000-0000-4000-8010-000000000014",
       "response": {
         "type": "single",
         "choice": 0
       },
       "guessed": false,
       "studySessionId": "e0000000-0000-4000-8000-000000000202",
-      "givenAt": "2026-12-02T14:18:10.177Z"
+      "givenAt": "2026-12-11T21:50:27.823Z"
     }
   },
   "response": {
@@ -22,13 +22,13 @@
     "headers": {},
     "body": {
       "clientAttemptId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-      "questionId": "00000000-0000-4000-8010-000000000013",
+      "questionId": "00000000-0000-4000-8010-000000000014",
       "courseId": "c0000000-0000-4000-8000-000000000201",
       "status": "correct",
       "points": 1,
       "maxPoints": 1,
       "guessed": false,
-      "answeredAt": "2026-12-02T14:20:15.195Z",
+      "answeredAt": "2026-12-11T21:52:32.871Z",
       "inReview": false,
       "label": "Correct",
       "pointsText": null,

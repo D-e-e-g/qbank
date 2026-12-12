@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/exams/e0000000-0000-4000-8000-000000000202",
@@ -24,16 +24,16 @@
       "pool": "wrong",
       "practiceWeeks": [],
       "timeLimitSeconds": 90,
-      "startedAt": "2026-12-02T14:16:45.177Z",
-      "endsAt": "2026-12-02T14:18:15.177Z",
+      "startedAt": "2026-12-11T21:49:02.823Z",
+      "endsAt": "2026-12-11T21:50:32.823Z",
       "status": "ended",
-      "finishedAt": "2026-12-02T14:18:15.177Z",
+      "finishedAt": "2026-12-11T21:50:32.823Z",
       "endReason": "timeout",
       "receivedAt": null,
-      "serverNow": "2026-12-02T14:20:15.203Z",
+      "serverNow": "2026-12-11T21:52:32.883Z",
       "questions": [
         {
-          "id": "00000000-0000-4000-8010-000000000013",
+          "id": "00000000-0000-4000-8010-000000000014",
           "publicId": "E1",
           "position": 1,
           "type": "single",
@@ -68,7 +68,7 @@
         }
       ],
       "answeredQuestionIds": [
-        "00000000-0000-4000-8010-000000000013"
+        "00000000-0000-4000-8010-000000000014"
       ],
       "result": {
         "questionCount": 1,
@@ -107,7 +107,7 @@
         ],
         "items": [
           {
-            "questionId": "00000000-0000-4000-8010-000000000013",
+            "questionId": "00000000-0000-4000-8010-000000000014",
             "status": "correct",
             "label": "Correct",
             "points": 1,

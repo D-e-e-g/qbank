@@ -397,7 +397,7 @@ struct OfflineStoreTests {
         #expect(try await Self.savedNames(storage.cache) == Self.names(course: 1))
         #expect(await store.saved(.practiceSet("bank1"))?.value.kind == .exam)
         #expect(await store.saved(.examPools(courseID: "c1"))?.value.courseID == "c1")
-        #expect(await store.saved(.examSetup(courseID: "c1"))?.value.rules == ExamRules(maxQuestions: 40, fullTimeSeconds: 3600, secondsPerQuestion: 90))
+        #expect(await store.saved(.examSetup(courseID: "c1"))?.value.rules == ExamPlanner.rules)
         #expect(await store.saved(.review(courseID: "c1"))?.value.counts.all == 2)
         let course = try #require(await store.savedCourses().first)
         #expect(course.savedQuestionCount == 2, "Saved for offline counts the practice questions")

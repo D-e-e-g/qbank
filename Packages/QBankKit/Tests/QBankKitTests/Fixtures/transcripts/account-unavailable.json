@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "account-unavailable",
   "steps": [
     {
       "step": "request",
       "name": "account-delete-unavailable",
-      "at": "2026-12-02T14:20:13.171Z",
+      "at": "2026-12-11T21:52:27.270Z",
       "request": {
         "method": "DELETE",
         "path": "/api/me",

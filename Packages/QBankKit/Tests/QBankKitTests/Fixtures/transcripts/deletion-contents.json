@@ -1,11 +1,11 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "world": "deletion-contents",
   "steps": [
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.014Z",
+      "at": "2026-12-11T21:52:44.827Z",
       "request": {
         "method": "POST",
         "path": "/api/sign-in/password",
@@ -37,14 +37,14 @@
               "password"
             ]
           },
-          "expiresAt": "2028-01-06T14:20:20.014Z"
+          "expiresAt": "2028-01-15T21:52:44.827Z"
         }
       }
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.067Z",
+      "at": "2026-12-11T21:52:44.903Z",
       "request": {
         "method": "POST",
         "path": "/api/semesters",
@@ -71,7 +71,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.073Z",
+      "at": "2026-12-11T21:52:44.918Z",
       "request": {
         "method": "POST",
         "path": "/api/courses",
@@ -107,7 +107,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.079Z",
+      "at": "2026-12-11T21:52:44.929Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -149,7 +149,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.087Z",
+      "at": "2026-12-11T21:52:44.940Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -190,7 +190,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.093Z",
+      "at": "2026-12-11T21:52:44.950Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -231,7 +231,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.100Z",
+      "at": "2026-12-11T21:52:44.960Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -272,7 +272,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.108Z",
+      "at": "2026-12-11T21:52:44.972Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -311,7 +311,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.114Z",
+      "at": "2026-12-11T21:52:44.982Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000701/course-exams",
@@ -345,7 +345,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.123Z",
+      "at": "2026-12-11T21:52:44.998Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000701",
@@ -517,7 +517,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.131Z",
+      "at": "2026-12-11T21:52:45.008Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -544,7 +544,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.131Z",
+          "answeredAt": "2026-12-11T21:52:45.008Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -556,7 +556,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.143Z",
+      "at": "2026-12-11T21:52:45.022Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000701",
@@ -723,7 +723,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8015-000000000005",
-            "startedAt": "2026-12-02T14:20:20.131Z",
+            "startedAt": "2026-12-11T21:52:45.008Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8015-000000000001"
             ],
@@ -735,7 +735,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.131Z",
+                "answeredAt": "2026-12-11T21:52:45.008Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -754,7 +754,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.152Z",
+      "at": "2026-12-11T21:52:45.033Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -781,7 +781,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.152Z",
+          "answeredAt": "2026-12-11T21:52:45.033Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -793,7 +793,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.162Z",
+      "at": "2026-12-11T21:52:45.045Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000701",
@@ -960,7 +960,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8015-000000000005",
-            "startedAt": "2026-12-02T14:20:20.131Z",
+            "startedAt": "2026-12-11T21:52:45.008Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8015-000000000001",
               "00000000-0000-4000-8015-000000000002"
@@ -973,7 +973,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.131Z",
+                "answeredAt": "2026-12-11T21:52:45.008Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -991,7 +991,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.152Z",
+                "answeredAt": "2026-12-11T21:52:45.033Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -1010,7 +1010,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.171Z",
+      "at": "2026-12-11T21:52:45.055Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1037,7 +1037,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.171Z",
+          "answeredAt": "2026-12-11T21:52:45.055Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -1049,7 +1049,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.179Z",
+      "at": "2026-12-11T21:52:45.067Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702",
@@ -1185,7 +1185,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.189Z",
+      "at": "2026-12-11T21:52:45.075Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1212,7 +1212,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.189Z",
+          "answeredAt": "2026-12-11T21:52:45.075Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -1224,7 +1224,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.201Z",
+      "at": "2026-12-11T21:52:45.090Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000704",
@@ -1360,7 +1360,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.207Z",
+      "at": "2026-12-11T21:52:45.098Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1387,7 +1387,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.207Z",
+          "answeredAt": "2026-12-11T21:52:45.098Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -1399,7 +1399,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.215Z",
+      "at": "2026-12-11T21:52:45.114Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000704",
@@ -1530,7 +1530,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8015-000000000012",
-            "startedAt": "2026-12-02T14:20:20.207Z",
+            "startedAt": "2026-12-11T21:52:45.098Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8015-000000000009"
             ],
@@ -1542,7 +1542,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.207Z",
+                "answeredAt": "2026-12-11T21:52:45.098Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -1561,7 +1561,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.220Z",
+      "at": "2026-12-11T21:52:45.124Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -1588,7 +1588,7 @@
           "points": 0,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.220Z",
+          "answeredAt": "2026-12-11T21:52:45.124Z",
           "inReview": true,
           "label": "Not correct",
           "pointsText": null,
@@ -1600,7 +1600,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.227Z",
+      "at": "2026-12-11T21:52:45.135Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000705/delete-preview",
@@ -1654,7 +1654,7 @@
             "body": "Its 1 question goes with it. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "62c283694c077662",
+          "confirm": "44ad8a56ded85a7f",
           "undoDays": 30
         }
       }
@@ -1662,12 +1662,12 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.234Z",
+      "at": "2026-12-11T21:52:45.145Z",
       "request": {
         "method": "DELETE",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000705",
         "query": {
-          "confirm": "62c283694c077662"
+          "confirm": "44ad8a56ded85a7f"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -1680,16 +1680,16 @@
     },
     {
       "step": "write",
-      "at": "2026-12-02T14:20:20.242Z",
+      "at": "2026-12-11T21:52:45.162Z",
       "table": "practice_set",
       "id": "5e700000-0000-4000-8000-000000000705",
       "column": "deleted_at",
-      "value": "2026-11-01T14:20:20.234Z"
+      "value": "2026-11-10T21:52:45.145Z"
     },
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.242Z",
+      "at": "2026-12-11T21:52:45.162Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000701/exams",
@@ -1721,55 +1721,18 @@
             "Week 2"
           ],
           "timeLimitSeconds": 270,
-          "startedAt": "2026-12-02T14:20:20.242Z",
-          "endsAt": "2026-12-02T14:24:50.242Z",
+          "startedAt": "2026-12-11T21:52:45.162Z",
+          "endsAt": "2026-12-11T21:57:15.162Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
           "receivedAt": null,
-          "serverNow": "2026-12-02T14:20:20.242Z",
+          "serverNow": "2026-12-11T21:52:45.162Z",
           "questions": [
-            {
-              "id": "00000000-0000-4000-8015-000000000009",
-              "publicId": "Q1",
-              "position": 1,
-              "type": "single",
-              "topic": "Lungs topic 1",
-              "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Lungs topic 1.",
-              "ask": "Which action should the nurse take first?",
-              "rationale": "The first action addresses the invented finding.",
-              "takeaway": "Match the action to the finding.",
-              "body": {
-                "options": [
-                  {
-                    "t": "The action that addresses the finding",
-                    "ok": true,
-                    "why": "It addresses the finding."
-                  },
-                  {
-                    "t": "An action for a different finding",
-                    "why": "It does not change this finding."
-                  },
-                  {
-                    "t": "Waiting to reassess later",
-                    "why": "It delays care."
-                  },
-                  {
-                    "t": "Documenting only",
-                    "why": "It does not treat the client."
-                  }
-                ]
-              },
-              "table": null,
-              "images": [],
-              "terms": [],
-              "weekLabel": "Week 2"
-            },
             {
               "id": "00000000-0000-4000-8015-000000000010",
               "publicId": "Q2",
-              "position": 2,
+              "position": 1,
               "type": "single",
               "topic": "Lungs topic 2",
               "cj": "Analyze cues",
@@ -1806,11 +1769,48 @@
             {
               "id": "00000000-0000-4000-8015-000000000011",
               "publicId": "Q3",
-              "position": 3,
+              "position": 2,
               "type": "single",
               "topic": "Lungs topic 3",
               "cj": "Analyze cues",
               "stem": "An invented client presents with a finding about Lungs topic 3.",
+              "ask": "Which action should the nurse take first?",
+              "rationale": "The first action addresses the invented finding.",
+              "takeaway": "Match the action to the finding.",
+              "body": {
+                "options": [
+                  {
+                    "t": "The action that addresses the finding",
+                    "ok": true,
+                    "why": "It addresses the finding."
+                  },
+                  {
+                    "t": "An action for a different finding",
+                    "why": "It does not change this finding."
+                  },
+                  {
+                    "t": "Waiting to reassess later",
+                    "why": "It delays care."
+                  },
+                  {
+                    "t": "Documenting only",
+                    "why": "It does not treat the client."
+                  }
+                ]
+              },
+              "table": null,
+              "images": [],
+              "terms": [],
+              "weekLabel": "Week 2"
+            },
+            {
+              "id": "00000000-0000-4000-8015-000000000009",
+              "publicId": "Q1",
+              "position": 3,
+              "type": "single",
+              "topic": "Lungs topic 1",
+              "cj": "Analyze cues",
+              "stem": "An invented client presents with a finding about Lungs topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -1849,7 +1849,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.251Z",
+      "at": "2026-12-11T21:52:45.175Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000704",
@@ -1980,7 +1980,7 @@
           "run": "midway",
           "sitting": {
             "id": "00000000-0000-4000-8015-000000000012",
-            "startedAt": "2026-12-02T14:20:20.207Z",
+            "startedAt": "2026-12-11T21:52:45.098Z",
             "answeredQuestionIds": [
               "00000000-0000-4000-8015-000000000009",
               "00000000-0000-4000-8015-000000000011"
@@ -1993,7 +1993,7 @@
                 "points": 1,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.207Z",
+                "answeredAt": "2026-12-11T21:52:45.098Z",
                 "inReview": false,
                 "label": "Correct",
                 "pointsText": null,
@@ -2011,7 +2011,7 @@
                 "points": 0,
                 "maxPoints": 1,
                 "guessed": false,
-                "answeredAt": "2026-12-02T14:20:20.220Z",
+                "answeredAt": "2026-12-11T21:52:45.124Z",
                 "inReview": true,
                 "label": "Not correct",
                 "pointsText": null,
@@ -2030,7 +2030,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.256Z",
+      "at": "2026-12-11T21:52:45.190Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -2058,7 +2058,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.256Z",
+          "answeredAt": "2026-12-11T21:52:45.190Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -2070,7 +2070,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.262Z",
+      "at": "2026-12-11T21:52:45.200Z",
       "request": {
         "method": "POST",
         "path": "/api/attempts",
@@ -2098,7 +2098,7 @@
           "points": 1,
           "maxPoints": 1,
           "guessed": false,
-          "answeredAt": "2026-12-02T14:20:20.262Z",
+          "answeredAt": "2026-12-11T21:52:45.200Z",
           "inReview": false,
           "label": "Correct",
           "pointsText": null,
@@ -2110,7 +2110,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.267Z",
+      "at": "2026-12-11T21:52:45.208Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000701/finish",
@@ -2139,55 +2139,18 @@
             "Week 2"
           ],
           "timeLimitSeconds": 270,
-          "startedAt": "2026-12-02T14:20:20.242Z",
-          "endsAt": "2026-12-02T14:24:50.242Z",
+          "startedAt": "2026-12-11T21:52:45.162Z",
+          "endsAt": "2026-12-11T21:57:15.162Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:20:20.267Z",
+          "finishedAt": "2026-12-11T21:52:45.208Z",
           "endReason": "finished",
           "receivedAt": null,
-          "serverNow": "2026-12-02T14:20:20.267Z",
+          "serverNow": "2026-12-11T21:52:45.208Z",
           "questions": [
-            {
-              "id": "00000000-0000-4000-8015-000000000009",
-              "publicId": "Q1",
-              "position": 1,
-              "type": "single",
-              "topic": "Lungs topic 1",
-              "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Lungs topic 1.",
-              "ask": "Which action should the nurse take first?",
-              "rationale": "The first action addresses the invented finding.",
-              "takeaway": "Match the action to the finding.",
-              "body": {
-                "options": [
-                  {
-                    "t": "The action that addresses the finding",
-                    "ok": true,
-                    "why": "It addresses the finding."
-                  },
-                  {
-                    "t": "An action for a different finding",
-                    "why": "It does not change this finding."
-                  },
-                  {
-                    "t": "Waiting to reassess later",
-                    "why": "It delays care."
-                  },
-                  {
-                    "t": "Documenting only",
-                    "why": "It does not treat the client."
-                  }
-                ]
-              },
-              "table": null,
-              "images": [],
-              "terms": [],
-              "weekLabel": "Week 2"
-            },
             {
               "id": "00000000-0000-4000-8015-000000000010",
               "publicId": "Q2",
-              "position": 2,
+              "position": 1,
               "type": "single",
               "topic": "Lungs topic 2",
               "cj": "Analyze cues",
@@ -2224,11 +2187,48 @@
             {
               "id": "00000000-0000-4000-8015-000000000011",
               "publicId": "Q3",
-              "position": 3,
+              "position": 2,
               "type": "single",
               "topic": "Lungs topic 3",
               "cj": "Analyze cues",
               "stem": "An invented client presents with a finding about Lungs topic 3.",
+              "ask": "Which action should the nurse take first?",
+              "rationale": "The first action addresses the invented finding.",
+              "takeaway": "Match the action to the finding.",
+              "body": {
+                "options": [
+                  {
+                    "t": "The action that addresses the finding",
+                    "ok": true,
+                    "why": "It addresses the finding."
+                  },
+                  {
+                    "t": "An action for a different finding",
+                    "why": "It does not change this finding."
+                  },
+                  {
+                    "t": "Waiting to reassess later",
+                    "why": "It delays care."
+                  },
+                  {
+                    "t": "Documenting only",
+                    "why": "It does not treat the client."
+                  }
+                ]
+              },
+              "table": null,
+              "images": [],
+              "terms": [],
+              "weekLabel": "Week 2"
+            },
+            {
+              "id": "00000000-0000-4000-8015-000000000009",
+              "publicId": "Q1",
+              "position": 3,
+              "type": "single",
+              "topic": "Lungs topic 1",
+              "cj": "Analyze cues",
+              "stem": "An invented client presents with a finding about Lungs topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -2300,19 +2300,6 @@
             ],
             "items": [
               {
-                "questionId": "00000000-0000-4000-8015-000000000009",
-                "status": "correct",
-                "label": "Correct",
-                "points": 1,
-                "maxPoints": 1,
-                "guessed": false,
-                "response": {
-                  "type": "single",
-                  "choice": 0
-                },
-                "shuffle": null
-              },
-              {
                 "questionId": "00000000-0000-4000-8015-000000000010",
                 "status": "correct",
                 "label": "Correct",
@@ -2334,6 +2321,19 @@
                 "guessed": false,
                 "response": null,
                 "shuffle": null
+              },
+              {
+                "questionId": "00000000-0000-4000-8015-000000000009",
+                "status": "correct",
+                "label": "Correct",
+                "points": 1,
+                "maxPoints": 1,
+                "guessed": false,
+                "response": {
+                  "type": "single",
+                  "choice": 0
+                },
+                "shuffle": null
               }
             ]
           }
@@ -2343,7 +2343,7 @@
     {
       "step": "request",
       "name": "practice-set-delete-preview",
-      "at": "2026-12-02T14:20:20.274Z",
+      "at": "2026-12-11T21:52:45.219Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702/delete-preview",
@@ -2397,7 +2397,7 @@
             "body": "Its 3 questions go with it. You have answered 1 of them: those answers stop counting toward your progress, and 1 question leaves your Review list. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "704998880cc10157",
+          "confirm": "34ce96e53abcf523",
           "undoDays": 30
         }
       }
@@ -2405,7 +2405,7 @@
     {
       "step": "request",
       "name": "practice-set-delete-preview-exam",
-      "at": "2026-12-02T14:20:20.278Z",
+      "at": "2026-12-11T21:52:45.226Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000703/delete-preview",
@@ -2459,7 +2459,7 @@
             "body": "Its 3 questions go with it, and exams over Week 1 go back to asking its practice questions. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "746643681aa1fdd6",
+          "confirm": "d2f3818892a3c6e6",
           "undoDays": 30
         }
       }
@@ -2467,7 +2467,7 @@
     {
       "step": "request",
       "name": "practice-set-delete-changed",
-      "at": "2026-12-02T14:20:20.283Z",
+      "at": "2026-12-11T21:52:45.236Z",
       "request": {
         "method": "DELETE",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702",
@@ -2489,12 +2489,12 @@
     {
       "step": "request",
       "name": "practice-set-delete",
-      "at": "2026-12-02T14:20:20.288Z",
+      "at": "2026-12-11T21:52:45.245Z",
       "request": {
         "method": "DELETE",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702",
         "query": {
-          "confirm": "704998880cc10157"
+          "confirm": "34ce96e53abcf523"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -2508,7 +2508,7 @@
     {
       "step": "request",
       "name": "practice-set-undo-delete",
-      "at": "2026-12-02T14:20:20.292Z",
+      "at": "2026-12-11T21:52:45.255Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000702/undo-delete",
@@ -2530,13 +2530,13 @@
               "title": "Heart A",
               "description": "Invented set.",
               "questionCount": 4,
-              "importedAt": "2026-12-02T14:20:20.079Z",
-              "activeSince": "2026-12-02T14:20:20.079Z",
+              "importedAt": "2026-12-11T21:52:44.929Z",
+              "activeSince": "2026-12-11T21:52:44.929Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 3,
               "fullyRightCount": 2,
-              "lastAnsweredAt": "2026-12-02T14:20:20.171Z",
+              "lastAnsweredAt": "2026-12-11T21:52:45.055Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 3
@@ -2554,13 +2554,13 @@
               "title": "Heart B",
               "description": "Invented set.",
               "questionCount": 3,
-              "importedAt": "2026-12-02T14:20:20.087Z",
-              "activeSince": "2026-12-02T14:20:20.087Z",
+              "importedAt": "2026-12-11T21:52:44.940Z",
+              "activeSince": "2026-12-11T21:52:44.940Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 1,
               "fullyRightCount": 0,
-              "lastAnsweredAt": "2026-12-02T14:20:20.189Z",
+              "lastAnsweredAt": "2026-12-11T21:52:45.075Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 1
@@ -2588,7 +2588,7 @@
     {
       "step": "request",
       "name": "folder-delete-unconfirmed",
-      "at": "2026-12-02T14:20:20.301Z",
+      "at": "2026-12-11T21:52:45.269Z",
       "request": {
         "method": "DELETE",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701",
@@ -2608,7 +2608,7 @@
     {
       "step": "request",
       "name": "folder-delete-preview",
-      "at": "2026-12-02T14:20:20.307Z",
+      "at": "2026-12-11T21:52:45.280Z",
       "request": {
         "method": "GET",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701/delete-preview",
@@ -2684,7 +2684,7 @@
             "body": "Its 3 sets go with it: Heart A, Heart B and Heart A exam, 10 questions in all. You have answered 4 of them: those answers stop counting toward your progress, and 2 questions leave your Review list. It comes off Exam 1. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "7e1640e9a7499ef3",
+          "confirm": "94fee3e2052cd7c2",
           "undoDays": 30
         }
       }
@@ -2692,7 +2692,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.313Z",
+      "at": "2026-12-11T21:52:45.288Z",
       "request": {
         "method": "POST",
         "path": "/api/imports",
@@ -2732,12 +2732,12 @@
     {
       "step": "request",
       "name": "folder-delete-changed",
-      "at": "2026-12-02T14:20:20.319Z",
+      "at": "2026-12-11T21:52:45.297Z",
       "request": {
         "method": "DELETE",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701",
         "query": {
-          "confirm": "7e1640e9a7499ef3"
+          "confirm": "94fee3e2052cd7c2"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -2754,7 +2754,7 @@
     {
       "step": "request",
       "name": "folder-delete-preview-changed",
-      "at": "2026-12-02T14:20:20.324Z",
+      "at": "2026-12-11T21:52:45.305Z",
       "request": {
         "method": "GET",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701/delete-preview",
@@ -2837,7 +2837,7 @@
             "body": "Its 4 sets go with it: Heart A, Heart B, Heart C and Heart A exam, 12 questions in all. You have answered 4 of them: those answers stop counting toward your progress, and 2 questions leave your Review list. It comes off Exam 1. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "6b5c29c9f2057ab1",
+          "confirm": "a7bb0f095276f423",
           "undoDays": 30
         }
       }
@@ -2845,12 +2845,12 @@
     {
       "step": "request",
       "name": "folder-delete",
-      "at": "2026-12-02T14:20:20.330Z",
+      "at": "2026-12-11T21:52:45.314Z",
       "request": {
         "method": "DELETE",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701",
         "query": {
-          "confirm": "6b5c29c9f2057ab1"
+          "confirm": "a7bb0f095276f423"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -2864,7 +2864,7 @@
     {
       "step": "request",
       "name": "practice-set-undo-with-folder",
-      "at": "2026-12-02T14:20:20.335Z",
+      "at": "2026-12-11T21:52:45.322Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000701/undo-delete",
@@ -2884,7 +2884,7 @@
     {
       "step": "request",
       "name": "exam-delete-preview",
-      "at": "2026-12-02T14:20:20.339Z",
+      "at": "2026-12-11T21:52:45.329Z",
       "request": {
         "method": "GET",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000701/delete-preview",
@@ -2898,8 +2898,8 @@
         "body": {
           "examId": "e0000000-0000-4000-8000-000000000701",
           "courseId": "c0000000-0000-4000-8000-000000000701",
-          "startedAt": "2026-12-02T14:20:20.242Z",
-          "finishedAt": "2026-12-02T14:20:20.267Z",
+          "startedAt": "2026-12-11T21:52:45.162Z",
+          "finishedAt": "2026-12-11T21:52:45.208Z",
           "questionCount": 3,
           "answeredCount": 2,
           "changedCount": 1,
@@ -2936,7 +2936,7 @@
             "body": "Your 2 answers on it go with it and stop counting toward your progress. 1 question goes back to your answer before it, and 1 question goes back to not answered. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "1951d95e651c23c5",
+          "confirm": "4fb83dad8d3292a6",
           "undoDays": 30
         }
       }
@@ -2944,12 +2944,12 @@
     {
       "step": "request",
       "name": "exam-delete",
-      "at": "2026-12-02T14:20:20.345Z",
+      "at": "2026-12-11T21:52:45.338Z",
       "request": {
         "method": "DELETE",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000701",
         "query": {
-          "confirm": "1951d95e651c23c5"
+          "confirm": "4fb83dad8d3292a6"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -2963,7 +2963,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.351Z",
+      "at": "2026-12-11T21:52:45.349Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000704/delete-preview",
@@ -3017,7 +3017,7 @@
             "body": "Its 3 questions go with it. You have answered 2 of them: those answers stop counting toward your progress, and 1 question leaves your Review list. You can undo this for 30 days."
           },
           "refusal": null,
-          "confirm": "e8158e64b08bcc15",
+          "confirm": "a8d39c4e3fe8f304",
           "undoDays": 30
         }
       }
@@ -3025,12 +3025,12 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.355Z",
+      "at": "2026-12-11T21:52:45.356Z",
       "request": {
         "method": "DELETE",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000704",
         "query": {
-          "confirm": "e8158e64b08bcc15"
+          "confirm": "a8d39c4e3fe8f304"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -3044,7 +3044,7 @@
     {
       "step": "request",
       "name": "course-deleted",
-      "at": "2026-12-02T14:20:20.361Z",
+      "at": "2026-12-11T21:52:45.364Z",
       "request": {
         "method": "GET",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000701/deleted",
@@ -3089,8 +3089,8 @@
                   "questionCount": 3
                 }
               ],
-              "deletedAt": "2026-12-02T14:20:20.330Z",
-              "undoUntil": "2027-01-01T14:20:20.330Z",
+              "deletedAt": "2026-12-11T21:52:45.314Z",
+              "undoUntil": "2027-01-10T21:52:45.314Z",
               "undoRefusal": null,
               "deletedByAgent": null
             }
@@ -3103,8 +3103,8 @@
               "questionCount": 3,
               "folderId": "f0000000-0000-4000-8000-000000000702",
               "folderName": "Week 2",
-              "deletedAt": "2026-12-02T14:20:20.355Z",
-              "undoUntil": "2027-01-01T14:20:20.355Z",
+              "deletedAt": "2026-12-11T21:52:45.356Z",
+              "undoUntil": "2027-01-10T21:52:45.356Z",
               "undoRefusal": null,
               "deletedByAgent": null
             }
@@ -3126,10 +3126,10 @@
               ],
               "questionCount": 3,
               "timeLimitSeconds": 270,
-              "startedAt": "2026-12-02T14:20:20.242Z",
-              "endsAt": "2026-12-02T14:24:50.242Z",
+              "startedAt": "2026-12-11T21:52:45.162Z",
+              "endsAt": "2026-12-11T21:57:15.162Z",
               "status": "ended",
-              "finishedAt": "2026-12-02T14:20:20.267Z",
+              "finishedAt": "2026-12-11T21:52:45.208Z",
               "endReason": "finished",
               "answeredCount": 2,
               "fullyRight": 2,
@@ -3137,8 +3137,8 @@
               "maxPoints": 3,
               "minutesUsed": 1,
               "receivedAt": null,
-              "deletedAt": "2026-12-02T14:20:20.345Z",
-              "undoUntil": "2027-01-01T14:20:20.345Z"
+              "deletedAt": "2026-12-11T21:52:45.338Z",
+              "undoUntil": "2027-01-10T21:52:45.338Z"
             }
           ]
         }
@@ -3147,7 +3147,7 @@
     {
       "step": "request",
       "name": "exam-undo-delete",
-      "at": "2026-12-02T14:20:20.368Z",
+      "at": "2026-12-11T21:52:45.375Z",
       "request": {
         "method": "POST",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000701/undo-delete",
@@ -3174,10 +3174,10 @@
           ],
           "questionCount": 3,
           "timeLimitSeconds": 270,
-          "startedAt": "2026-12-02T14:20:20.242Z",
-          "endsAt": "2026-12-02T14:24:50.242Z",
+          "startedAt": "2026-12-11T21:52:45.162Z",
+          "endsAt": "2026-12-11T21:57:15.162Z",
           "status": "ended",
-          "finishedAt": "2026-12-02T14:20:20.267Z",
+          "finishedAt": "2026-12-11T21:52:45.208Z",
           "endReason": "finished",
           "answeredCount": 2,
           "fullyRight": 2,
@@ -3191,7 +3191,7 @@
     {
       "step": "request",
       "name": "folder-undo-delete",
-      "at": "2026-12-02T14:20:20.376Z",
+      "at": "2026-12-11T21:52:45.386Z",
       "request": {
         "method": "POST",
         "path": "/api/folders/f0000000-0000-4000-8000-000000000701/undo-delete",
@@ -3213,13 +3213,13 @@
               "title": "Heart A",
               "description": "Invented set.",
               "questionCount": 4,
-              "importedAt": "2026-12-02T14:20:20.079Z",
-              "activeSince": "2026-12-02T14:20:20.079Z",
+              "importedAt": "2026-12-11T21:52:44.929Z",
+              "activeSince": "2026-12-11T21:52:44.929Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 3,
               "fullyRightCount": 2,
-              "lastAnsweredAt": "2026-12-02T14:20:20.171Z",
+              "lastAnsweredAt": "2026-12-11T21:52:45.055Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 3
@@ -3237,13 +3237,13 @@
               "title": "Heart B",
               "description": "Invented set.",
               "questionCount": 3,
-              "importedAt": "2026-12-02T14:20:20.087Z",
-              "activeSince": "2026-12-02T14:20:20.087Z",
+              "importedAt": "2026-12-11T21:52:44.940Z",
+              "activeSince": "2026-12-11T21:52:44.940Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 1,
               "fullyRightCount": 0,
-              "lastAnsweredAt": "2026-12-02T14:20:20.189Z",
+              "lastAnsweredAt": "2026-12-11T21:52:45.075Z",
               "run": "midway",
               "sitting": {
                 "answeredCount": 1
@@ -3260,8 +3260,8 @@
               "title": "Heart C",
               "description": "Invented set.",
               "questionCount": 2,
-              "importedAt": "2026-12-02T14:20:20.313Z",
-              "activeSince": "2026-12-02T14:20:20.313Z",
+              "importedAt": "2026-12-11T21:52:45.288Z",
+              "activeSince": "2026-12-11T21:52:45.288Z",
               "status": "imported",
               "canRestore": false,
               "answeredCount": 0,
@@ -3291,7 +3291,7 @@
     {
       "step": "request",
       "name": "practice-set-undo-expired",
-      "at": "2026-12-02T14:20:20.384Z",
+      "at": "2026-12-11T21:52:45.398Z",
       "request": {
         "method": "POST",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000705/undo-delete",
@@ -3311,7 +3311,7 @@
     {
       "step": "request",
       "name": null,
-      "at": "2026-12-02T14:20:20.387Z",
+      "at": "2026-12-11T21:52:45.404Z",
       "request": {
         "method": "POST",
         "path": "/api/courses/c0000000-0000-4000-8000-000000000701/exams",
@@ -3341,55 +3341,18 @@
           "pool": "all",
           "practiceWeeks": [],
           "timeLimitSeconds": 270,
-          "startedAt": "2026-12-02T14:20:20.387Z",
-          "endsAt": "2026-12-02T14:24:50.387Z",
+          "startedAt": "2026-12-11T21:52:45.404Z",
+          "endsAt": "2026-12-11T21:57:15.404Z",
           "status": "running",
           "finishedAt": null,
           "endReason": null,
           "receivedAt": null,
-          "serverNow": "2026-12-02T14:20:20.387Z",
+          "serverNow": "2026-12-11T21:52:45.404Z",
           "questions": [
             {
               "id": "00000000-0000-4000-8015-000000000015",
-              "publicId": "E1",
-              "position": 1,
-              "type": "single",
-              "topic": "Heart A exam topic 1",
-              "cj": "Analyze cues",
-              "stem": "An invented client presents with a finding about Heart A exam topic 1.",
-              "ask": "Which action should the nurse take first?",
-              "rationale": "The first action addresses the invented finding.",
-              "takeaway": "Match the action to the finding.",
-              "body": {
-                "options": [
-                  {
-                    "t": "The action that addresses the finding",
-                    "ok": true,
-                    "why": "It addresses the finding."
-                  },
-                  {
-                    "t": "An action for a different finding",
-                    "why": "It does not change this finding."
-                  },
-                  {
-                    "t": "Waiting to reassess later",
-                    "why": "It delays care."
-                  },
-                  {
-                    "t": "Documenting only",
-                    "why": "It does not treat the client."
-                  }
-                ]
-              },
-              "table": null,
-              "images": [],
-              "terms": [],
-              "weekLabel": "Week 1"
-            },
-            {
-              "id": "00000000-0000-4000-8015-000000000016",
               "publicId": "E3",
-              "position": 2,
+              "position": 1,
               "type": "single",
               "topic": "Heart A exam topic 3",
               "cj": "Analyze cues",
@@ -3424,13 +3387,50 @@
               "weekLabel": "Week 1"
             },
             {
-              "id": "00000000-0000-4000-8015-000000000017",
+              "id": "00000000-0000-4000-8015-000000000016",
               "publicId": "E2",
-              "position": 3,
+              "position": 2,
               "type": "single",
               "topic": "Heart A exam topic 2",
               "cj": "Analyze cues",
               "stem": "An invented client presents with a finding about Heart A exam topic 2.",
+              "ask": "Which action should the nurse take first?",
+              "rationale": "The first action addresses the invented finding.",
+              "takeaway": "Match the action to the finding.",
+              "body": {
+                "options": [
+                  {
+                    "t": "The action that addresses the finding",
+                    "ok": true,
+                    "why": "It addresses the finding."
+                  },
+                  {
+                    "t": "An action for a different finding",
+                    "why": "It does not change this finding."
+                  },
+                  {
+                    "t": "Waiting to reassess later",
+                    "why": "It delays care."
+                  },
+                  {
+                    "t": "Documenting only",
+                    "why": "It does not treat the client."
+                  }
+                ]
+              },
+              "table": null,
+              "images": [],
+              "terms": [],
+              "weekLabel": "Week 1"
+            },
+            {
+              "id": "00000000-0000-4000-8015-000000000017",
+              "publicId": "E1",
+              "position": 3,
+              "type": "single",
+              "topic": "Heart A exam topic 1",
+              "cj": "Analyze cues",
+              "stem": "An invented client presents with a finding about Heart A exam topic 1.",
               "ask": "Which action should the nurse take first?",
               "rationale": "The first action addresses the invented finding.",
               "takeaway": "Match the action to the finding.",
@@ -3469,7 +3469,7 @@
     {
       "step": "request",
       "name": "practice-set-delete-preview-in-use",
-      "at": "2026-12-02T14:20:20.394Z",
+      "at": "2026-12-11T21:52:45.413Z",
       "request": {
         "method": "GET",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000703/delete-preview",
@@ -3523,7 +3523,7 @@
             "body": "Its 3 questions go with it, and exams over Week 1 go back to asking its practice questions. You can undo this for 30 days."
           },
           "refusal": "An exam in progress asks questions from Heart A exam. Finish or leave that exam first.",
-          "confirm": "746643681aa1fdd6",
+          "confirm": "d2f3818892a3c6e6",
           "undoDays": 30
         }
       }
@@ -3531,12 +3531,12 @@
     {
       "step": "request",
       "name": "practice-set-delete-in-use",
-      "at": "2026-12-02T14:20:20.398Z",
+      "at": "2026-12-11T21:52:45.420Z",
       "request": {
         "method": "DELETE",
         "path": "/api/practice-sets/5e700000-0000-4000-8000-000000000703",
         "query": {
-          "confirm": "746643681aa1fdd6"
+          "confirm": "d2f3818892a3c6e6"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null
@@ -3553,7 +3553,7 @@
     {
       "step": "request",
       "name": "exam-delete-preview-in-progress",
-      "at": "2026-12-02T14:20:20.403Z",
+      "at": "2026-12-11T21:52:45.427Z",
       "request": {
         "method": "GET",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000702/delete-preview",
@@ -3567,7 +3567,7 @@
         "body": {
           "examId": "e0000000-0000-4000-8000-000000000702",
           "courseId": "c0000000-0000-4000-8000-000000000701",
-          "startedAt": "2026-12-02T14:20:20.387Z",
+          "startedAt": "2026-12-11T21:52:45.404Z",
           "finishedAt": null,
           "questionCount": 3,
           "answeredCount": 0,
@@ -3605,7 +3605,7 @@
             "body": "You answered none of its questions, so your progress stays as it is. You can undo this for 30 days."
           },
           "refusal": "This exam is still going. Finish or leave it, then delete it.",
-          "confirm": "9acb3c5de0297c4b",
+          "confirm": "9c65137fbcf70860",
           "undoDays": 30
         }
       }
@@ -3613,12 +3613,12 @@
     {
       "step": "request",
       "name": "exam-delete-in-progress",
-      "at": "2026-12-02T14:20:20.407Z",
+      "at": "2026-12-11T21:52:45.433Z",
       "request": {
         "method": "DELETE",
         "path": "/api/exams/e0000000-0000-4000-8000-000000000702",
         "query": {
-          "confirm": "9acb3c5de0297c4b"
+          "confirm": "9c65137fbcf70860"
         },
         "authorization": "Bearer synthetic-session-token",
         "body": null

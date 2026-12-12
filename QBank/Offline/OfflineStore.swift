@@ -529,13 +529,15 @@ final class OfflineStore {
     /// Draws an exam from the saved copy and writes it before it starts (`PhoneExams.start`). An
     /// open exam on the phone it `replaces` ends as left, and joins the queue.
     func startExam(
-        courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool, sets: [PracticeSet], replaces: Bool
+        courseCode: String, courseTitle: String, pools: CourseExamPools, folderIDs: [String], pool: ExamPool, length: ExamLength, sets: [PracticeSet],
+        replaces: Bool
     ) async throws(PhoneExamError) -> PhoneExam {
         guard !isClosed else { throw .storage(StorageError(operation: "save the exam", reason: "signed out")) }
         let started: Result<PhoneExam, PhoneExamError>
         do {
             started = .success(
-                try await exams.start(courseCode: courseCode, courseTitle: courseTitle, pools: pools, folderIDs: folderIDs, pool: pool, sets: sets, replaces: replaces))
+                try await exams.start(
+                    courseCode: courseCode, courseTitle: courseTitle, pools: pools, folderIDs: folderIDs, pool: pool, length: length, sets: sets, replaces: replaces))
         } catch {
             started = .failure(error)
         }

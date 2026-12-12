@@ -37,6 +37,13 @@ import Testing
         "twins": (18, "POST /api/courses/c0000000-0000-4000-8000-000000000501/exams")
     ]
 
+    /// Transcripts that end with exams shorter than their pool, whose questions the server picked at random, so no replay can
+    /// answer the same ones: how many steps come before the first and what it is. Those steps replay now; `LocalBankExamTests`
+    /// holds the shorter draws to the server's sizes, splits and times.
+    static let drawingAtRandom: [String: (step: Int, request: String)] = [
+        "exam-length": (16, "POST /api/courses/c0000000-0000-4000-8000-000000000a01/exams")
+    ]
+
     // `organize-folders` is not listed: it holds exams too, but a delete preview in it asks for a page by an id the recording gave to a
     // page made later, which no replay can send, so `LocalBankOrganizeTests` replays it up to its exams with that one step left out.
 
@@ -51,9 +58,17 @@ import Testing
 
     @Test(arguments: askingForTwins.keys.sorted())
     func replaysUpToTheExamThatAsksForTwins(_ name: String) async throws {
+        try await replaysUpTo(name, try #require(Self.askingForTwins[name]))
+    }
+
+    @Test(arguments: drawingAtRandom.keys.sorted())
+    func replaysUpToTheExamsDrawnAtRandom(_ name: String) async throws {
+        try await replaysUpTo(name, try #require(Self.drawingAtRandom[name]))
+    }
+
+    private func replaysUpTo(_ name: String, _ expected: (step: Int, request: String)) async throws {
         let transcript = try Transcript.load(name)
         let harness = try LocalBankHarness()
-        let expected = try #require(Self.askingForTwins[name])
         guard case .request(let exchange) = transcript.steps[expected.step] else {
             Issue.record("step \(expected.step) is not a request")
             return

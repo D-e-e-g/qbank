@@ -1,5 +1,5 @@
 {
-  "recordedFrom": "01462dc0615fa742318dc1aab9c8e4e5cb3341dc",
+  "recordedFrom": "9d37f3a36bbfc0600704feb321e7edb929785af9",
   "request": {
     "method": "GET",
     "path": "/api/courses/c0000000-0000-4000-8000-000000000201/exams",
@@ -62,8 +62,8 @@
         ],
         "questionCount": 4,
         "timeLimitSeconds": 360,
-        "startedAt": "2026-12-02T14:20:15.086Z",
-        "endsAt": "2026-12-02T14:26:15.086Z",
+        "startedAt": "2026-12-11T21:52:32.593Z",
+        "endsAt": "2026-12-11T21:58:32.593Z",
         "status": "running",
         "finishedAt": null,
         "endReason": null,
@@ -78,7 +78,14 @@
       "rules": {
         "maxQuestions": 40,
         "fullTimeSeconds": 3600,
-        "secondsPerQuestion": 90
+        "secondsPerQuestion": 90,
+        "lengths": [
+          20,
+          40,
+          60,
+          "all"
+        ],
+        "allMaxQuestions": 1000
       },
       "preview": null,
       "courseExams": []

@@ -3,8 +3,8 @@ import Observation
 import QBankKit
 
 /// Exam setup, as the web's (`apps/web/src/exam/ExamSetupScreen.tsx`): the folders to tick, by
-/// exam page, with their question or wrong counts, Wrong questions only, the summary of what Start
-/// draws, Write exam twins for the account that may make questions, her running exam, her twin
+/// exam page, with their question or wrong counts, Wrong questions only, the exam's length, the
+/// summary of what Start draws, Write exam twins for the account that may make questions, her running exam, her twin
 /// jobs, and her past exams.
 ///
 /// For an account that takes exams offline, without a connection, or when QBank cannot be
@@ -47,11 +47,12 @@ final class ExamSetupModel {
         var id: String { title ?? "" }
     }
 
-    /// The ticked folders and the pool: what the summary shows the server's plan for, and what a
-    /// twin job is asked for.
+    /// The ticked folders, the pool and the length: what the summary shows the server's plan for.
+    /// A twin job is asked for the folders and the pool.
     struct Pick: Equatable {
         let folderIDs: Set<String>
         let pool: ExamPool
+        let length: ExamLength
     }
 
     let route: ExamSetupRoute
@@ -75,6 +76,9 @@ final class ExamSetupModel {
     /// The ticked folders, by id.
     private(set) var ticked: Set<String> = []
     var wrongOnly = false
+    /// The length she chose, or nil for the rules' default. Like Wrong questions only, it starts
+    /// over at the default each time Exam setup opens.
+    private var chosenLength: ExamLength?
     private(set) var isStarting = false
     private(set) var problem: String?
     /// Whether she may make questions now, which offers Write exam twins.
@@ -242,7 +246,35 @@ final class ExamSetupModel {
     }
 
     var pick: Pick {
-        Pick(folderIDs: Set(picked.map(\.id)), pool: pool)
+        Pick(folderIDs: Set(picked.map(\.id)), pool: pool, length: length)
+    }
+
+    /// The rules the plan follows: the saved pools' on the phone, otherwise the setup's as last read.
+    private var rules: ExamRules? {
+        onPhone?.pools.rules ?? setup?.rules
+    }
+
+    /// The lengths to offer, in the rules' order: 20, 40, 60 and All. None until the rules are read.
+    var lengths: [ExamLength] {
+        rules?.lengths ?? []
+    }
+
+    /// The length the exam starts at: the one she chose while the rules offer it, otherwise the
+    /// rules' default.
+    var length: ExamLength {
+        get {
+            if let chosenLength, lengths.contains(chosenLength) { return chosenLength }
+            return (rules ?? ExamPlanner.rules).defaultLength
+        }
+        set { chosenLength = newValue }
+    }
+
+    /// "20", "40", "60" or "All", as the length control shows a length.
+    static func label(_ length: ExamLength) -> String {
+        switch length {
+        case .questions(let count): "\(count)"
+        case .all: "All"
+        }
     }
 
     /// The pool Wrong questions only picks. Read on its own, not through `pick`, which needs the
@@ -257,7 +289,7 @@ final class ExamSetupModel {
     /// plan is worked out here, by the same rules, from the saved pools.
     var plan: ExamPreview? {
         guard !picked.isEmpty else { return nil }
-        if let onPhone { return PhoneExamDraw.preview(onPhone.pools, folderIDs: picked.map(\.id), pool: pick.pool) }
+        if let onPhone { return PhoneExamDraw.preview(onPhone.pools, folderIDs: picked.map(\.id), pool: pick.pool, length: length) }
         guard let preview = setup?.preview else { return nil }
         return setupPick == pick || !needsConnection ? preview : nil
     }
@@ -300,7 +332,8 @@ final class ExamSetupModel {
     }
 
     /// "4 from Week 1 · 7 from Week 2 · Fewer than 40, so it’s all of them at 1.5 minutes each.",
-    /// with the numbers of the server's plan and rules, or what to tick.
+    /// with the numbers of the server's plan and rules at the length chosen, or what to tick. With
+    /// All: "All of them at 1.5 minutes each.", or the most All takes when the folders hold more.
     var summarySplit: String {
         if picked.isEmpty {
             if !wrongOnly { return "Tick at least one folder." }
@@ -308,12 +341,20 @@ final class ExamSetupModel {
                 ? "No wrong questions in this \(words.container) right now."
                 : "Tick at least one folder with wrong questions."
         }
-        guard let plan, let rules = onPhone?.pools.rules ?? setup?.rules else {
+        guard let plan, let rules else {
             return needsConnection ? "What the exam draws shows once you’re back online." : "Working out what the exam draws."
         }
         let split = plan.folders.map { "\($0.drawn) from \(name($0))" }.joined(separator: " · ")
-        guard plan.questionCount < rules.maxQuestions else { return split }
-        return "\(split) · Fewer than \(rules.maxQuestions), so it’s all of them at \(Wording.minutes(seconds: rules.secondsPerQuestion)) each."
+        let each = Wording.minutes(seconds: rules.secondsPerQuestion)
+        // The plan on screen may still be the one for the length chosen before, until the new one arrives.
+        switch isPlanUpdating ? setupPick?.length ?? length : length {
+        case .questions(let count):
+            guard plan.questionCount < count else { return split }
+            return "\(split) · Fewer than \(count), so it’s all of them at \(each) each."
+        case .all:
+            guard plan.folders.map(\.questionCount).reduce(0, +) > plan.questionCount else { return "\(split) · All of them at \(each) each." }
+            return "\(split) · All takes at most \(Wording.count(rules.allMaxQuestions, "question")), at \(each) each."
+        }
     }
 
     /// The planned folders without an exam bank, named only once the course has one, as the server does.
@@ -361,7 +402,7 @@ final class ExamSetupModel {
         if takesExamsOffline, needsConnection {
             await loadFromPhone(.noConnection)
         } else {
-            await read(hasTicked ? pick : Pick(folderIDs: Set(route.folderIDs), pool: pick.pool))
+            await read(hasTicked ? pick : Pick(folderIDs: Set(route.folderIDs), pool: pick.pool, length: pick.length))
         }
         if let read = await reading {
             detail = read
@@ -430,7 +471,7 @@ final class ExamSetupModel {
         let read = reads
         requested = pick
         do {
-            let loaded = try await app.client.examSetup(courseID: course.id, folderIDs: pick.folderIDs.sorted(), pool: pick.pool)
+            let loaded = try await app.client.examSetup(courseID: course.id, folderIDs: pick.folderIDs.sorted(), pool: pick.pool, length: pick.length)
             guard read == reads else { return }
             setup = loaded
             setupPick = pick
@@ -443,7 +484,7 @@ final class ExamSetupModel {
                 let ids = Set(loaded.folders.map(\.id))
                 ticked = Set(route.folderIDs.filter(ids.contains))
                 // The server left out the folders it does not have, so its plan is for the rest.
-                setupPick = Pick(folderIDs: pick.folderIDs.intersection(ids), pool: pick.pool)
+                setupPick = Pick(folderIDs: pick.folderIDs.intersection(ids), pool: pick.pool, length: pick.length)
                 requested = setupPick
             }
         } catch {
@@ -572,8 +613,8 @@ final class ExamSetupModel {
         problem = nil
         do {
             let exam = try await offline.startExam(
-                courseCode: course.code, courseTitle: course.title, pools: onPhone.pools, folderIDs: picked.map(\.id), pool: pick.pool, sets: onPhone.sets,
-                replaces: replacing)
+                courseCode: course.code, courseTitle: course.title, pools: onPhone.pools, folderIDs: picked.map(\.id), pool: pick.pool, length: length,
+                sets: onPhone.sets, replaces: replacing)
             return try exam.exam(at: now())
         } catch let error as PhoneExamError {
             if case .refused(.examInProgress) = error {
@@ -607,7 +648,7 @@ final class ExamSetupModel {
         defer { isStarting = false }
         problem = nil
         do {
-            switch try await app.client.startExam(courseID: course.id, folderIDs: picked.map(\.id), pool: wrongOnly ? .wrong : .all, replaces: replacing) {
+            switch try await app.client.startExam(courseID: course.id, folderIDs: picked.map(\.id), pool: pool, length: length, replaces: replacing) {
             case .started(let exam):
                 // The new exam runs now; the setup is read again once its screen closes.
                 serverRunning = .unknown
@@ -659,9 +700,10 @@ final class ExamSetupModel {
         isStudent && !isOnPhone && Twins.canTwin(maker)
     }
 
-    /// Why the server would not twin the folders and pool ticked now, in its words.
+    /// Why the server would not twin the folders and pool ticked now, in its words. The length
+    /// plays no part in twins.
     var twinProblem: String? {
-        guard let twinRefusal, twinRefusal.pick == pick else { return nil }
+        guard let twinRefusal, twinRefusal.pick.folderIDs == pick.folderIDs, twinRefusal.pick.pool == pick.pool else { return nil }
         return twinRefusal.message
     }
 

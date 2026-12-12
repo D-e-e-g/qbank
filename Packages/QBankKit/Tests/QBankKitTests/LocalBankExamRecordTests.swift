@@ -176,7 +176,7 @@ import Testing
         let missing = "00000000-0000-4000-8000-0000000000aa"
         let cases: [(String, JSONValue)] = [
             ("404 course_not_found That course is not in the app.", sent(world, folders: ["Week 1"], questions: week) { $0["courseId"] = .string(missing) }),
-            ("400 exam_size An exam asks 1 to 40 questions, and this one asks 0. Nothing was saved.", sent(world, folders: ["Week 1"], questions: [])),
+            ("400 exam_size An exam asks 1 to 1000 questions, and this one asks 0. Nothing was saved.", sent(world, folders: ["Week 1"], questions: [])),
             ("400 repeated_question A question is on this exam twice. Nothing was saved.", sent(world, folders: ["Week 1"], questions: [week[0], week[0]])),
             ("400 question_not_in_course A question on this exam is not in its course. Nothing was saved.", sent(world, folders: ["Week 1"], questions: [week[0], theirs[0]])),
             ("400 question_not_in_course A question on this exam is not in its course. Nothing was saved.", sent(world, folders: ["Week 1"], questions: [missing])),
@@ -199,9 +199,9 @@ import Testing
             ("400 invalid_request Check the fields and try again.", sent(world, folders: ["Week 1"], questions: week) { $0["endReason"] = .string("abandoned") }),
             ("400 invalid_request Check the fields and try again.", sent(world, folders: ["Week 1"], questions: week) { $0["answers"] = nil }),
         ]
-        let fortyOne = (0..<41).map { _ in UUID().uuidString.lowercased() }
-        let tooMany = sent(world, folders: ["Week 1"], questions: fortyOne)
-        #expect(words(try await record(world, tooMany)) == "400 exam_size An exam asks 1 to 40 questions, and this one asks 41. Nothing was saved.")
+        // More than any exam asks, 1000, is not well formed, as the server's schema refuses it.
+        let tooMany = sent(world, folders: ["Week 1"], questions: (0..<1001).map { _ in UUID().uuidString.lowercased() })
+        #expect(words(try await record(world, tooMany)) == "400 invalid_request Check the fields and try again.")
         for (expected, body) in cases {
             #expect(words(try await record(world, body)) == expected)
         }
@@ -257,7 +257,12 @@ import Testing
         #expect(folders[0]["questionIds"] == .array(bank.map(JSONValue.string)) && folders[0]["wrongQuestionIds"] == .array([]))
         #expect(folders[1]["questionIds"] == .array(week2.map(JSONValue.string)) && folders[1]["wrongQuestionIds"] == .array([.string(week2[0])]))
         #expect(!week1.isEmpty && folders[0]["examPageId"] == .null)
-        #expect(pools.body["rules"] == .object(["maxQuestions": .number(40), "fullTimeSeconds": .number(3600), "secondsPerQuestion": .number(90)]))
+        #expect(
+            pools.body["rules"]
+                == .object([
+                    "maxQuestions": .number(40), "fullTimeSeconds": .number(3600), "secondsPerQuestion": .number(90),
+                    "lengths": .array([.number(20), .number(40), .number(60), .string("all")]), "allMaxQuestions": .number(1000),
+                ]))
         #expect(words(try await world.harness.send("GET", "/api/courses/00000000-0000-4000-8000-0000000000aa/exam-pools")) == "404 course_not_found That course is not in the app.")
     }
 }
